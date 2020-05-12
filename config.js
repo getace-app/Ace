@@ -1,4 +1,8 @@
 const path = require("path");
+const os = require("os");
+
+const currentPlatform = os.platform();
+console.log(currentPlatform);
 
 // Declare each windows default sizes
 const defaultWidth = 350;
