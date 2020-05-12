@@ -13,7 +13,7 @@ function createWindow() {
   win.loadFile("./views/index.html");
 
   // Open the DevTools.
-  win.webContents.openDevTools();
+  if (indexConfiguration.showDevTools) win.webContents.openDevTools();
 }
 
 app.whenReady().then(createWindow);

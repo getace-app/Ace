@@ -1,7 +1,7 @@
 const path = require("path");
-const Utils = require('./js/utils')
+const Utils = require("./js/utils");
 
-const getUtils = new Utils()
+const getUtils = new Utils();
 
 // Declare each windows default sizes
 const defaultWidth = 350;
@@ -12,9 +12,10 @@ exports.indexConfiguration = {
   height: defaultHeight,
   title: "Frost Share",
   //resizable: false,
-  frame: getUtils.isMacOS,
+  frame: getUtils.isMacOS(),
   webPreferences: {
     nodeIntegration: true,
     preload: path.join(__dirname, "js/preload.js"),
   },
+  showDevTools: false,
 };
