@@ -1,0 +1,18 @@
+{
+  "name": "frostfileshare",
+  "version": "1.0.0",
+  "description": "An hybrid app to share files locally between device connected to the same WiFi",
+  "main": "index.js",
+  "author": "Uche Emmanuel",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^8.2.5"
+  },
+  "dependencies": {
+    "custom-electron-titlebar": "^3.2.2-hotfix62",
+    "electron-reload": "^1.5.0"
+  }
+}
