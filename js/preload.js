@@ -28,6 +28,6 @@ window.addEventListener("DOMContentLoaded", () => {
       container_titlebar[0].style.top = "0px";
   } else {
     if (container_titlebar !== undefined)
-      container_titlebar[0].style.top = "7px";
+      container_titlebar[0].style.top = titlebar[0].style.height + "px";
   }
 });

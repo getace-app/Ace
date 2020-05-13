@@ -4,8 +4,8 @@ const Utils = require("./js/utils");
 const getUtils = new Utils();
 
 // Declare each windows default sizes
-const defaultWidth = 350;
-const defaultHeight = 550;
+const defaultWidth = 300;
+const defaultHeight = 100;
 
 exports.indexConfiguration = {
   width: defaultWidth,
@@ -17,5 +17,5 @@ exports.indexConfiguration = {
     nodeIntegration: true,
     preload: path.join(__dirname, "js/preload.js"),
   },
-  showDevTools: false,
+  showDevTools: true,
 };
