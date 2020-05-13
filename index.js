@@ -10,7 +10,7 @@ function createWindow() {
 
   win.removeMenu();
 
-  win.loadFile("./views/index.html");
+  win.loadFile("./index.html");
 
   // Open the DevTools.
   if (indexConfiguration.showDevTools) win.webContents.openDevTools();

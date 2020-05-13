@@ -3,6 +3,9 @@ const Utils = require("./js/utils");
 
 const getUtils = new Utils();
 
+const appName = "Ace Share"
+exports.appName = appName
+
 // Declare each windows default sizes
 const defaultWidth = 300;
 const defaultHeight = 100;
@@ -10,7 +13,7 @@ const defaultHeight = 100;
 exports.indexConfiguration = {
   width: defaultWidth,
   height: defaultHeight,
-  title: "Frost Share",
+  title: "Ace Share",
   //resizable: false,
   frame: getUtils.isMacOS(),
   webPreferences: {
