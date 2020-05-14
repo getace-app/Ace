@@ -23,5 +23,5 @@ exports.indexConfiguration = {
     nodeIntegration: true,
     preload: path.join(__dirname, "js/preload.js"),
   },
-  showDevTools: false,
+  showDevTools: true,
 };

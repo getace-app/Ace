@@ -12,11 +12,15 @@
  */
 const Utils = require("../js/utils");
 const Config = require("../config");
+const Storage = require('./storage');
+
 const express = require("express");
 
 const utils = new Utils();
+const storage = new Storage()
+
 const app = express();
-const port = 3000;
+const port = 3000; // TODO: constrain the port to (2500 - 4500)
 
 var server = undefined;
 
@@ -28,6 +32,10 @@ class Server {
     app.use(express.static(Config.appDir + "/resources"));
 
     // make all routing next
+    app.get("/getData", (req, res) => {
+      const params = req.query
+      res.send(storage.getData(params.key))
+    })
   }
 
   startServer() {
