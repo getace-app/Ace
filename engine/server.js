@@ -45,7 +45,7 @@ class Server {
   }
 
   getServerUrl() {
-    return this.serverUrl + "/index.html";
+    return this.serverUrl;
   }
 }
 
