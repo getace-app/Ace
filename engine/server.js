@@ -11,6 +11,7 @@
  * more than 1000 devices
  */
 const Utils = require("../js/utils");
+const Config = require("../config");
 const express = require("express");
 
 const utils = new Utils();
@@ -24,7 +25,7 @@ class Server {
     this.serverUrl = "http://" + utils.getLocalIp() + ":" + port;
 
     app.use(express.static(__dirname + "/public"));
-    app.use(express.static(utils.getResourcesFolder() + "/resources"));
+    app.use(express.static(Config.appDir + "/resources"));
 
     // make all routing next
   }

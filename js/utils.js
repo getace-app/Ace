@@ -1,7 +1,6 @@
 "use strict";
 
 var os = require("os");
-const Config = require("../config");
 
 const provideLocalIp = () => {
   var ipAddress = undefined;
@@ -41,10 +40,6 @@ class Utils {
   // obtain the PC's local Internet Protocol
   getLocalIp() {
     return provideLocalIp();
-  }
-
-  getResourcesFolder() {
-    return Config.appDir;
   }
 }
 
