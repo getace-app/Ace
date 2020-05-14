@@ -1,0 +1,109 @@
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container-fluid {
+  padding: 0px !important;
+}
+
+.app-bar {
+  background: #00aa63;
+}
+
+#titlePage {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 19px;
+  color: rgba(255, 255, 255, 0.904);
+}
+
+#searchFile {
+  width: 304px;
+  height: 31px;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 14px;
+  color: rgba(41, 41, 41, 0.644);
+  background: rgba(255, 255, 255, 0.63);
+  border-radius: 2px;
+  border: none;
+}
+
+.statistic-card {
+  background-color: #e4e4e4 !important;
+  border-radius: 4px;
+  border: none !important;
+}
+
+#device-id {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 21px;
+  color: #1f1f1f;
+}
+
+#device-count {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 21px;
+  color: #1f1f1f;
+}
+
+.l-files {
+  border-left: solid 0.5px #efefef;
+  background: rgba(253, 253, 253, 0.46);
+}
+
+label {
+  cursor: pointer;
+}
+
+.uploadFile {
+  background: #00af4f;
+  color: white;
+}
+
+#files-upload {
+  opacity: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.list-group-item {
+  cursor: pointer;
+  padding: 0px !important;
+  border: none !important;
+}
+
+.list-group-item:first-child div {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.list-group-item div {
+  background: #f1f1f1;
+  padding: 7px;
+}
+
+#fileMedium {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  margin-top: 4px;
+  line-height: 12px;
+  color: #02bb1f;
+}
+
+#fileTime {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 12px;
+  margin-top: 4px;
+  color: #959595;
+}

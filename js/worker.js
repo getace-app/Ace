@@ -1,15 +1,12 @@
 // Import configuration
-const config = require('./config')
+const config = require("./config");
 
 // Import the Server class
 const Server = require("./engine/server");
 const server = new Server();
 
 // Open url dependency
-const opn = require('opn');
-
-// Instate the window title
-const windowTitle = document.getElementsByClassName('window-title')[0]
+const opn = require("opn");
 
 // This basically turns on/off the server
 // Just like a switch [:winks]
@@ -19,28 +16,29 @@ var currentServerState = 0;
 
 // Alter the power button's color and icon and window title
 const setPowerIcon = () => {
-    // change the icon 
-    powerIcon.setAttribute(
-        "src", 
-        currentServerState === 0 ?
-        './resources/power-off.svg' :
-        './resources/power-on.svg'
-    )
+  // change the icon
+  powerIcon.setAttribute(
+    "src",
+    currentServerState === 0
+      ? "./resources/power-off.svg"
+      : "./resources/power-on.svg"
+  );
 
-    // change the button background
-    powerButton.style.background =
-    currentServerState === 0 ? "#5c5c5c" : "#00a100"
-    
-    const stateText = currentServerState !== 0 ? " Connected" : " Not Connected"
-    
-    if(windowTitle !== undefined){
-        windowTitle.innerText = config.appName + ' - ' 
-            + stateText
-    }
+  // change the button background
+  powerButton.style.background =
+    currentServerState === 0 ? "#5c5c5c" : "#00a100";
 
-    document.title = config.appName + ' - ' 
-        + stateText
-}
+  const stateText = currentServerState !== 0 ? " Connected" : " Not Connected";
+
+  // Instate the window title
+  const windowTitle = document.getElementsByClassName("window-title")[0];
+
+  if (windowTitle !== undefined) {
+    windowTitle.innerText = config.appName + " - " + stateText;
+  }
+
+  document.title = config.appName + " - " + stateText;
+};
 
 // powerButton click listener
 powerButton.onclick = function () {
@@ -49,31 +47,33 @@ powerButton.onclick = function () {
 
     // The server is now on
     currentServerState = 1;
-    setPowerIcon()
+    setPowerIcon();
   } else {
     server.stopServer();
 
     // The server is now off
     currentServerState = 0;
-    setPowerIcon()
+    setPowerIcon();
   }
 };
 
+// Auto start the server
+powerButton.click();
 
-// open the started server address in the user's default 
+// open the started server address in the user's default
 // browser
 const launchButton = document.getElementById("launch");
 
 // launchButton click listener
 launchButton.onclick = function () {
-    // turn on the server
-    if (currentServerState === 0) {
-        powerButton.click()
-    }
-    
-    // if default is set in the local storage 
-    // specify the app to open in 
-    // opn('http://sindresorhus.com', {app: 'firefox'});
-    
-    opn(server.getServerUrl())
-}
+  // turn on the server
+  if (currentServerState === 0) {
+    powerButton.click();
+  }
+
+  // if default is set in the local storage
+  // specify the app to open in
+  // opn('http://sindresorhus.com', {app: 'firefox'});
+
+  opn(server.getServerUrl());
+};

@@ -3,8 +3,8 @@ const Utils = require("./js/utils");
 
 const getUtils = new Utils();
 
-const appName = "Ace Share"
-exports.appName = appName
+const appName = "Ace Share";
+exports.appName = appName;
 
 // Declare each windows default sizes
 const defaultWidth = 300;
