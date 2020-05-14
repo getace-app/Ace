@@ -17,7 +17,7 @@
     <div class="container-fluid h-100">
         <div class="col-12 app-bar p-3">
             <div class="row">
-                <div class="col-3 pl-5 pt-2" id="titlePage">
+                <div class="col-2 pl-5 pt-2" id="titlePage">
                     Ace Share - Connected
                 </div>
                 <div class="col">
@@ -27,13 +27,15 @@
         </div>
         <div class="col-12 h-100">
             <div class="row h-100">
-                <div class="col-3 pl-5 pt-5 pb-5">
-                    <div class="col-8 card statistic-card">
+                <div class="col-2 pl-5 pt-5 pb-5">
+                    <div class="col-9 card statistic-card">
                         <div class="card-body">
+                            <p class="text-muted">Connection ID</p>
                             <p id="device-id">
                                 ICE-12272
                             </p>
-                            <p id="connected-device" class="mt-4">
+                            <hr />
+                            <p id="connected-device" class="text-muted" class="mt-4">
                                 <span id="device-count">3</span> connected devices
                             </p>
                         </div>
@@ -48,6 +50,10 @@
                             </label>
                             <input type="file" name="files" id="files-upload" />
                         </form>
+                        <button class="btn mr-5" id="filter">
+                            <img src="filter.svg" />
+                            Filter
+                        </button>
                     </div>
 
                     <div class="col-12 mt-4">
@@ -63,15 +69,46 @@
                                     <div class="col" id="fileTime">
                                         Cras justo odio
                                     </div>
-                                    <div class="col">
-                                        Cras justo odio
+                                    <div class="col actions pr-3">
+                                        <img id="deleteFile" src="delete.svg">
+                                        <img id="downloadFile" src="download.svg">
                                     </div>
                                 </div>
                             </li>
-                            <li class="list-group-item">Dapibus ac facilisis in</li>
-                            <li class="list-group-item">Morbi leo risus</li>
-                            <li class="list-group-item">Porta ac consectetur ac</li>
-                            <li class="list-group-item">Vestibulum at eros</li>
+                            <li class="list-group-item">
+                                <div class="row">
+                                    <div class="col">
+                                        Cras justo odio
+                                    </div>
+                                    <div class="col sent" id='fileMedium'>
+                                        Cras justo odio
+                                    </div>
+                                    <div class="col" id="fileTime">
+                                        Cras justo odio
+                                    </div>
+                                    <div class="col actions pr-3">
+                                        <img id="deleteFile" src="delete.svg">
+                                        <img id="downloadFile" src="download.svg">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item">
+                                <div class="row">
+                                    <div class="col">
+                                        Cras justo odio
+                                    </div>
+                                    <div class="col" id='fileMedium'>
+                                        Cras justo odio
+                                    </div>
+                                    <div class="col" id="fileTime">
+                                        Cras justo odio
+                                    </div>
+                                    <div class="col actions pr-3">
+                                        <img id="deleteFile" src="delete.svg">
+                                        <img id="downloadFile" src="download.svg">
+                                    </div>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </div>

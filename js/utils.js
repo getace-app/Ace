@@ -1,47 +1,51 @@
-'use strict';
+"use strict";
 
-var os = require('os');
+var os = require("os");
+const Config = require("../config");
 
 const provideLocalIp = () => {
-    var ipAddress = undefined
-    var ifaces = os.networkInterfaces();
+  var ipAddress = undefined;
+  var ifaces = os.networkInterfaces();
 
-    Object.keys(ifaces).forEach(function (ifname) {
-        var alias = 0;
+  Object.keys(ifaces).forEach(function (ifname) {
+    var alias = 0;
 
-        ifaces[ifname].forEach(function (iface) {
-            if ('IPv4' !== iface.family || iface.internal !== false) return;            
+    ifaces[ifname].forEach(function (iface) {
+      if ("IPv4" !== iface.family || iface.internal !== false) return;
 
-            if(ipAddress === undefined){
-                if (alias >= 1) {
-                    // this single interface has multiple ipv4 addresses
-                    ipAddress = iface.address;
-                } else {
-                    // this interface has only one ipv4 adress
-                    ipAddress = iface.address;
-                }
-            } else return;
-            ++alias;
-        });
+      if (ipAddress === undefined) {
+        if (alias >= 1) {
+          // this single interface has multiple ipv4 addresses
+          ipAddress = iface.address;
+        } else {
+          // this interface has only one ipv4 adress
+          ipAddress = iface.address;
+        }
+      } else return;
+      ++alias;
     });
+  });
 
-    return ipAddress
-}
+  return ipAddress;
+};
 
 class Utils {
+  constructor() {
+    this.currentPlatform = os.platform();
+  }
 
-    constructor() {
-        this.currentPlatform = os.platform();
-    }
+  isMacOS() {
+    return this.currentPlatform === "darwin";
+  }
 
-    isMacOS() {
-        return this.currentPlatform === 'darwin'
-    }
+  // obtain the PC's local Internet Protocol
+  getLocalIp() {
+    return provideLocalIp();
+  }
 
-    // obtain the PC's local Internet Protocol
-    getLocalIp() { 
-        return provideLocalIp() 
-    }
+  getResourcesFolder() {
+    return Config.appDir;
+  }
 }
 
-module.exports = Utils
+module.exports = Utils;

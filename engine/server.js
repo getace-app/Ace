@@ -10,7 +10,7 @@
  * range you prefer or probably when we have to connect
  * more than 1000 devices
  */
-const Utils = require('../js/utils');
+const Utils = require("../js/utils");
 const express = require("express");
 
 const utils = new Utils();
@@ -20,12 +20,12 @@ const port = 3000;
 var server = undefined;
 
 class Server {
-
   constructor() {
-    this.serverUrl = "http://" + utils.getLocalIp() + ":" + port
-    
-    app.use(express.static(__dirname + '/public'))
-    
+    this.serverUrl = "http://" + utils.getLocalIp() + ":" + port;
+
+    app.use(express.static(__dirname + "/public"));
+    app.use(express.static(utils.getResourcesFolder() + "/resources"));
+
     // make all routing next
   }
 
@@ -33,9 +33,8 @@ class Server {
     console.log("Server started!");
 
     server = app.listen(port, () => {
-        console.log(`Server IP Address : ${this.serverUrl}`)
-      }
-    );
+      console.log(`Server IP Address : ${this.serverUrl}`);
+    });
   }
 
   stopServer() {

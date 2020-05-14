@@ -6,6 +6,9 @@ const getUtils = new Utils();
 const appName = "Ace Share";
 exports.appName = appName;
 
+const app_dir = __dirname;
+exports.appDir = app_dir;
+
 // Declare each windows default sizes
 const defaultWidth = 300;
 const defaultHeight = 100;
