@@ -48,13 +48,13 @@ class Utils {
     var min = 1
     
     // min will end up to be 10......
-    for(var i = 0; i < length; i++){
+    for(var i = 0; i < length-1; i++){
       min *= 10
     }
 
-    max = (min * 10) - 1; // produces something like 99.....
+    var max = (min * 10) - 1; // produces something like 99.....
 
-    return Math.random() * (max - min) + min;
+    return Math.floor(Math.random() * (max - min) + min);
   }
 }
 

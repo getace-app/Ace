@@ -9,7 +9,7 @@
 const storage = window.localStorage
 
 class Storage {
-
+    
     constructor() {
         
     }

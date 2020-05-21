@@ -12,6 +12,7 @@
  */
 const Utils = require("../js/utils");
 const Config = require("../config");
+const Constants = require('./public/constants')
 const Storage = require('./storage');
 
 const express = require("express");
@@ -28,13 +29,55 @@ class Server {
   constructor() {
     this.serverUrl = "http://" + utils.getLocalIp() + ":" + port;
 
+    // set the static directories
     app.use(express.static(__dirname + "/public"));
     app.use(express.static(Config.appDir + "/resources"));
 
+    // prepare all needed data
+    initAppServer();
+
     // make all routing next
+    // get a value from the Storage
     app.get("/getData", (req, res) => {
       const params = req.query
       res.send(storage.getData(params.key))
+    })
+
+    // delete a file from the server's data
+    app.delete("/removeFile", (req, res) => {
+      const params = req.query
+
+      var currentData = JSON.parse(storage.getData(Constants.DATA))
+      var newData = {}
+
+      // filter out deleted key
+      const newKeys = Object.keys(currentData['files'])
+      newKeys.filter(key => key !== params.id).map(key => {
+        newData[key] = currentData['files'][key]
+      })
+
+      currentData = {
+        files: {
+          ...newData
+        }
+      }
+
+      // store the new data
+      storage.saveData(Constants.DATA, JSON.stringify(currentData))
+
+      res.send("File removed!")
+    })
+
+    // download file
+    app.get("/download/:id", (req, res) => {
+      const params = req.params
+      const files = JSON.parse(storage.getData(Constants.DATA))['files']
+      const file = files[params.id]
+
+      if (file === undefined)
+        res.send(`File [${params.id}] not found`)
+
+      else res.download(file.path)
     })
   }
 
@@ -55,6 +98,24 @@ class Server {
   getServerUrl() {
     return this.serverUrl;
   }
+}
+
+// I used this to force update the data for some tests
+const forceIdUpdate = false
+const forceDataUpdate = true
+
+const initAppServer = () => {
+  // set the connection ID
+  // persist this data all through the app's live time
+  if (storage.getData(Constants.CONNECTION_ID) === undefined ||
+    storage.getData(Constants.CONNECTION_ID) === null || storage.getData(Constants.CONNECTION_ID) === ""
+    || forceIdUpdate)
+    storage.saveData(Constants.CONNECTION_ID, utils.generateRandomDigits(16))
+
+  // check if there is an existing data
+  if (storage.getData(Constants.DATA) === undefined ||
+    storage.getData(Constants.DATA) === null || storage.getData(Constants.DATA) === "" || forceDataUpdate)
+    storage.saveData(Constants.DATA, JSON.stringify(Constants.DATA_FRAME))
 }
 
 module.exports = Server;

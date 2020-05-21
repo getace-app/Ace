@@ -7,42 +7,54 @@
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ace Share</title>
+
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/checkbox.css">
 
-    <link rel="stylesheet" href="./css/bootstrap.min.css">
-
-    <script src="./js/jquery.js"></script>
-    <script src="./js/bootstrap.min.js"></script>
+    <script src="./js/bootstrap/jquery.js"></script>
+    <script src="./js/bootstrap/bootstrap.min.js"></script>
+    <script src="./js/bootstrap/moment.js"></script>
 </head>
 
 <body>
     <div class="container-fluid h-100">
-        <div class="col-12 app-bar p-3">
-            <div class="row">
-                <div class="col-2 pl-5 pt-2" id="titlePage">
-                    Ace Share - Connected
+        <div class="col-md-12 app-bar p-3 sticky-top">
+            <div class="row m-t-15">
+                <div class="col-sm-12 col-md-3 pl-5 pt-2 d-none d-md-block" id="titlePage">
+                    Ace Share
                 </div>
-                <div class="col">
+                <div class="col d-none d-md-block">
                     <input type="text" id="searchFile" class="p-2" placeholder="Find File">
+                </div>
+
+                <div class="col-sm-12 col-md-3 pt-2 d-md-none d-lg-none" id="titlePage">
+                    Ace Share
+                </div>
+                <div class="col d-md-none d-lg-none mt-3">
+                    <input type="text" id="searchFile" class="p-3 sm" placeholder="Find File">
                 </div>
             </div>
         </div>
-        <div class="col-12 h-100">
+        <div class="col-12 h-100 content">
             <div class="row h-100">
-                <div class="col-2 pl-5 pt-5 pb-5">
+
+                <!--Don't display for smaller screens-->
+                <div class="col-3 pl-5 pt-5 d-none d-md-block">
                     <div class="col-9 card statistic-card">
                         <div class="card-body">
-                            <p class="text-muted">Connection ID</p>
-                            <p id="device-id">
-                                ICE-12272
-                            </p>
+                            <h4 class="text-muted">Information</h4>
                             <hr />
                             <p id="connected-device" class="text-muted" class="mt-4">
                                 <span id="device-count">3</span> connected devices
                             </p>
+                            <p id="connected-device" class="text-muted" class="mt-4">
+                                <span id="device-count">30</span> existing files
+                            </p>
                         </div>
                     </div>
                 </div>
+
                 <div class="col l-files p-4">
                     <div class="row ml-3">
                         <h4>All Files</h4>
@@ -59,66 +71,33 @@
                     </div>
 
                     <div class="col-12 mt-4">
-                        <ul class="list-group">
-                            <li class="list-group-item">
-                                <div class="row">
-                                    <div class="col">
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col" id='fileMedium'>
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col" id="fileTime">
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col actions pr-3">
-                                        <img id="deleteFile" src="delete.svg">
-                                        <img id="downloadFile" src="download.svg">
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item">
-                                <div class="row">
-                                    <div class="col">
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col sent" id='fileMedium'>
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col" id="fileTime">
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col actions pr-3">
-                                        <img id="deleteFile" src="delete.svg">
-                                        <img id="downloadFile" src="download.svg">
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item">
-                                <div class="row">
-                                    <div class="col">
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col" id='fileMedium'>
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col" id="fileTime">
-                                        Cras justo odio
-                                    </div>
-                                    <div class="col actions pr-3">
-                                        <img id="deleteFile" src="delete.svg">
-                                        <img id="downloadFile" src="download.svg">
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
+                        <ul class="list-group file-list" id="fileList"></ul>
+
+                        <center>
+                            <div id="loader"></div>
+                            <div id="no-files">
+                                👀
+                                <br />
+                                No Files Uploaded
+                            </div>
+                            <div id="errorDiv">
+                                😩
+                                <br />
+                                Damn! <br /> I encountered an error
+                            </div>
+                        </center>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <script src="./js/subscriber.js"></script>
-    <script src="./js/client.js"></script>
 </body>
+<footer>
+    <script src="./constants.js"></script>
+    <script src="./js/subscriber.js"></script>
+    <script src="./js/_requests.js"></script>
+    <script src="./js/onclicks.js"></script>
+    <script src="./js/client.js"></script>
+</footer>
 
 </html>
