@@ -3,7 +3,7 @@ const Utils = require("./js/utils");
 
 const getUtils = new Utils();
 
-const appName = "Ace Share";
+const appName = "Ace";
 exports.appName = appName;
 
 const app_dir = __dirname;
@@ -16,12 +16,14 @@ const defaultHeight = 100;
 exports.indexConfiguration = {
   width: defaultWidth,
   height: defaultHeight,
-  title: "Ace Share",
-  //resizable: false,
+  title: "Ace",
+  resizable: false,
   frame: getUtils.isMacOS(),
+  alwaysOnTop: true,
+  icon: './build/icon.png',
   webPreferences: {
     nodeIntegration: true,
     preload: path.join(__dirname, "js/preload.js"),
   },
-  showDevTools: true,
+  showDevTools: false,
 };

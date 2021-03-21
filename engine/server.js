@@ -10,18 +10,14 @@
  * range you prefer or probably when we have to connect
  * more than 1000 devices
  */
-const Utils = require("../js/utils");
+const utils = new (require("../js/utils"))();
 const Config = require("../config");
 const Constants = require('./public/constants')
-const Storage = require('./storage');
-
+const storage = new (require('./storage'))();
 const express = require("express");
 
-const utils = new Utils();
-const storage = new Storage()
-
 const app = express();
-const port = 3000; // TODO: constrain the port to (2500 - 4500)
+const port = 3000; // TODO: randomize the port between (2500 - 4500)
 
 var server = undefined;
 
@@ -97,6 +93,10 @@ class Server {
 
   getServerUrl() {
     return this.serverUrl;
+  }
+
+  getSettingsUrl() {
+    return this.serverUrl + '/settings.html';
   }
 }
 

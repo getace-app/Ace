@@ -1,16 +1,15 @@
 const { appBarColor } = require("./_colors");
-const Utils = require("./utils");
+const getUtils = new (require("./utils"))();
 
-const frostTitlebar = require("custom-electron-titlebar");
-
-const getUtils = new Utils();
+const Titlebar = require("custom-electron-titlebar");
+const { appName } = require("../config");
 
 window.addEventListener("DOMContentLoaded", () => {
-  new frostTitlebar.Titlebar({
-    backgroundColor: frostTitlebar.Color.fromHex(appBarColor),
+  new Titlebar.Titlebar({
+    backgroundColor: Titlebar.Color.fromHex(appBarColor),
     maximizable: false,
     menu: null,
-    title: "Frost Share",
+    title: appName,
     titleHorizontalAlignment: "left",
   });
 
