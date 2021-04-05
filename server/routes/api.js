@@ -1,7 +1,7 @@
 var express = require('express');
 var router = express.Router();
 
-const moment = require('moment')
+const path = require('path')
 
 const Constants = require('../public/constants')
 const storage = new (require('../storage'))();
@@ -21,7 +21,7 @@ exports.listFilesIn = (dir) => {
         {
             name: '..',
             permissions: '',
-            absolutePath: btoa(`${dir}\\..`),
+            absolutePath: btoa(`${dir}/..`),
             createdOn: function () {
                 return ''
             }
@@ -29,7 +29,7 @@ exports.listFilesIn = (dir) => {
     ]
 
     fs.readdirSync(dir).forEach(file => {
-        let absolutePath = `${dir}\\${file}`
+        let absolutePath = `${dir}/${file}`
 
         stats = fs.statSync(absolutePath)
         let size = stats.size
@@ -51,7 +51,7 @@ exports.listFilesIn = (dir) => {
     })
 
     return {
-        directory: dir,
+        directory: path.normalize(dir),
         files
     }
 }
