@@ -44,7 +44,7 @@
                 Object.keys(allFileItems).forEach(key => {
                     let item = allFileItems[key]
                     item = $(item)
-                    if (!item.html().toLowerCase().includes(value)) {
+                    if (!item.html().toLowerCase().includes(value.toLowerCase())) {
                         item.css('display', 'none')
                     }
                 })

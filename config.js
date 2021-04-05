@@ -17,7 +17,7 @@ exports.indexConfiguration = {
   width: defaultWidth,
   height: defaultHeight,
   title: "Ace",
-  resizable: true,
+  resizable: false,
   frame: getUtils.isMacOS(),
   alwaysOnTop: true,
   icon: './build/icon.png',
