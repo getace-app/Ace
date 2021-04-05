@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html class="no-js">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/png" href="/imgs/icon.png">
+    <title>Ace</title>
+
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/bootstrap/bootstrap.min.css">
+
+    <script src="/js/bootstrap/jquery.js"></script>
+    <script src="/js/bootstrap/bootstrap.min.js"></script>
+</head>
+
+<body>
+    <div class="p-1">
+        <p>Directory : <span id='directorySpan'>{{directory}}</span></p>
+        <div>
+            <h4>Files</h4>
+            <input placeholder="Find in directory" id='findInDirectory'>
+            <div class="pl-4 mt-4">
+                {{#files}}
+                <p key="{{name}}" class='file-item'>
+                    <a href='/files/{{absolutePath}}'>{{name}}</a>
+                    <span>{{createdOn}}</span>
+                    <span>{{permissions}}</span>
+                    <span>{{sizeConverted}}</span>
+                </p>
+                {{/files}}
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function rerenderLists(value) {
+        try {
+            const allFileItems = $('.file-item')
+            if (value === '') allFileItems.css('display', 'block')
+            else {
+                Object.keys(allFileItems).forEach(key => {
+                    let item = allFileItems[key]
+                    item = $(item)
+                    if (!item.html().toLowerCase().includes(value)) {
+                        item.css('display', 'none')
+                    }
+                })
+            }
+        } catch (e) { }
+    }
+
+    $(document).ready(function () {
+        $('#findInDirectory').on('keyup', function (e) {
+            rerenderLists($(e.target).val())
+        })
+        rerenderLists($('#findInDirectory').val())
+    })
+</script>
+
+</html>

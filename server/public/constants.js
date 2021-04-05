@@ -3,12 +3,15 @@ const CONNECTION_ID = "connection_id"
 
 const DATA = "data"
 
+
 // export the constants
 try {
 
-    exports.CONNECTION_ID = CONNECTION_ID
+    exports.CONNECTION_ID = "CONNECTION_ID"
 
-    exports.DATA = DATA
+    exports.DEFAULT_DIR = "DEFAULT_DIR",
+
+    exports.DATA = "DATA"
 
     exports.DATA_FRAME = {
         /**

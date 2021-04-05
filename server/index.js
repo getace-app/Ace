@@ -20,17 +20,39 @@ const app = express();
 const port = 3000; // TODO: randomize the port between (2500 - 4500)
 
 var server = undefined;
+const mustacheExpress = require('mustache-express')
+
+var { apiRouter, files } = require('./routes/api');
+const fs = require('fs')
+const path = require('path');
+const downloadsFolder = require('downloads-folder');
+
 
 class Server {
   constructor() {
     this.serverUrl = "http://" + utils.getLocalIp() + ":" + port;
 
+    app.engine('html', mustacheExpress())
+    app.set('view engine', 'html')
+    app.set('views', __dirname + '/views')
+
     // set the static directories
     app.use(express.static(__dirname + "/public"));
     app.use(express.static(Config.appDir + "/resources"));
+    
+    // set routes
+    app.use('/api', apiRouter)
 
     // prepare all needed data
     initAppServer();
+
+    app.get('/', (req, res) => {
+      files(req, res)
+    })
+
+    app.get('/files/:absolutePath*?', (req, res) => {
+      files(req, res, false)
+    })
 
     // make all routing next
     // get a value from the Storage
@@ -92,7 +114,7 @@ class Server {
   }
 
   getServerUrl(forceLocal = false) {
-    return forceLocal ? `http://localhost:${port}` :this.serverUrl;
+    return forceLocal ? `http://localhost:${port}` : this.serverUrl;
   }
 
   getSettingsUrl() {
@@ -111,6 +133,11 @@ const initAppServer = () => {
     storage.getData(Constants.CONNECTION_ID) === null || storage.getData(Constants.CONNECTION_ID) === ""
     || forceIdUpdate)
     storage.saveData(Constants.CONNECTION_ID, utils.generateRandomDigits(16))
+
+  // Default/index directory
+  if (storage.getData(Constants.DEFAULT_DIR) === undefined ||
+    storage.getData(Constants.DEFAULT_DIR) === null || storage.getData(Constants.DEFAULT_DIR) === "" || forceDataUpdate)
+    storage.saveData(Constants.DEFAULT_DIR, downloadsFolder())
 
   // check if there is an existing data
   if (storage.getData(Constants.DATA) === undefined ||

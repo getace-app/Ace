@@ -2,7 +2,7 @@
 const config = require("../config");
 
 // Import the Server class
-const server = new (require("../engine/server"))();
+const server = new (require("../server"))();
 
 // Open url dependency
 const opn = require("opn");
