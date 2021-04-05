@@ -91,8 +91,8 @@ class Server {
     if (server !== undefined) server.close();
   }
 
-  getServerUrl() {
-    return this.serverUrl;
+  getServerUrl(forceLocal = false) {
+    return forceLocal ? `http://localhost:${port}` :this.serverUrl;
   }
 
   getSettingsUrl() {

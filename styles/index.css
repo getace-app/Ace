@@ -123,6 +123,32 @@
   padding: 4px;
 }
 
-.btn:hover, .menubar-button:hover {
+.btn:hover, .menubar-button:hover, #maximize:hover, #close:hover {
   cursor: pointer;
+}
+
+.menubar-toolbar {
+  width: 90vw;
+  height: 20px;
+  margin-bottom: 20px;
+}
+
+#maximize, #minimize {
+  width: 12px;
+  float: right;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+#close {
+  float: right;
+  cursor: pointer;
+}
+
+#minimize {
+  margin-top:  -2px;
+}
+
+#copyIcon, #copyCompletedIcon, #refreshIpAddress img, #close {
+  width: 17px;
 }

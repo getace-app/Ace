@@ -1,14 +1,26 @@
 const $ = require('jquery')
 const Utils = new (require("../js/utils"))();
-const mainWindow = require('electron-main-window').getMainWindow();
+const { app, BrowserWindow } = require("electron").remote;
+const createWindow = require('../MainWindow');
 
 const ipAddressSpan = $('#ipAddress')
 const copyIcon = $('#copyIcon')
+const copyIpAddressBtn = $('#copyIpAddress')
 const copyCompletedIcon = $('#copyCompletedIcon')
 const refreshIpAddess = $('#refreshIpAddress')
 
+const localIp = () => {
+    copyIpAddressBtn.hide()
+    let ip = Utils.getLocalIp()
+
+    if(ip && ip.includes('.')){
+        copyIpAddressBtn.show()
+        return ip
+    } else return 'At Home'
+}
+
 $(document).ready(function () {
-    ipAddressSpan.html(Utils.getLocalIp)
+    ipAddressSpan.html(localIp)
 
     $('#ipAddress, #copyIpAddress').on('click', function () {
         copyTextToClipboard(ipAddressSpan.html())
@@ -21,19 +33,38 @@ $(document).ready(function () {
     })
 
     refreshIpAddess.on('click', function(){
-        ipAddressSpan.html(Utils.getLocalIp)
+        ipAddressSpan.html(localIp)
         $(this).find('img').addClass('animate__animated animate__rotateIn')
         setTimeout(() => {
             $(this).find('img').removeClass('animate__animated animate__rotateIn')
         }, 1000)
     })
 
-    $('.container').on('click', function(){
-        if(mainWindow.isMinimized)
-            mainWindow.focus()
-        mainWindow.hide()
-        mainWindow.show()
+    $('#maximize').on('click', function(){
+        const allWindows = BrowserWindow.getAllWindows()
+        if(allWindows.length > 1){
+            for(let i = 0; i < allWindows.length; i++){
+                allWindows[i].show()
+            }
+        } else {
+            createWindow(BrowserWindow)
+        }
     })
+
+    $('#minimize').on('click', function(){
+        const allWindows = BrowserWindow.getAllWindows()
+        for(let i = 0; i < allWindows.length; i++){
+            allWindows[i].minimize()
+        } 
+    })
+
+    $('#close').on('click', function(){
+        app.quit()
+    })
+
+    setInterval(function(){
+        ipAddressSpan.html(localIp)
+    }, 15000)
 });
 
 function fallbackCopyTextToClipboard(text) {

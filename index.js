@@ -2,19 +2,9 @@
 const { menubar } = require('menubar');
 const { app, BrowserWindow } = require("electron");
 const { indexConfiguration, appName } = require("./config");
+const createWindow = require('./MainWindow');
 
 require("electron-reload")(__dirname);
-
-function createWindow() {
-  let win = new BrowserWindow(indexConfiguration);
-
-  win.removeMenu();
-
-  win.loadFile("./panes/index.html");
-
-  // Open the DevTools.
-  if (indexConfiguration.showDevTools) win.webContents.openDevTools();
-}
 
 app.whenReady().then(createWindow);
 
@@ -39,15 +29,15 @@ app.on("activate", () => {
 // code. You can also put them in separate files and require them here.
 
 const mb = menubar({
-  index : `file://${__dirname}/panes/menubar.html`,
-  icon: `${__dirname}/resources/menubar/menu-bar-icon.png`,
+  index: `file://${__dirname}/panes/menu.html`,
+  icon: `${__dirname}/resources/menu/menu-bar-icon.png`,
   tooltip: appName,
-  browserWindow : {
+  browserWindow: {
     width: indexConfiguration.width,
     height: indexConfiguration.height,
-    resizable: false,
-    // alwaysOnTop: true,
-    webPreferences : {
+    resizable: indexConfiguration.resizable,
+    alwaysOnTop: true,
+    webPreferences: {
       nodeIntegration: true
     }
   }
@@ -55,10 +45,11 @@ const mb = menubar({
 
 mb.on('ready', () => {
   console.log('app is ready');
-  // your app code here
 });
 
 mb.on('after-create-window', () => {
-  if(indexConfiguration.showDevTools)
+  // mb.window.webContents.executeJavaScript(`document.documentElement.innerHTML`)
+  //   .then(result => console.log(result))
+  if (indexConfiguration.showDevTools)
     mb.window.openDevTools()
 });

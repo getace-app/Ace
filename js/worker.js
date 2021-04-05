@@ -51,10 +51,6 @@ const setPowerIcon = () => {
 };
 
 function openUrl(url) {
-  // if default is set in the local storage
-  // specify the app to open in
-  // opn('http://sindresorhus.com', {app: 'firefox'});
-  // TODO: add capability to add default app to open url
   opn(url)
 }
 
@@ -85,7 +81,7 @@ $('document').ready(function () {
     if (currentServerState === 0) {
       powerButton.click();
     }
-    openUrl(server.getServerUrl());
+    openUrl(server.getServerUrl(true));
   })
 
   // launch settings page

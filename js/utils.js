@@ -40,7 +40,7 @@ class Utils {
 
   // obtain the PC's local Internet Protocol
   getLocalIp() {
-    return provideLocalIp();
+    return provideLocalIp() ? provideLocalIp() : 'localhost';
   }
 
   // generate a random digits
