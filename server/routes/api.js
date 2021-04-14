@@ -21,7 +21,7 @@ exports.listFilesIn = (dir) => {
         {
             name: '..',
             permissions: '',
-            absolutePath: btoa(`${dir}/..`),
+            absolutePath: btoa(unescape(`${dir}/..`)),
             createdOn: function () {
                 return ''
             }
@@ -38,7 +38,7 @@ exports.listFilesIn = (dir) => {
         files[files.length] = {
             name: file,
             permissions: permissions,
-            absolutePath: btoa(absolutePath),
+            absolutePath: btoa(unescape(absolutePath)),
             ...stats,
             sizeConverted: function(){
                 const { value, unit } = byteSize(size)
@@ -61,7 +61,7 @@ exports.files = (req, res, json = false) => {
     try {
 
         if (absolutePath)
-            absolutePath = atob(absolutePath)
+            absolutePath = atob(escape(absolutePath))
 
         let result
         if(absolutePath == undefined){
