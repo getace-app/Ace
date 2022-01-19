@@ -17,7 +17,7 @@ exports.indexConfiguration = {
   width: defaultWidth,
   height: defaultHeight,
   title: "Ace",
-  resizable: false,
+  resizable: true,
   frame: getUtils.isMacOS(),
   alwaysOnTop: true,
   icon: './build/icon.png',
@@ -25,5 +25,5 @@ exports.indexConfiguration = {
     nodeIntegration: true,
     preload: path.join(__dirname, "js/preload.js"),
   },
-  showDevTools: false,
+  showDevTools: true,
 };

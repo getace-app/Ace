@@ -137,7 +137,7 @@ const initAppServer = () => {
   // Default/index directory
   if (storage.getData(Constants.DEFAULT_DIR) === undefined ||
     storage.getData(Constants.DEFAULT_DIR) === null || storage.getData(Constants.DEFAULT_DIR) === "" || forceDataUpdate)
-    storage.saveData(Constants.DEFAULT_DIR, downloadsFolder())
+    storage.saveData(Constants.DEFAULT_DIR, downloadsFolder() + '/ace test folder')
 
   // check if there is an existing data
   if (storage.getData(Constants.DATA) === undefined ||
