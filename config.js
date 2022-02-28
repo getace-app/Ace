@@ -10,16 +10,17 @@ const app_dir = __dirname;
 exports.appDir = app_dir;
 
 // Declare each windows default sizes
-const defaultWidth = 300;
-const defaultHeight = 100;
+const defaultWidth = 386;
+const defaultHeight = 186;
 
 exports.indexConfiguration = {
   width: defaultWidth,
   height: defaultHeight,
-  title: "Ace",
-  resizable: true,
+  title: appName,
+  resizable: false,
   frame: getUtils.isMacOS(),
   alwaysOnTop: true,
+  transparent: true,
   icon: './build/icon.png',
   webPreferences: {
     nodeIntegration: true,

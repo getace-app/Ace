@@ -1,34 +1,82 @@
+@import url('fonts/Sora-Regular.ttf');
+
 html, body {
-  background-color: #181b20;
-  overflow: hidden;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-  -webkit-touch-callout: none; /* iOS Safari */
+    overflow: hidden;
+    font-family: 'Sora', Arial, Helvetica, sans-serif;
+    -webkit-touch-callout: none; /* iOS Safari */
     -webkit-user-select: none; /* Safari */
-     -khtml-user-select: none; /* Konqueror HTML */
-       -moz-user-select: none; /* Old versions of Firefox */
-        -ms-user-select: none; /* Internet Explorer/Edge */
-            user-select: none; /* Non-prefixed version, currently
-                                  supported by Chrome, Edge, Opera and Firefox */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none;
+    border-radius: 24px;
+    height: 98%;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    border-collapse: separate;
 }
 
-.window-title {
-  color: rgba(255, 255, 255, 0.651);
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 100;
-  font-size: 1em;
+body {
+    -webkit-background-clip: padding-box;
+    -moz-background-clip:    padding;
+    background-clip:         padding-box;
+    border-radius: 24px;
+    border: solid 2px rgba(255, 255, 255, 0.16);
+    background: linear-gradient(to right, rgba(255, 255, 255, .3), rgb(255, 255, 255, .4));
+    border-collapse: separate;
 }
 
 .container-after-titlebar {
-  overflow: hidden !important;
-  -webkit-touch-callout: none; /* iOS Safari */
-  -webkit-user-select: none; /* Safari */
-  -khtml-user-select: none; /* Konqueror HTML */
-  -moz-user-select: none; /* Old versions of Firefox */
-  -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+    overflow: hidden !important;
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
 }
 
-.titlebar {
-  background: none;
-  padding-left: 7px !important;
+body.win-body .titlebar {
+    background: none;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 35px;
+}
+
+body.win-body .window-title {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+body.win-body .window-icon-bg.inactive {
+    display: none;
+}
+
+body.win-body .titlebar .window-controls-container .window-icon {
+    background: rgba(199, 199, 199, 0.68);
+}
+
+body.win-body .titlebar .window-controls-container .window-icon-bg {
+    width: 9px;
+    margin-right: 20px;
+}
+
+body.win-body .titlebar .window-controls-container .window-icon-bg:first-child {
+    padding-right: 10px;
+}
+
+body.win-body .titlebar .window-controls-container .window-icon-bg {
+    cursor: pointer;
+}
+
+body.win-body .titlebar .window-controls-container .window-icon-bg:hover,
+body.win-body .titlebar .window-controls-container .window-icon-bg.window-close-bg:hover {
+    background-color: transparent !important;
+    color: white;
+}
+
+body.win-body .titlebar .window-controls-container .window-icon:hover {
+    background: white;
 }

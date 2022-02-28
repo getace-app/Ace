@@ -47,7 +47,7 @@ const setPowerIcon = () => {
 
   document.title = config.appName + " - " + stateText;
 
-  $('.indicator').css('background', !isOff ? '#00a100' : '#696868')
+  // $('.indicator').css('background', !isOff ? '#00a100' : '#696868')
 };
 
 function openUrl(url) {
