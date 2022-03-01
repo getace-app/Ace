@@ -36,47 +36,6 @@
   margin-right: 20px;
 }
 
-.btn {
-  width: 50px;
-  height: 50px;
-  margin-top: 10px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  margin-right: 20px;
-  background: #5c5c5c;
-}
-
-.btn.disabled {
-  background: none;
-  color: #696868;
-  font-weight: 700;
-  font-size: medium;
-  cursor: default;
-}
-
-.btn img {
-  width: 30px;
-  height: 30px;
-}
-
-.btn:hover {
-  background: #504d4d;
-}
-
-.btn.disabled {
-  background: none;
-}
-
-.btn.disabled span {
-  font-size: 0.8em;
-  font-weight: bold;
-}
-
-.btn:focus, .menubar-button:focus {
-  outline: none;
-}
-
 .app-info {
   text-transform: uppercase;
   font-size: medium;
@@ -124,10 +83,6 @@
   padding: 4px;
 }
 
-.btn:hover, .menubar-button:hover, #maximize:hover, #close:hover {
-  cursor: pointer;
-}
-
 .menubar-toolbar {
   width: 90vw;
   height: 20px;
@@ -152,4 +107,33 @@
 
 #copyIcon, #copyCompletedIcon, #refreshIpAddress img, #close {
   width: 17px;
+}
+
+.win-body section.controls {
+  display: flex;
+  width: 100%;
+  padding: 20px 0 10px 0;
+  justify-content: center;
+  align-content: center;
+}
+
+.win-body .wifi-info {
+  padding: 0 32px;
+  font-size: 11px;
+  display: flex;
+  align-content: center;
+  text-align: center;
+  border-radius: var(--border-radius);
+  font-family: Sora-Thin, sans-serif;
+}
+
+#wifi-name {
+  padding: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  color: white;
+  margin: 0 0 0 7px;
+  font-size: .9em;
+  letter-spacing: .07em;
 }

@@ -1,0 +1,27 @@
+.controls button.btn {
+    border-radius: 18px;
+    background: #C7C7C7;
+    width: 60px;
+    height: 60px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.controls button.btn:hover {
+    cursor: pointer;
+    background: rgba(199, 199, 199, 0.84);
+}
+
+.controls button.btn img {
+    width: 30px;
+    height: 30px;
+}
+
+.controls button.btn.disabled {
+    background: none;
+    color: #696868;
+    font-weight: 700;
+    font-size: medium;
+    cursor: default;
+}

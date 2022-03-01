@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background: none">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,28 +8,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../styles/_global.css">
     <link rel="stylesheet" href="../styles/index.css">
-
+    <link rel="stylesheet" href="../styles/controls.css">
 </head>
-
-<body class="win-body">
+<body class="win-body" style="background: none">
+<div class="frame">
+    <section class="controls">
+        <button class="btn" id="power">
+            <img src="../resources/controls/icons8_shutdown%201.svg" alt="Power button"/>
+        </button>
+        <button class="btn" id="barcode">
+            <img src="../resources/controls/icons8_qr_code%201.svg" alt="Power button"/>
+        </button>
+        <button class="btn" id="settings">
+            <img src="../resources/controls/icons8_settings%201.svg" alt="Power button"/>
+        </button>
+        <button class="btn" id="history">
+            <img src="../resources/controls/icons8_time_machine%201.svg" alt="Power button"/>
+        </button>
+    </section>
+    <section class="wifi-info">
+        <!--        Hotspot connected name -->
+        <img width="12" src="../resources/controls/wifi.svg" alt="WiFi Icon"/>
+        <p id="wifi-name">Adegoke Mifi</p>
+    </section>
     <div class="pane">
-<!--        <div class="indicator"></div>-->
-<!--        <button class="btn" id="power">-->
-<!--            <img id="powerIcon" src="../resources/power-off.svg" />-->
-<!--        </button>-->
+        <!--        <div class="indicator"></div>-->
 
-<!--        <button class="btn" id="launch">-->
-<!--            <img src="../resources/launch.svg" />-->
-<!--        </button>-->
 
-<!--        <button class="btn" id="settings">-->
-<!--            <img src="../resources/settings.svg" />-->
-<!--        </button>-->
+        <!--        <button class="btn" id="launch">-->
+        <!--            <img src="../resources/launch.svg" />-->
+        <!--        </button>-->
 
-<!--        <button class="btn disabled app-info" id="appName">-->
-<!--            <span id='appname'></span> <span id='appversion'>v0.0.1</span>-->
-<!--        </button>-->
+        <!--        <button class="btn" id="settings">-->
+        <!--            <img src="../resources/settings.svg" />-->
+        <!--        </button>-->
+
+        <!--        <button class="btn disabled app-info" id="appName">-->
+        <!--            <span id='appname'></span> <span id='appversion'>v0.0.1</span>-->
+        <!--        </button>-->
     </div>
+</div>
 </body>
 <footer>
     <script src="../js/worker.js"></script>
