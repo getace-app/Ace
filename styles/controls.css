@@ -1,15 +1,17 @@
 .controls button.btn {
     border-radius: 18px;
-    background: #C7C7C7;
+    background: var(--controls-btn-bg);
     width: 60px;
     height: 60px;
     margin: 10px;
     border: none;
+    outline: none;
     cursor: pointer;
 }
 
 .controls button.btn:hover {
     cursor: pointer;
+    outline: none;
     background: rgba(199, 199, 199, 0.84);
 }
 
@@ -24,4 +26,52 @@
     font-weight: 700;
     font-size: medium;
     cursor: default;
+}
+
+#power.on {
+    background: #0C8F11;
+    animation: animPowerButtonOnBg .5s ease-in-out;
+}
+
+#power.on img {
+    animation: rotatePowerButtonIconOn .3s linear;
+}
+
+#power.off {
+    background: var(--controls-btn-bg);
+    animation: animPowerButtonOffBg .5s ease-in-out;
+}
+
+#power.off img {
+    animation: rotatePowerButtonIconOff .3s linear;
+}
+
+@keyframes animPowerButtonOnBg {
+    0% {
+        background: var(--controls-btn-bg);
+    }
+    100% {
+        background: #0C8F11;
+    }
+}
+
+@keyframes rotatePowerButtonIconOn {
+    100% {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes animPowerButtonOffBg {
+    100% {
+        background: var(--controls-btn-bg);
+    }
+    0% {
+        background: #0C8F11;
+    }
+}
+
+@keyframes rotatePowerButtonIconOff {
+    100% {
+        transform: rotate(-180deg);
+    }
 }
