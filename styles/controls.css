@@ -21,11 +21,9 @@
 }
 
 .controls button.btn.disabled {
-    background: none;
-    color: #696868;
-    font-weight: 700;
-    font-size: medium;
-    cursor: default;
+    background: var(--controls-btn-bg);
+    cursor: not-allowed;
+    opacity: .5;
 }
 
 #power.on {

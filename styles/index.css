@@ -127,8 +127,16 @@
   font-family: Sora-Thin, sans-serif;
 }
 
+.win-body .wifi-info:first-child{
+  padding-right: 10px;
+}
+
+.win-body .wifi-info:last-child{
+  padding-left: 10px;
+}
+
 .wifi-info.ip-address {
-  font-family: Sora;
+  font-family: Sora, serif;
 }
 
 .wifi-info .info {

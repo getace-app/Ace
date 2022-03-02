@@ -88,12 +88,21 @@ class Server {
     }
 
     getServerUrl(forceLocal = false) {
+        // noinspection HttpUrlsUsage
         return forceLocal ? `http://localhost:${this.serverPort}`
-            : `${this.serverUrl}:${this.serverPort}`;
+            : `http://${this.serverUrl}:${this.serverPort}`;
     }
 
-    getSettingsUrl() {
+    barcodeUrl() {
+        return `${this.getServerUrl()}/barcode.html`;
+    }
+
+    settingsUrl() {
         return this.serverUrl + '/settings.html';
+    }
+
+    deviceHistoryUrl() {
+        return this.serverUrl + '/deviceHistory.html';
     }
 }
 

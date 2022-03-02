@@ -4,31 +4,28 @@ const config = require("../config");
 // Import the Server class
 const {Server} = require("../server");
 
-// Open url dependency
-const opn = require("opn");
-
 // jquery
 const $ = require('jquery')
 
 // logger
 const {Logger} = require("../utils/Logger");
 const {InternetProtocolUtils} = require("../utils/InternetProtocolUtils");
+const {openUrl} = require("../utils/General");
 const LOG_TAG = 'controls.js'
 
-function loadWifiName() {
-    const ipAddressLabel = $('p#wifi-name')
-    InternetProtocolUtils.wifiName()
-        .then(name => ipAddressLabel.text(name))
-}
+const allControlButtons = $('.controls button.btn.dependent')
+const powerButton = $('#power')
+const powerButtonIcon = $('#power img:first-child')
+const barcodeButton = $('#barcode')
+const settingsButton = $('#settings')
+const historyButton = $('#history')
 
-$('document').ready(function () {
-    const powerButton = $('#power')
-    const powerButtonIcon = $('#power img:first-child')
+// info section
+const ipAddressContainer = $('.wifi-info.ip-address')
+const ipAddressLabel = $('p#ip-address')
 
-    // info section
-    const ipAddressContainer = $('.wifi-info.ip-address')
-    const ipAddressLabel = $('p#ip-address')
-
+function setControlsListeners() {
+    // control the server state
     powerButton.on('click', function () {
         const self = $(this)
         const currentState = self.attr('data-state')
@@ -41,6 +38,7 @@ $('document').ready(function () {
             newState = 'off'
             Server.stopServer({
                 completed: instance => {
+                    allControlButtons.addClass('disabled')
                     ipAddressContainer.fadeOut()
                     Logger.info(LOG_TAG, "Server turned off!")
                 }
@@ -48,6 +46,7 @@ $('document').ready(function () {
         } else {
             Server.startServer({
                 completed: server => {
+                    allControlButtons.removeClass('disabled')
                     ipAddressContainer.fadeIn()
                     ipAddressLabel.html(server.getServerUrl())
                 }
@@ -63,5 +62,45 @@ $('document').ready(function () {
         })
     })
 
+    // TODO: remove this
+    powerButton.click()
+
+    // open barcode
+    barcodeButton.on('click', function(){
+        console.log(Server.barcodeUrl())
+        openUrl(Server.barcodeUrl(), () => {
+            Logger.info(LOG_TAG, "Opened the barcode webpage")
+        })
+    })
+
+    // open settings
+    settingsButton.on('click', function(){
+        console.log(Server.settingsUrl())
+        openUrl(Server.settingsUrl(), () => {
+            Logger.info(LOG_TAG, "Opened the settings page")
+        })
+    })
+
+    // open history
+    historyButton.on('click', function(){
+        console.log(Server.deviceHistoryUrl())
+        openUrl(Server.deviceHistoryUrl(), () => {
+            Logger.info(LOG_TAG, "Opened the history webpage")
+        })
+    })
+}
+
+function loadWifiName() {
+    const ipAddressLabel = $('p#wifi-name')
+    InternetProtocolUtils.wifiName()
+        .then(name => ipAddressLabel.text(name))
+}
+
+
+$('document').ready(function () {
+    // set the control button listeners
+    setControlsListeners()
+
+    // set the currently connected Wi-Fi name
     loadWifiName()
 })
