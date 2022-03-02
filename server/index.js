@@ -10,116 +10,91 @@
  * range you prefer or probably when we have to connect
  * more than 1000 devices
  */
-const utils = new (require("../js/utils"))();
+const mustacheExpress = require('mustache-express')
+const express = require("express");
+const app = express();
+
 const Config = require("../config");
 const Constants = require('./public/constants')
-const storage = new (require('./storage'))();
-const express = require("express");
+let {apiRouter} = require('./routes/api');
+const {filesRouter} = require("./routes/files");
 
-const app = express();
-const port = 3000; // TODO: randomize the port between (2500 - 4500)
-
-var server = undefined;
-const mustacheExpress = require('mustache-express')
-
-var { apiRouter, files } = require('./routes/api');
-const fs = require('fs')
-const path = require('path');
-const downloadsFolder = require('downloads-folder');
-
+// prepare logger
+const {Logger} = require("../utils/Logger");
+const {Storage} = require("./storage");
+const {OsPathUtils} = require("../utils/OsPathUtils");
+const {generateRandomDigits} = require("../utils/General");
+const {getLocalIp} = require("../utils/InternetProtocolUtils");
+const LOG_TAG = 'Server/index.js'
 
 class Server {
-  constructor() {
-    this.serverUrl = "http://" + utils.getLocalIp() + ":" + port;
 
-    app.engine('html', mustacheExpress())
-    app.set('view engine', 'html')
-    app.set('views', __dirname + '/views')
+    constructor() {
+        Logger.info(LOG_TAG, 'Constructing the a server instance')
 
-    // set the static directories
-    app.use(express.static(__dirname + "/public"));
-    app.use(express.static(Config.appDir + "/resources"));
-    
-    // set routes
-    app.use('/api', apiRouter)
+        this.localIp = getLocalIp()
+        this.serverUrl = `${this.localIp}`;
+        Logger.info(LOG_TAG, `Generated needed shared ip-address -> ${this.serverUrl}`)
 
-    // prepare all needed data
-    initAppServer();
+        app.engine('html', mustacheExpress())
+        app.set('view engine', 'html')
+        app.set('views', __dirname + '/views')
+        Logger.info(LOG_TAG, "Prepared view engines...")
 
-    app.get('/', (req, res) => {
-      files(req, res)
-    })
+        // set the static directories
+        app.use(express.static(__dirname + "/public"));
+        app.use(express.static(Config.appDir + "/resources"));
+        Logger.info(LOG_TAG, "Prepared static files...")
 
-    app.get('/files/:absolutePath*?', (req, res) => {
-      files(req, res, false)
-    })
+        // set routes
+        app.use('/api', apiRouter)
+        app.use('/', filesRouter)
+        Logger.info(LOG_TAG, "Prepared routers...")
 
-    // make all routing next
-    // get a value from the Storage
-    app.get("/getData", (req, res) => {
-      const params = req.query
-      res.send(storage.getData(params.key))
-    })
+        // prepare all needed data
+        initAppServer()
+        Logger.info(LOG_TAG, "Prepared localStorage...")
+    }
 
-    // delete a file from the server's data
-    app.delete("/removeFile", (req, res) => {
-      const params = req.query
+    startServer({ completed = undefined}) {
+        Logger.info(LOG_TAG, "Attempting to start server");
 
-      var currentData = JSON.parse(storage.getData(Constants.DATA))
-      var newData = {}
-
-      // filter out deleted key
-      const newKeys = Object.keys(currentData['files'])
-      newKeys.filter(key => key !== params.id).map(key => {
-        newData[key] = currentData['files'][key]
-      })
-
-      currentData = {
-        files: {
-          ...newData
+        if(this.serverState === ServerStates.RUNNING){
+            Logger.info(LOG_TAG, "Server already running...")
+            Logger.info(LOG_TAG, `Server IP Address -> ${this.getServerUrl()}`);
+            return
         }
-      }
 
-      // store the new data
-      storage.saveData(Constants.DATA, JSON.stringify(currentData))
+        this.server = app.listen(0, () => {
+            this.serverPort = this.server.address().port
+            Logger.info(LOG_TAG, `Server IP Address -> ${this.getServerUrl()}`);
 
-      res.send("File removed!")
-    })
+            this.serverState = ServerStates.RUNNING
 
-    // download file
-    app.get("/download/:id", (req, res) => {
-      const params = req.params
-      const files = JSON.parse(storage.getData(Constants.DATA))['files']
-      const file = files[params.id]
+            completed && completed(this)
+        });
+    }
 
-      if (file === undefined)
-        res.send(`File [${params.id}] not found`)
+    stopServer({ completed = undefined}) {
+        Logger.info(LOG_TAG, "Server stopped, goodbye!");
 
-      else res.download(file.path)
-    })
-  }
+        if (this.serverState !== ServerStates.STOPPED &&
+            this.server !== undefined)
+            this.server.close();
 
-  startServer() {
-    console.log("Server started!");
+        this.serverState = ServerStates.STOPPED
 
-    server = app.listen(port, () => {
-      console.log(`Server IP Address : ${this.serverUrl}`);
-    });
-  }
+        completed && completed(this)
+    }
 
-  stopServer() {
-    console.log("Server stopped!");
+    getServerUrl(forceLocal = false) {
+        return forceLocal ? `http://localhost:${this.serverPort}`
+            : `${this.serverUrl}:${this.serverPort}`;
+    }
 
-    if (server !== undefined) server.close();
-  }
-
-  getServerUrl(forceLocal = false) {
-    return forceLocal ? `http://localhost:${port}` : this.serverUrl;
-  }
-
-  getSettingsUrl() {
-    return this.serverUrl + '/settings.html';
-  }
+    getSettingsUrl() {
+        return this.serverUrl + '/settings.html';
+    }
 }
 
 // I used this to force update the data for some tests
@@ -127,22 +102,34 @@ const forceIdUpdate = false
 const forceDataUpdate = true
 
 const initAppServer = () => {
-  // set the connection ID
-  // persist this data all through the app's live time
-  if (storage.getData(Constants.CONNECTION_ID) === undefined ||
-    storage.getData(Constants.CONNECTION_ID) === null || storage.getData(Constants.CONNECTION_ID) === ""
-    || forceIdUpdate)
-    storage.saveData(Constants.CONNECTION_ID, utils.generateRandomDigits(16))
+    // set the connection ID
+    // persist this data all through the app's live time
+    if (Storage.getData(Constants.CONNECTION_ID) === undefined ||
+        Storage.getData(Constants.CONNECTION_ID) === null || Storage.getData(Constants.CONNECTION_ID) === ""
+        || forceIdUpdate)
+        Storage.saveData(Constants.CONNECTION_ID, generateRandomDigits(16))
 
-  // Default/index directory
-  if (storage.getData(Constants.DEFAULT_DIR) === undefined ||
-    storage.getData(Constants.DEFAULT_DIR) === null || storage.getData(Constants.DEFAULT_DIR) === "" || forceDataUpdate)
-    storage.saveData(Constants.DEFAULT_DIR, downloadsFolder() + '/ace test folder')
+    // Default/index directory
+    if (Storage.getData(Constants.DEFAULT_DIR) === undefined ||
+        Storage.getData(Constants.DEFAULT_DIR) === null ||
+        Storage.getData(Constants.DEFAULT_DIR) === ""
+        || forceDataUpdate) {
+        Storage.saveData(Constants.DEFAULT_DIR, OsPathUtils.homedir() + '/ace test folder')
+    }
 
-  // check if there is an existing data
-  if (storage.getData(Constants.DATA) === undefined ||
-    storage.getData(Constants.DATA) === null || storage.getData(Constants.DATA) === "" || forceDataUpdate)
-    storage.saveData(Constants.DATA, JSON.stringify(Constants.DATA_FRAME))
+    // check if there is an existing data
+    if (Storage.getData(Constants.DATA) === undefined ||
+        Storage.getData(Constants.DATA) === null ||
+        Storage.getData(Constants.DATA) === ""
+        || forceDataUpdate) {
+        Storage.saveData(Constants.DATA, JSON.stringify(Constants.DATA_FRAME))
+    }
 }
 
-module.exports = Server;
+const ServerStates = {
+    RUNNING: 1,
+    STOPPED: -1
+}
+
+exports.Server = new Server();
+exports.ServerStates = ServerStates

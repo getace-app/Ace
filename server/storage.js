@@ -27,4 +27,4 @@ class Storage {
     }
 }
 
-module.exports = Storage
+exports.Storage = new Storage()

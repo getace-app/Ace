@@ -1,7 +1,5 @@
 const path = require("path");
-const Utils = require("./js/utils");
-
-const getUtils = new Utils();
+const os = require("os");
 
 const appName = "Ace";
 exports.appName = appName;
@@ -18,7 +16,7 @@ exports.indexConfiguration = {
   height: defaultHeight,
   title: appName,
   resizable: false,
-  frame: getUtils.isMacOS(),
+  frame: os.platform() === 'darwin',
   alwaysOnTop: true,
   transparent: true,
   icon: './build/icon.png',
@@ -28,3 +26,5 @@ exports.indexConfiguration = {
   },
   showDevTools: true,
 };
+
+exports.turnOnLogging=true

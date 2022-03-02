@@ -26,10 +26,17 @@
             <img src="../resources/controls/icons8_time_machine%201.svg" alt="Power button"/>
         </button>
     </section>
-    <section class="wifi-info">
-        <!--        Hotspot connected name -->
-        <img width="12" src="../resources/controls/wifi.svg" alt="WiFi Icon"/>
-        <p id="wifi-name">Adegoke Mifi</p>
+    <section style="display: flex;justify-content: space-between">
+        <section class="wifi-info">
+            <!--        Hotspot connected name -->
+            <img width="12" src="../resources/controls/wifi.svg" alt="WiFi Icon"/>
+            <p id="wifi-name" class="info">-</p>
+        </section>
+        <section class="wifi-info ip-address" style="display: none">
+            <!--        IP Address -->
+            <p id="ip-address" class="info">-</p>
+            <img id="ip-address-copy" class="btn" width="12" src="../resources/controls/copy.svg" alt="WiFi Icon"/>
+        </section>
     </section>
 </div>
 </body>

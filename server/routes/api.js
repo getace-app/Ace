@@ -1,12 +1,12 @@
-var express = require('express');
-var router = express.Router();
+let express = require('express');
+let router = express.Router();
 
 const path = require('path')
 
 const Constants = require('../public/constants')
-const storage = new (require('../storage'))();
 const fs = require('fs')
 const byteSize = require('byte-size')
+const {Storage} = require("../storage");
 
 // fetch all files in dir
 router.get('/files/:absolutePath*?', (req, res) => {
@@ -14,7 +14,7 @@ router.get('/files/:absolutePath*?', (req, res) => {
 })
 
 exports.listFilesIn = (dir) => {
-    dir = dir != undefined ? dir : storage.getData(Constants.DEFAULT_DIR)
+    dir = dir !== undefined ? dir : Storage.getData(Constants.DEFAULT_DIR)
     let stats = fs.statSync(dir)
     let permissions = '0' + (stats.mode & parseInt('777', 8)).toString(8)
     let files = [
@@ -64,7 +64,7 @@ exports.files = (req, res, json = false) => {
             absolutePath = atob(escape(absolutePath))
 
         let result
-        if(absolutePath == undefined){
+        if(absolutePath === undefined){
             result = this.listFilesIn(absolutePath)
             this.renderViewOrJSON(res, 'files', result, json)
         } else if (fs.lstatSync(absolutePath).isDirectory()) {

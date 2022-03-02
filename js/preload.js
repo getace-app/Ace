@@ -1,5 +1,4 @@
 const { appBarColor } = require("./_colors");
-const getUtils = new (require("./utils"))();
 
 const Titlebar = require("custom-electron-titlebar");
 const { appName } = require("../config");

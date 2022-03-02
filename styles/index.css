@@ -127,13 +127,17 @@
   font-family: Sora-Thin, sans-serif;
 }
 
-#wifi-name {
+.wifi-info.ip-address {
+  font-family: Sora;
+}
+
+.wifi-info .info {
   padding: 0;
   text-align: center;
   display: flex;
   align-items: center;
   color: white;
-  margin: 0 0 0 7px;
+  margin: 0 7px;
   font-size: .9em;
   letter-spacing: .07em;
 }
