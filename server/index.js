@@ -24,7 +24,8 @@ const {Logger} = require("../utils/Logger");
 const {Storage} = require("./storage");
 const {OsPathUtils} = require("../utils/OsPathUtils");
 const {generateRandomDigits} = require("../utils/General");
-const {getLocalIp} = require("../utils/InternetProtocolUtils");
+const {getLocalIp, isServerPortAvailable} = require("../utils/InternetProtocolUtils");
+const {LAST_IP_PORT_KEY} = require("./public/constants");
 const LOG_TAG = 'Server/index.js'
 
 class Server {
@@ -65,14 +66,24 @@ class Server {
             return
         }
 
-        this.server = app.listen(0, () => {
-            this.serverPort = this.server.address().port
-            Logger.info(LOG_TAG, `Server IP Address -> ${this.getServerUrl()}`);
+        // get last saved server port for use
+        const self = this
+        const lastServerPort = Storage.getData(LAST_IP_PORT_KEY)
+        isServerPortAvailable(lastServerPort, function onLoaded(port){
+            self.server = app.listen(port, () => {
+                self.serverPort = self.server.address().port
 
-            this.serverState = ServerStates.RUNNING
+                // save this port in the storage for usage another time
+                Storage.saveData(LAST_IP_PORT_KEY, self.serverPort)
+                Logger.info(LOG_TAG, `Saved port ${self.serverPort} to storage`)
 
-            completed && completed(this)
-        });
+                Logger.info(LOG_TAG, `Server IP Address -> ${self.getServerUrl()}`);
+
+                self.serverState = ServerStates.RUNNING
+
+                completed && completed(self)
+            });
+        })
     }
 
     stopServer({ completed = undefined}) {
@@ -94,15 +105,15 @@ class Server {
     }
 
     barcodeUrl() {
-        return `${this.getServerUrl()}/barcode.html`;
+        return `${this.getServerUrl()}/pages/barcode.html`;
     }
 
     settingsUrl() {
-        return this.serverUrl + '/settings.html';
+        return `${this.getServerUrl()}/settings.html`;
     }
 
     deviceHistoryUrl() {
-        return this.serverUrl + '/deviceHistory.html';
+        return `${this.getServerUrl()}/deviceHistory.html`;
     }
 }
 

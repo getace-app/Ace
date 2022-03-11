@@ -1,7 +1,11 @@
 "use strict";
 
+// jquery
+const $ = require('jquery')
+
 const os = require("os");
 const wifiName = require('wifi-name');
+const {Logger} = require("./Logger");
 
 const provideLocalIp = () => {
     let ipAddress = undefined;
@@ -25,6 +29,23 @@ const provideLocalIp = () => {
 
     return ipAddress;
 };
+
+exports.isServerPortAvailable = (port, onLoaded) => {
+    let _port = port
+    try {
+        _port = parseInt(port)
+    } catch (e) {
+        Logger.error("InternetProtocolUtils", e)
+    }
+
+    // let's make an options request here to check if the passed port is available
+    // or not
+    $.ajax({
+        url: `http://localhost:${_port}`,
+        type: 'OPTIONS'
+    }).then(ignored => onLoaded(0))
+        .catch(ignored => onLoaded(_port))
+}
 
 exports.getLocalIp = () => {
     return provideLocalIp() ? provideLocalIp() : 'localhost';
