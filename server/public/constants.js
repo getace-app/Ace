@@ -1,15 +1,21 @@
-exports.CONNECTION_ID = "CONNECTION_ID"
+const _CONNECTION_ID = "CONNECTION_ID"
 
-exports.DEFAULT_DIR = "DEFAULT_DIR"
+const _DEFAULT_DIR = "DEFAULT_DIR"
 
-exports.DATA = "DATA"
+const _DATA = "DATA"
 
-exports.LAST_IP_PORT_KEY = "last_ip_port_key"
+const _LAST_IP_PORT_KEY = "last_ip_port_key"
 
 // export the constants
 try {
 
+    exports.CONNECTION_ID = _CONNECTION_ID
 
+    exports.DEFAULT_DIR = _DEFAULT_DIR
+
+    exports.DATA = _DATA
+
+    exports.LAST_IP_PORT_KEY = _LAST_IP_PORT_KEY
 
     exports.DATA_FRAME = {
         /**

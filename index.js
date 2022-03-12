@@ -4,7 +4,11 @@ const { app, BrowserWindow } = require("electron");
 const { indexConfiguration, appName } = require("./config");
 const createWindow = require('./MainWindow');
 
-require("electron-reload")(__dirname);
+const ignoredNode = /node_modules|[/\\]\./;
+const ignoredServerDir = /server|[/\\]\./; // all folders in server
+if (process.env.NODE_ENV !== 'production'){
+  require('electron-reload')(__dirname, {ignored: [ignoredNode, ignoredServerDir] });
+}
 
 app.whenReady().then(createWindow);
 
