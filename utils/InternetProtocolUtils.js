@@ -31,10 +31,14 @@ const provideLocalIp = () => {
 };
 
 exports.isServerPortAvailable = (port, onLoaded) => {
+    if (port === undefined || port === null) onLoaded(0)
+
     let _port = port
+    Logger.info("InternetProtocolUtils", `checking port ${_port}`)
     try {
         _port = parseInt(port)
     } catch (e) {
+        onLoaded(0)
         Logger.error("InternetProtocolUtils", e)
     }
 

@@ -112,7 +112,7 @@
 .win-body section.controls {
   display: flex;
   width: 100%;
-  padding: 20px 0 10px 0;
+  padding: 10px 0 10px 0;
   justify-content: center;
   align-content: center;
 }

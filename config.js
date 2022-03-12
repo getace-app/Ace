@@ -16,7 +16,7 @@ exports.indexConfiguration = {
   height: defaultHeight,
   title: appName,
   resizable: false,
-  frame: os.platform() === 'darwin',
+  frame: false,
   alwaysOnTop: true,
   transparent: true,
   icon: './build/icon.png',

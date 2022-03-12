@@ -4,13 +4,13 @@ const Titlebar = require("custom-electron-titlebar");
 const { appName } = require("../config");
 
 window.addEventListener("DOMContentLoaded", () => {
-  new Titlebar.Titlebar({
-    backgroundColor: Titlebar.Color.fromHex(appBarColor),
-    maximizable: false,
-    menu: null,
-    title: appName,
-    titleHorizontalAlignment: "left",
-  });
+  // new Titlebar.Titlebar({
+  //   backgroundColor: Titlebar.Color.fromHex(appBarColor),
+  //   maximizable: false,
+  //   menu: null,
+  //   title: appName,
+  //   titleHorizontalAlignment: "left",
+  // });
 
   // Recalibrate the title bar for different platform
   // const titlebar = document.getElementsByClassName("titlebar");
