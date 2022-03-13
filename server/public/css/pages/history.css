@@ -1,0 +1,53 @@
+.header-history {
+    font-family: Sora, serif;
+    color: var(--primary-color);
+}
+
+.app-icon {
+    padding: 40px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+@media (max-width: 575.98px) {
+    .app-icon {
+        width: 50px;
+        position: relative;
+        padding: 30px 0;
+    }
+}
+
+.history-list {
+    overflow-y: auto;
+}
+
+.history-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-list ul li.hist-item-record {
+    padding-bottom: 20px;
+}
+
+.hist-item-record .icon {
+    margin-right: 10px;
+}
+
+.hist-item-record p {
+    margin: 0;
+}
+
+.hist-item-record p.info {
+    font-family: Sora, serif;
+    color: #141D26;
+    font-size: .9em;
+}
+
+.hist-item-record p.datetime {
+    font-family: Sora, serif;
+    color: #585858;
+    font-size: .7em;
+}

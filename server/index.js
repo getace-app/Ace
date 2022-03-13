@@ -125,7 +125,7 @@ class Server {
     }
 
     barcodeUrl() {
-        return `${this.getServerUrl()}/pages/barcode.html`;
+        return `${this.getServerUrl()}/barcode.html`;
     }
 
     settingsUrl() {
@@ -133,7 +133,7 @@ class Server {
     }
 
     deviceHistoryUrl() {
-        return `${this.getServerUrl()}/deviceHistory.html`;
+        return `${this.getServerUrl()}/history.html`;
     }
 }
 

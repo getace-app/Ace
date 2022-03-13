@@ -31,6 +31,7 @@
 :root {
   --border-radius: 24px;
   --controls-btn-bg: #C7C7C7;
+  --primary-color: #023E8A;
 }
 
 html, body {
@@ -43,7 +44,7 @@ html, body {
   background: #F3F7FC;
 }
 
-.container {
+.container, .container-fluid  {
   overflow: auto;
 }
 
@@ -54,6 +55,7 @@ html, body {
 
 .custom.card {
   width: 75%;
+  max-width: 600px;
 }
 
 @media (max-width: 575.98px) {
