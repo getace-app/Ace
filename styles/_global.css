@@ -72,8 +72,9 @@ body.win-body .frame {
     background: transparent;
     border: none;
     padding: 0 7px;
+    outline: none;
 }
 
 .nav-icon img {
-    width: 17px;
+    width: 14px;
 }

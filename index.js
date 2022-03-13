@@ -1,13 +1,15 @@
 "use strict";
-const { menubar } = require('menubar');
 const { app, BrowserWindow } = require("electron");
-const { indexConfiguration, appName } = require("./config");
 const createWindow = require('./MainWindow');
+
+const _isProdEnv = process.env.NODE_ENV !== 'production'
+exports.isProdEnv = _isProdEnv
 
 const ignoredNode = /node_modules|[/\\]\./;
 const ignoredServerDir = /server|[/\\]\./; // all folders in server
-if (process.env.NODE_ENV !== 'production'){
-  require('electron-reload')(__dirname, {ignored: [ignoredNode, ignoredServerDir] });
+if (_isProdEnv){
+  require('electron-reload')(__dirname,
+      {ignored: [ignoredNode, ignoredServerDir] });
 }
 
 app.whenReady().then(createWindow);
@@ -27,33 +29,4 @@ app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) {
     createWindow();
   }
-});
-
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and require them here.
-
-const mb = menubar({
-  index: `file://${__dirname}/panes/menu.html`,
-  icon: `${__dirname}/resources/menu/menu-bar-icon.png`,
-  tooltip: appName,
-  browserWindow: {
-    width: indexConfiguration.width,
-    height: indexConfiguration.height,
-    resizable: indexConfiguration.resizable,
-    alwaysOnTop: true,
-    webPreferences: {
-      nodeIntegration: true
-    }
-  }
-});
-
-mb.on('ready', () => {
-  console.log('app is ready');
-});
-
-mb.on('after-create-window', () => {
-  // mb.window.webContents.executeJavaScript(`document.documentElement.innerHTML`)
-  //   .then(result => console.log(result))
-  if (indexConfiguration.showDevTools)
-    mb.window.openDevTools()
 });
