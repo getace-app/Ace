@@ -37,95 +37,43 @@ html, body {
     margin: 0;
     height: 100vh;
     width: 100vw;
-    -webkit-app-region: drag;
 }
-
-body.win-body .container-after-titlebar {
-    overflow: hidden !important;
-    top: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    position: unset !important;
-    -webkit-touch-callout: none; /* iOS Safari */
-    -webkit-user-select: none; /* Safari */
-    -khtml-user-select: none; /* Konqueror HTML */
-    -moz-user-select: none; /* Old versions of Firefox */
-    -ms-user-select: none; /* Internet Explorer/Edge */
-    user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
-}
-
-body.win-body .titlebar {
-    background: transparent none;
-    padding-left: 20px;
-    padding-right: 14px;
-    padding-top: 35px;
-}
-
-body.win-body .window-title {
-    color: rgba(255, 255, 255, 0.94);
-    font-size: 21px;
-    font-family: Sora, sans-serif;
-    display: none;
-}
-
-body.win-body .window-icon-bg.inactive {
-    display: none;
-}
-
-body.win-body .titlebar .window-controls-container .window-icon {
-    background: rgb(185, 185, 185);
-}
-
-/*body.win-body .titlebar .window-controls-container .window-icon-bg {*/
-/*    width: 9px;*/
-/*    margin-right: 20px;*/
-/*}*/
-
-/*body.win-body .titlebar .window-controls-container .window-icon-bg:first-child {*/
-/*    padding-right: 10px;*/
-/*}*/
-
-/*body.win-body .titlebar .window-controls-container .window-icon-bg {*/
-/*    cursor: pointer;*/
-/*}*/
-
-/*body.win-body .titlebar .window-controls-container .window-icon-bg:hover,*/
-/*body.win-body .titlebar .window-controls-container .window-icon-bg.window-close-bg:hover {*/
-/*    background-color: transparent !important;*/
-/*    color: white;*/
-/*}*/
-
-/*body.win-body .titlebar .window-controls-container .window-icon:hover {*/
-/*    background: white;*/
-/*}*/
 
 body.win-body .frame {
     height: 100vh;
     width: 100vw;
-
-    /*Attempted to do a transparent background concept but this won't be good user-wise*/
-    /*background: radial-gradient(100% 100% at 30% 20%, rgba(20, 29, 38, 0.2) 0%, rgba(20, 29, 38, 0) 100%);*/
     background: rgba(20, 29, 38, 1);
     overflow: hidden;
     border-radius: var(--border-radius);
 }
 
-.win-body section.controls {
-    /*margin-top: 40px;*/
-}
-
 .app-icon {
-    /*padding-left: 25px;*/
-    /*padding-right: 14px;*/
-    /*padding-top: 25px;*/
     width: 55px;
 }
 
 .custom-title-bar {
     display: flex;
-    padding: 10px 25px;
+}
+
+.custom-title-bar .title-section {
+    width: 100%;
+    -webkit-app-region: drag;
+    padding: 25px 25px 5px 25px;
+}
+
+.custom-title-bar .windows-control-section{
+    padding: 15px 25px 7px 25px;
+    justify-content: flex-end;
+    display: flex;
 }
 
 .nav-icon {
-    width: 20px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0 7px;
+}
+
+.nav-icon img {
+    width: 17px;
 }

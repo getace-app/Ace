@@ -13,10 +13,16 @@
 <body class="win-body" style="background: none">
 <div class="frame">
     <nav class="custom-title-bar">
-        <img src="../resources/icon-white.svg" class="app-icon" alt="Ace icon"/>
-        <div style="width: 100%;justify-content: flex-end; display: flex;padding: 15px">
-            <img src="../resources/minimize_black_24dp.svg" class="nav-icon" alt="Minimize icon"/>
-            <img src="../resources/close_black_24dp.svg" class="nav-icon" alt="Close icon"/>
+        <div class="title-section">
+            <img src="../resources/icon-white.svg" class="app-icon" alt="Ace icon" />
+        </div>
+        <div class="windows-control-section">
+            <button class="nav-icon" id="minimize">
+                <img src="../resources/minus_off_white.svg" alt="Minimize icon"/>
+            </button>
+            <button class="nav-icon" id="close">
+                <img src="../resources/close_off_white_24dp.svg" alt="Close icon"/>
+            </button>
         </div>
     </nav>
     <section class="controls">
@@ -48,6 +54,8 @@
 </div>
 </body>
 <footer>
+    <script src="../js/imports.js"></script>
+    <script src="../js/index.js"></script>
     <script src="../js/controls.js"></script>
 </footer>
 

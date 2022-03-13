@@ -20,6 +20,7 @@ exports.indexConfiguration = {
   alwaysOnTop: true,
   transparent: true,
   icon: './build/icon.png',
+  maximizable: false,
   webPreferences: {
     nodeIntegration: true,
     preload: path.join(__dirname, "js/preload.js"),

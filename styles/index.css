@@ -1,118 +1,11 @@
-.colorPrimary > dark > bg {
-  background-color: #2b2b2b;
-}
-
-.colorPrimaryDark > dark > bg {
-  background-color: #1d1c1c;
-}
-
-.colorAccent > dark > bg {
-  background-color: white;
-}
-
-.colorPrimary > dark > color {
-  background-color: #2b2b2b;
-}
-
-.colorPrimaryDark > dark > color {
-  background-color: #4b4b4b;
-}
-
-.colorAccent > dark > color {
-  background-color: white;
-}
-
-.pane {
-  display: inline-flex;
-  height: 100%;
-  width: 100%;
-  background: transparent;
-}
-
-.indicator {
-  background: #00a100;
-  height: 100%;
-  width: 4px;
-  margin-right: 20px;
-}
-
-.app-info {
-  text-transform: uppercase;
-  font-size: medium;
-}
-
 #appversion {
   text-transform: lowercase;
-}
-
-.container {
-  width: 100vw;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding-left: 5%;
-  padding-right: 5%;
-}
-
-.center-vertical {
-  position: absolute;
-  top: 50%;
-  -ms-transform: translateY(-50%);
-  transform: translateY(-50%);
-}
-
-.container #ipAddress {
-  font-size: 1.6em;
-  color: #ffffff88;
-  margin: 0;
-  margin-top: 4px;
-  margin-right: 4px;
-}
-
-.container #ipAddressPlaceholder {
-  color: #696868;
-  font-size: smaller;
-  text-transform: uppercase;
-}
-
-.menubar-button {
-  background: none;
-  border: none;
-  width: fit-content;
-  height: fit-content;
-  padding: 4px;
-}
-
-.menubar-toolbar {
-  width: 90vw;
-  height: 20px;
-  margin-bottom: 20px;
-}
-
-#maximize, #minimize {
-  width: 12px;
-  float: right;
-  margin-top: 2px;
-  cursor: pointer;
-}
-
-#close {
-  float: right;
-  cursor: pointer;
-}
-
-#minimize {
-  margin-top:  -2px;
-}
-
-#copyIcon, #copyCompletedIcon, #refreshIpAddress img, #close {
-  width: 17px;
 }
 
 .win-body section.controls {
   display: flex;
   width: 100%;
-  padding: 10px 0 10px 0;
+  padding: 0 0 10px 0;
   justify-content: center;
   align-content: center;
 }

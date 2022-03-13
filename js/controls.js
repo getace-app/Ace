@@ -1,17 +1,4 @@
-// Import configuration
-const config = require("../config");
-
-// Import the Server class
-const {Server} = require("../server");
-
-// jquery
-const $ = require('jquery')
-
-// logger
-const {Logger} = require("../utils/Logger");
-const {InternetProtocolUtils} = require("../utils/InternetProtocolUtils");
-const {openUrl} = require("../utils/General");
-const LOG_TAG = 'controls.js'
+const CONTROLS_JS_LOG_TAG = 'controls.js'
 
 const allControlButtons = $('.controls button.btn.dependent')
 const powerButton = $('#power')
@@ -28,48 +15,39 @@ function setControlsListeners() {
     // control the server state
     powerButton.on('click', function () {
         const self = $(this)
-        const currentState = self.attr('data-state')
 
-        let newState = 'on'
-        let newPowerButtonIcon = '../resources/controls/icons8_shutdown_white.svg'
+        // disable the power button
+        self.addClass('disabled')
 
-        if (currentState === 'on') {
-            newPowerButtonIcon = '../resources/controls/icons8_shutdown%201.svg'
-            newState = 'off'
+        if (self.attr('data-state') === 'on') {
             Server.stopServer({
-                completed: instance => {
+                onStopped: () => {
                     allControlButtons.addClass('disabled')
+                    animateChange_PowerButton('off')
                     ipAddressContainer.fadeOut()
-                    Logger.info(LOG_TAG, "Server turned off!")
+                    Logger.info(CONTROLS_JS_LOG_TAG, "Server turned off!")
                 }
             })
         } else {
             Server.startServer({
-                completed: server => {
+                onStarted: server => {
                     allControlButtons.removeClass('disabled')
+                    animateChange_PowerButton('on')
                     ipAddressContainer.fadeIn()
                     ipAddressLabel.html(server.getServerUrl())
                 }
             })
         }
-
-        self.removeClass(currentState)
-        self.addClass(newState)
-        self.attr('data-state', newState)
-
-        powerButtonIcon.one("animationend webkitAnimationEnd oAnimationEnd MSAnimationEnd", function () {
-            powerButtonIcon.attr('src', newPowerButtonIcon)
-        })
     })
 
-    // TODO: remove this
+    // TODO: remove this by guiding with some preferences/settings for auto-start
     powerButton.click()
 
     // open barcode
     barcodeButton.on('click', function(){
         console.log(Server.barcodeUrl())
         openUrl(Server.barcodeUrl(), () => {
-            Logger.info(LOG_TAG, "Opened the barcode webpage")
+            Logger.info(CONTROLS_JS_LOG_TAG, "Opened the barcode webpage")
         })
     })
 
@@ -77,7 +55,7 @@ function setControlsListeners() {
     settingsButton.on('click', function(){
         console.log(Server.settingsUrl())
         openUrl(Server.settingsUrl(), () => {
-            Logger.info(LOG_TAG, "Opened the settings page")
+            Logger.info(CONTROLS_JS_LOG_TAG, "Opened the settings page")
         })
     })
 
@@ -85,9 +63,27 @@ function setControlsListeners() {
     historyButton.on('click', function(){
         console.log(Server.deviceHistoryUrl())
         openUrl(Server.deviceHistoryUrl(), () => {
-            Logger.info(LOG_TAG, "Opened the history webpage")
+            Logger.info(CONTROLS_JS_LOG_TAG, "Opened the history webpage")
         })
     })
+}
+
+function animateChange_PowerButton(newState = 'on'){
+    const currentState = powerButton.attr('data-state')
+
+    let newPowerButtonIcon = currentState !== 'on' ?
+        '../resources/controls/icons8_shutdown_white.svg'
+        : '../resources/controls/icons8_shutdown%201.svg';
+
+    powerButton.removeClass(currentState)
+    powerButton.addClass(newState)
+    powerButton.attr('data-state', newState)
+
+    powerButtonIcon.one("animationend webkitAnimationEnd oAnimationEnd MSAnimationEnd", function () {
+        powerButtonIcon.attr('src', newPowerButtonIcon)
+    })
+
+    powerButton.removeClass('disabled')
 }
 
 function loadWifiName() {

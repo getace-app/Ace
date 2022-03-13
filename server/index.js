@@ -26,43 +26,43 @@ const {OsPathUtils} = require("../utils/OsPathUtils");
 const {generateRandomDigits} = require("../utils/General");
 const {getLocalIp, isServerPortAvailable} = require("../utils/InternetProtocolUtils");
 const {LAST_IP_PORT_KEY} = require("./public/constants");
-const LOG_TAG = 'Server/index.js'
+const SERVER_INDEX_LOG_TAG = 'Server/index.js'
 
 class Server {
 
     constructor() {
-        Logger.info(LOG_TAG, 'Constructing the a server instance')
+        Logger.info(SERVER_INDEX_LOG_TAG, 'Constructing the a server instance')
 
         this.localIp = getLocalIp()
         this.serverUrl = `${this.localIp}`;
-        Logger.info(LOG_TAG, `Generated needed shared ip-address -> ${this.serverUrl}`)
+        Logger.info(SERVER_INDEX_LOG_TAG, `Generated needed shared ip-address -> ${this.serverUrl}`)
 
         app.engine('html', mustacheExpress())
         app.set('view engine', 'html')
         app.set('views', __dirname + '/views')
-        Logger.info(LOG_TAG, "Prepared view engines...")
+        Logger.info(SERVER_INDEX_LOG_TAG, "Prepared view engines...")
 
         // set the static directories
         app.use(express.static(__dirname + "/public"));
         app.use(express.static(Config.appDir + "/resources"));
-        Logger.info(LOG_TAG, "Prepared static files...")
+        Logger.info(SERVER_INDEX_LOG_TAG, "Prepared static files...")
 
         // set routes
         app.use('/api', apiRouter)
         app.use('/', filesRouter)
-        Logger.info(LOG_TAG, "Prepared routers...")
+        Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
 
         // prepare all needed data
         initAppServer()
-        Logger.info(LOG_TAG, "Prepared localStorage...")
+        Logger.info(SERVER_INDEX_LOG_TAG, "Prepared localStorage...")
     }
 
-    startServer({ completed = undefined}) {
-        Logger.info(LOG_TAG, "Attempting to start server");
+    startServer({ onStarted = undefined}) {
+        Logger.info(SERVER_INDEX_LOG_TAG, "Attempting to start server");
 
         if(this.serverState === ServerStates.RUNNING){
-            Logger.info(LOG_TAG, "Server already running...")
-            Logger.info(LOG_TAG, `Server IP Address -> ${this.getServerUrl()}`);
+            Logger.info(SERVER_INDEX_LOG_TAG, "Server already running...")
+            Logger.info(SERVER_INDEX_LOG_TAG, `Server IP Address -> ${this.getServerUrl()}`);
             return
         }
 
@@ -75,27 +75,50 @@ class Server {
 
                 // save this port in the storage for usage another time
                 Storage.saveData(LAST_IP_PORT_KEY, self.serverPort)
-                Logger.info(LOG_TAG, `Saved port ${self.serverPort} to storage`)
+                Logger.info(SERVER_INDEX_LOG_TAG, `Saved port ${self.serverPort} to storage`)
 
-                Logger.info(LOG_TAG, `Server IP Address -> ${self.getServerUrl()}`);
+                Logger.info(SERVER_INDEX_LOG_TAG, `Server IP Address -> ${self.getServerUrl()}`);
 
                 self.serverState = ServerStates.RUNNING
 
-                completed && completed(self)
+                onStarted && onStarted(self)
             });
         })
     }
 
-    stopServer({ completed = undefined}) {
-        Logger.info(LOG_TAG, "Server stopped, goodbye!");
+    stopServer({ onStopped = undefined}) {
+        const currentServerState = this.serverState
+        Logger.info(SERVER_INDEX_LOG_TAG, `current server state ${currentServerState}`);
 
-        if (this.serverState !== ServerStates.STOPPED &&
-            this.server !== undefined)
-            this.server.close();
+        let triggeredCallback = false
 
-        this.serverState = ServerStates.STOPPED
+        if (currentServerState !== ServerStates.STOPPED && this.server !== undefined) {
+            this.server.close(() => {
+                Logger.info(SERVER_INDEX_LOG_TAG, "Attempted to close connections!");
 
-        completed && completed(this)
+                // if a callback hasn't been triggered before, go ahead and trigger one
+                if(triggeredCallback === false) {
+                    triggeredCallback = true
+                    onStopped && onStopped(this)
+                }
+
+                this.serverState = ServerStates.STOPPED
+            })
+        }
+
+        // set 3 seconds optimistic timeout to give up waiting for all connections to close
+        setTimeout(() => {
+            Logger.info(SERVER_INDEX_LOG_TAG, "Server force closed!");
+
+            if (currentServerState !== ServerStates.STOPPED && triggeredCallback === false) {
+                triggeredCallback = true
+                onStopped && onStopped(this)
+            }
+
+            this.serverState = ServerStates.STOPPED
+        }, 3000)
+
+        Logger.info(SERVER_INDEX_LOG_TAG, "Server stopped, goodbye!");
     }
 
     getServerUrl(forceLocal = false) {
