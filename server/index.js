@@ -3,12 +3,6 @@
  * It obtains the devices connected address
  * and also creates its own address
  *
- * Address are just different in ports
- *
- * I'll be restricting my ports to
- * [2500 - 3500] this can be increased to any
- * range you prefer or probably when we have to connect
- * more than 1000 devices
  */
 const mustacheExpress = require('mustache-express')
 const express = require("express");
@@ -94,7 +88,7 @@ class Server {
 
         if (currentServerState !== ServerStates.STOPPED && this.server !== undefined) {
             this.server.close(() => {
-                Logger.info(SERVER_INDEX_LOG_TAG, "Attempted to close connections!");
+                Logger.info(SERVER_INDEX_LOG_TAG, `All connections on ${this.serverPort} closed!`);
 
                 // if a callback hasn't been triggered before, go ahead and trigger one
                 if(triggeredCallback === false) {
@@ -110,6 +104,8 @@ class Server {
         setTimeout(() => {
             Logger.info(SERVER_INDEX_LOG_TAG, "Server force closed!");
 
+            // if unfortunately, we are unable to close all connections after 3seconds,
+            // let's go ahead and trigger our callback anyway
             if (currentServerState !== ServerStates.STOPPED && triggeredCallback === false) {
                 triggeredCallback = true
                 onStopped && onStopped(this)

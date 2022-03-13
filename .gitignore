@@ -3,3 +3,4 @@ dist
 /server/html/**
 /yarn-error.log
 /.idea/jsLibraryMappings.xml
+/.idea/**
