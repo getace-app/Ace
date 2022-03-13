@@ -25,7 +25,7 @@
 
 html, body {
     overflow: hidden;
-    font-family: Sora-Thin, sans-serif;
+    font-family: Sora, serif;
     -webkit-touch-callout: none; /* iOS Safari */
     -webkit-user-select: none; /* Safari */
     -khtml-user-select: none; /* Konqueror HTML */

@@ -17,7 +17,7 @@
   align-content: center;
   text-align: center;
   border-radius: var(--border-radius);
-  font-family: Sora-Thin, sans-serif;
+  font-family: Sora-Thin, serif;
 }
 
 .win-body .wifi-info:first-child{
@@ -29,7 +29,7 @@
 }
 
 .wifi-info.ip-address {
-  font-family: Sora, serif;
+  font-family: Sora-Thin, serif;
 }
 
 .wifi-info .info {
