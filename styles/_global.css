@@ -1,21 +1,21 @@
 @font-face {
     font-family: "Sora-Thin";
-    src: url('fonts/Sora-Thin.ttf');
+    src: url('../server/public/fonts/Sora-Thin.ttf');
 }
 
 @font-face {
     font-family: "Sora-ExtraLight";
-    src: url('fonts/Sora-ExtraLight.ttf');
+    src: url('../server/public/fonts/Sora-ExtraLight.ttf');
 }
 
 @font-face {
     font-family: "Sora-Light";
-    src: url('fonts/Sora-Light.ttf');
+    src: url('../server/public/fonts/Sora-Light.ttf');
 }
 
 @font-face {
     font-family: "Sora";
-    src: url('fonts/Sora-Regular.ttf');
+    src: url('../server/public/fonts/Sora-Regular.ttf');
 }
 
 :root {

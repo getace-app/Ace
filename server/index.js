@@ -39,6 +39,7 @@ class Server {
         // set the static directories
         app.use(express.static(__dirname + "/public"));
         app.use(express.static(Config.appDir + "/resources"));
+        app.use(express.static(Config.appDir + "/styles"));
         Logger.info(SERVER_INDEX_LOG_TAG, "Prepared static files...")
 
         // set routes
