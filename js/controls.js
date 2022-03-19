@@ -3,7 +3,7 @@ const CONTROLS_JS_LOG_TAG = 'controls.js'
 const allControlButtons = $('.controls button.btn.dependent')
 const powerButton = $('#power')
 const powerButtonIcon = $('#power img:first-child')
-const barcodeButton = $('#barcode')
+const qrcodeButton = $('#qrcode')
 const settingsButton = $('#settings')
 const historyButton = $('#history')
 
@@ -20,21 +20,27 @@ function setControlsListeners() {
         self.addClass('disabled')
 
         if (self.attr('data-state') === 'on') {
+            changeWifiTitle("Turning off...")
             Server.stopServer({
                 onStopped: () => {
                     allControlButtons.addClass('disabled')
                     animateChange_PowerButton('off')
                     ipAddressContainer.fadeOut()
                     Logger.info(CONTROLS_JS_LOG_TAG, "Server turned off!")
+
+                    loadWifiName()
                 }
             })
         } else {
+            changeWifiTitle("Initializing...")
             Server.startServer({
                 onStarted: server => {
                     allControlButtons.removeClass('disabled')
                     animateChange_PowerButton('on')
                     ipAddressContainer.fadeIn()
                     ipAddressLabel.html(server.getServerUrl())
+
+                    loadWifiName()
                 }
             })
         }
@@ -43,11 +49,11 @@ function setControlsListeners() {
     // TODO: remove this by guiding with some preferences/settings for auto-start
     powerButton.click()
 
-    // open barcode
-    barcodeButton.on('click', function(){
-        console.log(Server.barcodeUrl())
-        openUrl(Server.barcodeUrl(), () => {
-            Logger.info(CONTROLS_JS_LOG_TAG, "Opened the barcode webpage")
+    // open qrcode
+    qrcodeButton.on('click', function(){
+        console.log(Server.qrcodeUrl())
+        openUrl(Server.qrcodeUrl(), () => {
+            Logger.info(CONTROLS_JS_LOG_TAG, "Opened the qrcode webpage")
         })
     })
 
@@ -86,17 +92,20 @@ function animateChange_PowerButton(newState = 'on'){
     powerButton.removeClass('disabled')
 }
 
-function loadWifiName() {
-    const ipAddressLabel = $('p#wifi-name')
-    InternetProtocolUtils.wifiName()
-        .then(name => ipAddressLabel.text(name))
+function changeWifiTitle(message){
+    $('p#wifi-name').text(message)
 }
 
+function loadWifiName() {
+    InternetProtocolUtils.wifiName()
+        .then(name => changeWifiTitle(name))
+        .catch((e) => {
+            Logger.error(CONTROLS_JS_LOG_TAG, e)
+            changeWifiTitle("Home")
+        })
+}
 
 $('document').ready(function () {
     // set the control button listeners
     setControlsListeners()
-
-    // set the currently connected Wi-Fi name
-    loadWifiName()
 })

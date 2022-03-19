@@ -7,7 +7,16 @@ if (config.turnOnLogging) {
         },
         error:(...params) => {
             console.error(params.join(': '))
-        }
+        },
+        debug:(...params) => {
+            console.debug(params.join(': '))
+        },
+        group:(name) => {
+            console.group(name)
+        },
+        groupEnd:() => {
+            console.groupEnd()
+        },
     }
 } else {
     const emptyLogFn = (data) => {
@@ -15,5 +24,8 @@ if (config.turnOnLogging) {
     exports.Logger = {
         info: emptyLogFn,
         error: emptyLogFn,
+        debug: emptyLogFn,
+        group: emptyLogFn,
+        groupEnd: emptyLogFn,
     }
 }

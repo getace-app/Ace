@@ -124,8 +124,8 @@ class Server {
             : `http://${this.serverUrl}:${this.serverPort}`;
     }
 
-    barcodeUrl() {
-        return `${this.getServerUrl()}/barcode.html`;
+    qrcodeUrl() {
+        return `${this.getServerUrl()}/qrcode.html`;
     }
 
     settingsUrl() {

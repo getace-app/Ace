@@ -16,7 +16,9 @@ exports.indexConfiguration = {
   title: appName,
   resizable: false,
   frame: false,
-  alwaysOnTop: true,
+  // TODO: this option can be provided in the settings section, if users will love to have this
+  //  for now make `false` by default
+  alwaysOnTop: false,
   transparent: true,
   icon: './build/icon.png',
   maximizable: false,
@@ -28,3 +30,4 @@ exports.indexConfiguration = {
 };
 
 exports.turnOnLogging=true
+exports.turnOnNetworkAdapterDebugging=true
