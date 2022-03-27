@@ -1,0 +1,262 @@
+html, body, .container-fluid {
+    overflow-x: hidden;
+}
+
+.sort-by {
+    color: var(--gray-3);
+}
+
+.directory-path span a {
+    text-decoration: none;
+    color: var(--gray-3);
+    font-weight: 500;
+}
+
+.directory-path span.active a {
+    color: var(--primary-color);
+}
+
+.directory-path.view-toggle button {
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.directory-path.view-toggle button svg {
+    width: 20px;
+    height: 20px;
+    color: var(--gray-3);
+}
+
+.directory-path.view-toggle button.active svg {
+    color: var(--primary-color);
+}
+
+.directory-path .separator {
+    font-size: .6em;
+    color: var(--gray-3);
+}
+
+.file-search-field {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.file-search-field svg {
+    width: 22px;
+    height: 22px;
+}
+
+.file-search-field input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    margin: 0 10px;
+    outline: none;
+}
+
+.directory-select-items-btn {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.directory-view-files {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Works on Firefox */
+.directory-view-files {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
+}
+
+/* Works on Chrome, Edge, and Safari */
+.directory-view-files::-webkit-scrollbar {
+    width: 15px;
+}
+
+.directory-view-files::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.directory-view-files::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-bg);
+    border-radius: 30px;
+    border: 3px solid var(--scroll-bg);
+}
+
+.directory-files {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.directory-files .view.grid {
+    width: 100%;
+    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 190px);
+    grid-auto-rows: minmax(190px, auto);
+    gap: 5%;
+    place-content: center;
+}
+
+.directory-files .card {
+    width: 200px;
+    height: 200px;
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+}
+
+a.file-item {
+    text-decoration: none;
+    color: var(--gray-3);
+}
+
+.directory-files .card .file-icon {
+    width: 80px;
+    height: 80px;
+    margin: 5px;
+}
+
+.directory-files .card p {
+    width: 100%;
+    text-align: center;
+    font-size: .9em;
+    color: var(--gray-3);
+    margin: 0;
+}
+
+.directory-files .card p.name {
+    margin-top: 10px;
+    font-family: Sora, serif;
+}
+
+.directory-files .card p.info {
+    margin-top: 7px;
+    font-size: .8em;
+    color: var(--gray-4);
+    font-family: Sora-ExtraLight, serif;
+}
+
+.directory-view.download-folder-sm-separator {
+    width: 1px;
+    height: 100%;
+    background: var(--gray-4);
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.directory-view.download-folder-sm {
+    font-size: 1.2em;
+    color: var(--gray-dark);
+}
+
+.file-details.card {
+    height: max-content;
+}
+
+.file-details .name {
+    font-family: Sora-SemiBold, serif;
+    font-weight: bolder;
+    color: var(--gray-2);
+}
+
+.file-details .no-of-items {
+    color: var(--gray-3);
+    margin-top: 10px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.file-details .file-date {
+    color: var(--gray-3);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.file-details .downloadFolderAsZip {
+    background: var(--primary-color);
+    color: white;
+    border-radius: 12px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    width: max-content;
+    display: flex;
+    align-self: center;
+    margin-top: 25vh;
+}
+
+@media (max-width: 575.98px) {
+    .directory-path, .file-search-field input {
+        font-size: .8em;
+    }
+
+    .directory-view-files {
+        overflow: unset;
+        padding-top: 7px;
+    }
+
+    .directory-files .view.grid {
+        display: grid;
+        padding-top: 0;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: minmax(60px, auto);
+        gap: unset;
+        column-gap: 10%;
+        row-gap: 2%;
+    }
+
+    .directory-files .card {
+        width: 60px;
+        height: 60px;
+        border-radius: 5px;
+        margin: 10px 0 10px;
+    }
+
+    .directory-files .card .file-icon {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+    }
+
+    .directory-files .card p.name {
+        font-size: 8px;
+        margin-top: 4px;
+    }
+
+    .directory-files .card p.info {
+        font-size: 7px;
+        margin-top: 2px;
+    }
+
+    .sort-by {
+        font-size: .7em;
+        padding-top: 2px;
+    }
+
+    .sort-by .primary-select {
+        margin-top: -4px;
+    }
+
+    .sort-by .primary-select::after {
+        left: -5px;
+        top: 3px;
+    }
+
+    .directory-select-items-btn {
+        font-size: .7em;
+        margin-top: -5px;
+        font-weight: 400;
+    }
+}

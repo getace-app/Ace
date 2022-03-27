@@ -1,191 +1,168 @@
 @font-face {
-  font-family: "Sora-Thin";
-  src: url('../fonts/Sora-Thin.ttf');
+    font-family: "Sora-Thin";
+    src: url('../fonts/Sora-Thin.ttf');
 }
 
 @font-face {
-  font-family: "Sora-ExtraLight";
-  src: url('../fonts/Sora-ExtraLight.ttf');
+    font-family: "Sora-ExtraLight";
+    src: url('../fonts/Sora-ExtraLight.ttf');
 }
 
 @font-face {
-  font-family: "Sora-Light";
-  src: url('../fonts/Sora-Light.ttf');
+    font-family: "Sora-Light";
+    src: url('../fonts/Sora-Light.ttf');
 }
 
 @font-face {
-  font-family: "Sora";
-  src: url('../fonts/Sora-Regular.ttf');
+    font-family: "Sora";
+    src: url('../fonts/Sora-Regular.ttf');
 }
 
 @font-face {
-  font-family: "Sora-SemiBold";
-  src: url('../fonts/Sora-SemiBold.ttf');
+    font-family: "Sora-SemiBold";
+    src: url('../fonts/Sora-SemiBold.ttf');
 }
 
 @font-face {
-  font-family: "Sora-Bold";
-  src: url('../fonts/Sora-Bold.ttf');
+    font-family: "Sora-Bold";
+    src: url('../fonts/Sora-Bold.ttf');
 }
 
 :root {
-  --border-radius: 24px;
-  --controls-btn-bg: #C7C7C7;
-  --primary-color: #023E8A;
-  --pagination-radius: 10px;
+    --border-radius: 24px;
+    --controls-btn-bg: #C7C7C7;
+    --primary-color: #023E8A;
+    --pagination-radius: 10px;
+
+    --gray-2: #343434;
+    --gray-3: #3d3d3d;
+    --gray-4: #C7C7C7;
+
+    --scroll-bg: #ABBAC5;
 }
 
 html, body {
-  overflow: hidden;
-  font-family: Sora, serif;
-  padding: 0;
-  margin: 0;
-  height: 100vh;
-  width: 100vw;
-  background: #F3F7FC;
+    overflow: hidden;
+    font-family: Sora, serif;
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    background: #F3F7FC;
 }
 
-.container, .container-fluid  {
-  overflow: auto;
+.container, .container-fluid {
+    overflow: auto;
 }
 
 .card {
-  border-radius: 32px;
-  padding: 15px;
+    border-radius: 32px;
+    padding: 15px;
 }
 
 .custom.card, .custom75.row {
-  width: 75%;
-  max-width: 600px;
+    width: 75%;
+    max-width: 600px;
 }
 
-.small-info{
-  font-size: 12px;
-  font-family: Sora, serif;
-  word-break: break-word;
-  letter-spacing: .05em;
-  color: rgba(20, 29, 38, 0.85);
+.small-info {
+    font-size: 12px;
+    font-family: Sora, serif;
+    word-break: break-word;
+    letter-spacing: .05em;
+    color: rgba(20, 29, 38, 0.85);
 }
 
 b {
-  font-family: Sora-Bold, serif;
+    font-family: Sora-Bold, serif;
 }
 
 .pagination-card {
-  font-size: .9em;
+    font-size: .9em;
 }
 
 .pagination .page-link {
-  border: none;
-  padding: 15px;
+    border: none;
+    padding: 15px;
 }
 
 .pagination .page-item:first-child .page-link {
-  border-top-left-radius: var(--pagination-radius);
-  border-bottom-left-radius: var(--pagination-radius);
+    border-top-left-radius: var(--pagination-radius);
+    border-bottom-left-radius: var(--pagination-radius);
 }
 
 .pagination .page-item:last-child .page-link {
-  border-top-right-radius: var(--pagination-radius);
-  border-bottom-right-radius: var(--pagination-radius);
+    border-top-right-radius: var(--pagination-radius);
+    border-bottom-right-radius: var(--pagination-radius);
 }
 
 .pagination .page-item:first-child .page-link, .pagination .page-item:last-child .page-link {
-  padding-left: 30px;
-  padding-right: 30px;
-  display: inline-flex;
+    padding-left: 30px;
+    padding-right: 30px;
+    display: inline-flex;
 }
 
 .pagination .page-item.disabled .page-link {
-  color: #C7C7C7;
+    color: var(--gray-4);
 }
 
 .pagination .page-item .page-link {
-  color: #141D26;
-  margin: 0;
+    color: #141D26;
+    margin: 0;
 }
 
-.pagination .page-item .page-link:focus{
-  box-shadow: none;
+.pagination .page-item .page-link:focus {
+    box-shadow: none;
 }
 
 .border-r16 {
-  border-radius: 16px;
+    border-radius: 16px;
 }
 
 .primary-select select {
-  background: none;
-  border: none;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-weight: 400;
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+    margin-top: 0;
 }
 
-.primary-select select::after{
-  background: #141D26;
-  color: #141D26;
+.primary-select::after {
+    background: url("../imgs/chevron-down-sm.svg") no-repeat right transparent;
+    font-size: 1rem;
+    content: " ";
+    width: 17px;
+    height: 15px;
+    left: -19px;
+    overflow: hidden;
+    display: inline-flex;
+    position: relative;
+    z-index: 10;
+    top: 3px;
 }
-
-.directory-path span a {
-  text-decoration: none;
-  color: #585858;
-  font-weight: 500;
-}
-
-.directory-path span.active a {
-  color: #023E8A;
-}
-
-.directory-path.view-toggle button {
-  background: none;
-  border: none;
-  outline: none;
-}
-
-.directory-path.view-toggle button svg {
-  width: 20px;
-  height: 20px;
-  color: #585858;
-}
-
-.directory-path.view-toggle button.active svg{
-  color: #023E8A;
-}
-
-.directory-path .separator {
-  font-size: .6em;
-  color: #585858;
-}
-
-.file-search-field {
-  display: inline-flex;
-}
-
-.file-search-field svg {
-  width: 22px;
-  height: 22px;
-}
-.file-search-field input {
-  width: 100%;
-  height: 100%;
-  border: none;
-  margin: 0 10px;
-  outline: none;
-}
-
 
 @media (max-width: 575.98px) {
-  .custom.card, .custom75.row {
-    width: 100%;
-  }
-  .pagination-card {
-    font-size: .8em;
-  }
-  .pagination .page-item:first-child .page-link, .pagination .page-item:last-child .page-link {
-    padding-left: 15px;
-    padding-right: 15px;
-    display: flex;
-    align-items: center;
-  }
+    .custom.card, .custom75.row {
+        width: 100%;
+    }
 
-  .directory-path, .file-search-field input {
-    font-size: .8em;
-  }
+    .pagination-card {
+        font-size: .8em;
+    }
+
+    .pagination .page-item:first-child .page-link, .pagination .page-item:last-child .page-link {
+        padding-left: 15px;
+        padding-right: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .border-r16 {
+        border-radius: 10px;
+    }
 }
