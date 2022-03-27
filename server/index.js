@@ -10,8 +10,8 @@ const app = express();
 
 const Config = require("../config");
 const Constants = require('./public/constants')
-let {apiRouter} = require('./routes/api');
-const {filesRouter} = require("./routes/files");
+const {filesRouter} = require("./routes/files")
+const {indexRouter} = require("./routes");
 
 // prepare logger
 const {Logger} = require("../utils/Logger");
@@ -20,7 +20,7 @@ const {OsPathUtils} = require("../utils/OsPathUtils");
 const {generateRandomDigits} = require("../utils/General");
 const {getLocalIp, isServerPortAvailable} = require("../utils/InternetProtocolUtils");
 const {LAST_IP_PORT_KEY} = require("./public/constants");
-const {indexRouter} = require("./routes");
+
 const SERVER_INDEX_LOG_TAG = 'Server/index.js'
 
 class Server {
@@ -39,8 +39,7 @@ class Server {
 
         // set routes
         app.use('/api', indexRouter)
-        // app.use('/api', apiRouter)
-        app.use('/api/files', filesRouter)
+        app.use('/api', filesRouter)
         Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
 
         // set the static directories
@@ -54,10 +53,10 @@ class Server {
         Logger.info(SERVER_INDEX_LOG_TAG, "Prepared localStorage...")
     }
 
-    startServer({ onStarted = undefined}) {
+    startServer({onStarted = undefined}) {
         Logger.info(SERVER_INDEX_LOG_TAG, "Attempting to start server");
 
-        if(this.serverState === ServerStates.RUNNING){
+        if (this.serverState === ServerStates.RUNNING) {
             Logger.info(SERVER_INDEX_LOG_TAG, "Server already running...")
             Logger.info(SERVER_INDEX_LOG_TAG, `Server IP Address -> ${this.getServerUrl()}`);
             return
@@ -66,7 +65,7 @@ class Server {
         // get last saved server port for use
         const self = this
         const lastServerPort = Storage.getData(LAST_IP_PORT_KEY)
-        isServerPortAvailable(lastServerPort, function onLoaded(port){
+        isServerPortAvailable(lastServerPort, function onLoaded(port) {
             self.server = app.listen(port, () => {
                 self.serverPort = self.server.address().port
 
@@ -83,7 +82,7 @@ class Server {
         })
     }
 
-    stopServer({ onStopped = undefined}) {
+    stopServer({onStopped = undefined}) {
         const currentServerState = this.serverState
         Logger.info(SERVER_INDEX_LOG_TAG, `current server state ${currentServerState}`);
 
@@ -94,7 +93,7 @@ class Server {
                 Logger.info(SERVER_INDEX_LOG_TAG, `All connections on ${this.serverPort} closed!`);
 
                 // if a callback hasn't been triggered before, go ahead and trigger one
-                if(triggeredCallback === false) {
+                if (triggeredCallback === false) {
                     triggeredCallback = true
                     onStopped && onStopped(this)
                 }

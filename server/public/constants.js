@@ -6,6 +6,8 @@ const _DATA = "DATA"
 
 const _LAST_IP_PORT_KEY = "LAST_IP_PORT_KEY"
 
+const _CACHE_DURATION = 20
+
 // export the constants
 try {
 
@@ -16,6 +18,8 @@ try {
     exports.DATA = _DATA
 
     exports.LAST_IP_PORT_KEY = _LAST_IP_PORT_KEY
+
+    exports.CACHE_DURATION = _CACHE_DURATION
 
     exports.DATA_FRAME = {
         /**

@@ -3,60 +3,131 @@ let router = express.Router();
 
 const Constants = require('../public/constants')
 const {Storage} = require("../storage");
+const {DEFAULT_DIR} = require("../public/constants");
+const {ListFilesIn} = require("../../utils/OsPathUtils");
+const {Logger} = require("../../utils/Logger");
+const {cache} = require("../cacheManager");
+const TAG = 'fileRouter'
 
-router.get('/', (req, res) => {
-    files(req, res)
-})
+router.get('/ListFiles', cache(), (req, res) => {
+    const query = req.query
+    const { path, page, size } = req.query
+    let decodedPath = Storage.getData(DEFAULT_DIR)
+    let success = true
+    let data = null
+    let dataSize = null
+    let queryMore = false
+    let reqPage = null
+    let reqSize = null
+    let message = ":ListFiles: successful"
 
-router.get('/files/:absolutePath*?', (req, res) => {
-    files(req, res, false)
-})
-
-// make all routing next
-// get a value from the Storage
-router.get("/getData", (req, res) => {
-    const params = req.query
-    res.send(Storage.getData(params.key))
-})
-
-// delete a file from the server's data
-router.delete("/removeFile", (req, res) => {
-    const params = req.query
-
-    let currentData = JSON.parse(Storage.getData(Constants.DATA))
-    let newData = {}
-
-    // filter out deleted key
-    const newKeys = Object.keys(currentData['files'])
-    newKeys.filter(key => key !== params.id).map(key => {
-        newData[key] = currentData['files'][key]
-    })
-
-    currentData = {
-        files: {
-            ...newData
+    if(page || size) {
+        try {
+            reqPage = parseInt(page)
+            reqSize = parseInt(size)
+        } catch (e) {
+            Logger.error(TAG, e)
+            success = false
+            message = `:ListFiles: failed to parse page=${page} and size=${size}`
         }
     }
 
-    // store the new data
-    Storage.saveData(Constants.DATA, JSON.stringify(currentData))
+    // if `path` is null or undefined, use default directory
+    if(success && path !== null && path !== undefined && path){
+        try {
+            decodedPath = atob(path)
+        } catch (e){
+            Logger.error(TAG, e)
+            success = false
+            message = ":ListFiles: failed to decode path"
+        }
+    }
 
-    res.send("File removed!")
+    if(success) {
+        try {
+            data = ListFilesIn(decodedPath, {page: reqPage, size: reqSize})
+        } catch (e) {
+            Logger.error(TAG, e)
+            success = false
+            message = `:ListFiles: failed to list files in path ${decodedPath}`
+        }
+    }
+
+    try {
+        dataSize = data ? data.length : null
+        queryMore = dataSize && size && dataSize === size
+    } catch (ignored){}
+
+    const meta = {
+        page: reqPage, size: reqSize,
+        dataSize,
+        queryMore
+    }
+
+    res.send({
+        success,
+        data,
+        meta,
+        message,
+        _props : {
+            query
+        }
+    })
 })
 
-// download file
-router.get("/download/:id", (req, res) => {
-    const params = req.params
-    const files = JSON.parse(Storage.getData(Constants.DATA))['files']
-    const file = files[params.id]
-
-    if (file === undefined)
-        res.send(`
-File [${params.id}]
-not
-found`)
-
-    else res.download(file.path)
-})
+// router.get('/', (req, res) => {
+//     files(req, res)
+// })
+//
+// router.get('/files/:absolutePath*?', (req, res) => {
+//     files(req, res, false)
+// })
+//
+// // make all routing next
+// // get a value from the Storage
+// router.get("/getData", (req, res) => {
+//     const params = req.query
+//     res.send(Storage.getData(params.key))
+// })
+//
+// // delete a file from the server's data
+// router.delete("/removeFile", (req, res) => {
+//     const params = req.query
+//
+//     let currentData = JSON.parse(Storage.getData(Constants.DATA))
+//     let newData = {}
+//
+//     // filter out deleted key
+//     const newKeys = Object.keys(currentData['files'])
+//     newKeys.filter(key => key !== params.id).map(key => {
+//         newData[key] = currentData['files'][key]
+//     })
+//
+//     currentData = {
+//         files: {
+//             ...newData
+//         }
+//     }
+//
+//     // store the new data
+//     Storage.saveData(Constants.DATA, JSON.stringify(currentData))
+//
+//     res.send("File removed!")
+// })
+//
+// // download file
+// router.get("/download/:id", (req, res) => {
+//     const params = req.params
+//     const files = JSON.parse(Storage.getData(Constants.DATA))['files']
+//     const file = files[params.id]
+//
+//     if (file === undefined)
+//         res.send(`
+// File [${params.id}]
+// not
+// found`)
+//
+//     else res.download(file.path)
+// })
 
 exports.filesRouter = router;
