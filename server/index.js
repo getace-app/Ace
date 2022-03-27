@@ -20,6 +20,7 @@ const {OsPathUtils} = require("../utils/OsPathUtils");
 const {generateRandomDigits} = require("../utils/General");
 const {getLocalIp, isServerPortAvailable} = require("../utils/InternetProtocolUtils");
 const {LAST_IP_PORT_KEY} = require("./public/constants");
+const {indexRouter} = require("./routes");
 const SERVER_INDEX_LOG_TAG = 'Server/index.js'
 
 class Server {
@@ -36,16 +37,17 @@ class Server {
         app.set('views', __dirname + '/views')
         Logger.info(SERVER_INDEX_LOG_TAG, "Prepared view engines...")
 
+        // set routes
+        app.use('/api', indexRouter)
+        // app.use('/api', apiRouter)
+        app.use('/api/files', filesRouter)
+        Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
+
         // set the static directories
         app.use(express.static(__dirname + "/public"));
         app.use(express.static(Config.appDir + "/resources"));
         app.use(express.static(Config.appDir + "/styles"));
         Logger.info(SERVER_INDEX_LOG_TAG, "Prepared static files...")
-
-        // set routes
-        app.use('/api', apiRouter)
-        app.use('/', filesRouter)
-        Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
 
         // prepare all needed data
         initAppServer()

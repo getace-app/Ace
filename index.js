@@ -6,10 +6,10 @@ const _isProdEnv = process.env.NODE_ENV !== 'production'
 exports.isProdEnv = _isProdEnv
 
 const ignoredNode = /node_modules|[/\\]\./;
-const ignoredServerDir = /server|[/\\]\./; // all folders in server
+const ignoredServerPublicDir = /server\/public|[/\\]\./; // all folders in server/public
 if (_isProdEnv){
   require('electron-reload')(__dirname,
-      {ignored: [ignoredNode, ignoredServerDir] });
+      {ignored: [ignoredNode, ignoredServerPublicDir] });
 }
 
 app.whenReady().then(createWindow);

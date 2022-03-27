@@ -32,6 +32,7 @@
   --border-radius: 24px;
   --controls-btn-bg: #C7C7C7;
   --primary-color: #023E8A;
+  --pagination-radius: 10px;
 }
 
 html, body {
@@ -53,15 +54,9 @@ html, body {
   padding: 15px;
 }
 
-.custom.card {
+.custom.card, .custom75.row {
   width: 75%;
   max-width: 600px;
-}
-
-@media (max-width: 575.98px) {
-  .custom.card {
-    width: 100%;
-  }
 }
 
 .small-info{
@@ -74,4 +69,57 @@ html, body {
 
 b {
   font-family: Sora-Bold, serif;
+}
+
+.pagination-card {
+  font-size: .9em;
+}
+
+.pagination .page-link {
+  border: none;
+  padding: 15px;
+}
+
+.pagination .page-item:first-child .page-link {
+  border-top-left-radius: var(--pagination-radius);
+  border-bottom-left-radius: var(--pagination-radius);
+}
+
+.pagination .page-item:last-child .page-link {
+  border-top-right-radius: var(--pagination-radius);
+  border-bottom-right-radius: var(--pagination-radius);
+}
+
+.pagination .page-item:first-child .page-link, .pagination .page-item:last-child .page-link {
+  padding-left: 30px;
+  padding-right: 30px;
+  display: inline-flex;
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #C7C7C7;
+}
+
+.pagination .page-item .page-link {
+  color: #141D26;
+  margin: 0;
+}
+
+.pagination .page-item .page-link:focus{
+  box-shadow: none;
+}
+
+@media (max-width: 575.98px) {
+  .custom.card, .custom75.row {
+    width: 100%;
+  }
+  .pagination-card {
+    font-size: .8em;
+  }
+  .pagination .page-item:first-child .page-link, .pagination .page-item:last-child .page-link {
+    padding-left: 15px;
+    padding-right: 15px;
+    display: flex;
+    align-items: center;
+  }
 }
