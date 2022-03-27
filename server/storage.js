@@ -7,7 +7,7 @@
  */
 
 const storage = window.localStorage
-
+const STORAGE_PREFIX = 'ACE_'
 class Storage {
     
     constructor() {
@@ -15,11 +15,11 @@ class Storage {
     }
 
     saveData(key, input){
-        storage.setItem(key, input)
+        storage.setItem(STORAGE_PREFIX + key, input)
     }
 
     getData(key){
-        return storage.getItem(key)
+        return storage.getItem(STORAGE_PREFIX + key)
     }
 
     getStorage(){

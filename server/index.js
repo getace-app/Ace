@@ -139,32 +139,17 @@ class Server {
     }
 }
 
-// I used this to force update the data for some tests
-const forceIdUpdate = false
-const forceDataUpdate = true
-
 const initAppServer = () => {
-    // set the connection ID
-    // persist this data all through the app's live time
+    // set the connection ID to uniquely identify this app on the current device
     if (Storage.getData(Constants.CONNECTION_ID) === undefined ||
-        Storage.getData(Constants.CONNECTION_ID) === null || Storage.getData(Constants.CONNECTION_ID) === ""
-        || forceIdUpdate)
+        Storage.getData(Constants.CONNECTION_ID) === null || Storage.getData(Constants.CONNECTION_ID) === "")
         Storage.saveData(Constants.CONNECTION_ID, generateRandomDigits(16))
 
     // Default/index directory
     if (Storage.getData(Constants.DEFAULT_DIR) === undefined ||
         Storage.getData(Constants.DEFAULT_DIR) === null ||
-        Storage.getData(Constants.DEFAULT_DIR) === ""
-        || forceDataUpdate) {
-        Storage.saveData(Constants.DEFAULT_DIR, OsPathUtils.homedir() + '/ace test folder')
-    }
-
-    // check if there is an existing data
-    if (Storage.getData(Constants.DATA) === undefined ||
-        Storage.getData(Constants.DATA) === null ||
-        Storage.getData(Constants.DATA) === ""
-        || forceDataUpdate) {
-        Storage.saveData(Constants.DATA, JSON.stringify(Constants.DATA_FRAME))
+        Storage.getData(Constants.DEFAULT_DIR) === "") {
+        Storage.saveData(Constants.DEFAULT_DIR, OsPathUtils.homedir())
     }
 }
 

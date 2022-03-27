@@ -4,7 +4,7 @@ const _DEFAULT_DIR = "DEFAULT_DIR"
 
 const _DATA = "DATA"
 
-const _LAST_IP_PORT_KEY = "last_ip_port_key"
+const _LAST_IP_PORT_KEY = "LAST_IP_PORT_KEY"
 
 // export the constants
 try {
