@@ -55,11 +55,12 @@ router.get('/ListFiles', cache(), (req, res) => {
 
     try {
         dataSize = data ? data.length : null
-        queryMore = dataSize && size && dataSize === size
+        queryMore = dataSize && reqSize && dataSize === reqSize
     } catch (ignored){}
 
     const meta = {
-        page: reqPage, size: reqSize,
+        page: reqPage,
+        size: reqSize,
         dataSize,
         queryMore
     }

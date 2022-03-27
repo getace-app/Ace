@@ -41,21 +41,18 @@ const toFileRecord = (filePath, name) => {
 }
 
 exports.ListFilesIn = (filePath, {page = 0, size = 20}) => {
-    const rootName = path.basename(filePath)
-    const root = toFileRecord(filePath, rootName)
-
     const files = []
+    const rootName = path.basename(filePath)
+    files.push(toFileRecord(filePath, rootName))
+
     if(fs.lstatSync(filePath).isDirectory()) {
         const start = page * size
-        const end = start + size
+        const end = start + size - 1
         fs.readdirSync(filePath).slice(start, end).forEach(name => {
             const absolutePath = `${filePath}/${name}`
             files.push(toFileRecord(absolutePath, name))
         })
     }
 
-    return {
-        root,
-        files
-    }
+    return files
 }
