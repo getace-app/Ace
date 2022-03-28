@@ -1,5 +1,5 @@
 .header-history {
-    font-family: Sora, serif;
+    font-family: Sora-Bold, serif;
     color: var(--primary-color);
 }
 
@@ -21,7 +21,7 @@
 }
 
 .history-list ul li.hist-item-record {
-    padding-bottom: 20px;
+    padding-bottom: 30px;
 }
 
 .hist-item-record .icon {
@@ -40,6 +40,7 @@
 
 .hist-item-record p.datetime {
     font-family: Sora, serif;
+    font-weight: 500;
     color: #585858;
     font-size: .7em;
 }
