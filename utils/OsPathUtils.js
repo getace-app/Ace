@@ -3,8 +3,11 @@ const os = require('os');
 const path = require('path')
 const fs = require('fs')
 const byteSize = require('byte-size')
+const {Logger} = require("./Logger");
 
-exports.OsPathUtils = {
+const FILE_SEPARATOR = "/"
+
+const OsPathUtils = {
     homedir : () => os.homedir()
 }
 
@@ -44,7 +47,13 @@ const toBreadCrumb = (filePath) => {
     if(!filePath) return {}
 
     filePath = path.normalize(filePath)
-    const pathNames = filePath.split("\\")
+    filePath = filePath.replace(/\\/g, FILE_SEPARATOR)
+    let pathNames = filePath.split(FILE_SEPARATOR)
+    if(pathNames.length > 0 && pathNames[0] === ''){
+        pathNames = pathNames.filter(name => name.length > 0)
+        pathNames[0] = `/${pathNames[0]}`
+    }
+
     const pathNamesLen = pathNames.length
     const pathNamesEncoded = {}
     if(pathNamesLen > 0) {
@@ -53,12 +62,13 @@ const toBreadCrumb = (filePath) => {
         for(let i = 0; i < pathNamesLen; i++){
             encodedPathInput = pathNames[i]
             if(encodedPathInput.length > 0) {
-                rawPath += encodedPathInput + "\\"
+                rawPath += encodedPathInput + FILE_SEPARATOR
 
                 if (i === pathNamesLen - 1) {
                     rawPath = filePath
                 }
-
+                rawPath = path.normalize(rawPath)
+                encodedPathInput = encodedPathInput.replace(/\//, '')
                 pathNamesEncoded[encodedPathInput] = {
                     raw: rawPath,
                     encoded: btoa(rawPath)
@@ -69,12 +79,14 @@ const toBreadCrumb = (filePath) => {
     return pathNamesEncoded
 }
 
-exports.ListFilesIn = (filePath, {page = 0, size = 20}) => {
+const ListFilesIn = (filePath, {page = 0, size = 20}) => {
     const files = []
-
+    filePath = filePath.replace(/\\/g, FILE_SEPARATOR)
+    console.log(filePath)
+    const rootName = path.basename(filePath)
+    const rootRecord = toFileRecord(filePath, rootName)
+    const totalSize = rootRecord.fileCounts
     if(page === 0) {
-        const rootName = path.basename(filePath)
-        const rootRecord = toFileRecord(filePath, rootName)
         rootRecord.breadcrumb = toBreadCrumb(filePath)
         files.push(rootRecord)
     }
@@ -83,10 +95,20 @@ exports.ListFilesIn = (filePath, {page = 0, size = 20}) => {
         const start = page * size
         const end = start + size - 1
         fs.readdirSync(filePath).slice(start, end).forEach(name => {
-            const absolutePath = `${filePath}/${name}`
-            files.push(toFileRecord(absolutePath, name))
+            const absolutePath = `${filePath}${FILE_SEPARATOR}${name}`
+            try {
+                files.push(toFileRecord(absolutePath, name))
+            } catch (e){
+                Logger.error(e)
+            }
         })
     }
 
-    return files
+    return { data: files, dataSize: files.length, totalSize }
+}
+
+module.exports = {
+    OsPathUtils,
+    ListFilesIn,
+    FILE_SEPARATOR
 }

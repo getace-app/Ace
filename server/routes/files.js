@@ -46,19 +46,17 @@ router.get('/ListFiles', cache(), (req, res) => {
 
     if(success) {
         try {
-            data = ListFilesIn(decodedPath, {page: reqPage, size: reqSize})
+            const listFiles = ListFilesIn(decodedPath, {page: reqPage, size: reqSize})
+            data = listFiles.data
+            dataSize = listFiles.dataSize
+            totalSize = listFiles.totalSize
+            queryMore = (page * size) < totalSize
         } catch (e) {
             Logger.error(TAG, e)
             success = false
             message = `:ListFiles: failed to list files in path ${decodedPath}`
         }
     }
-
-    try {
-        dataSize = data ? data.length : null
-        queryMore = dataSize && reqSize && dataSize === reqSize
-        totalSize = dataSize && dataSize > 0 ? data[0]['fileCounts'] : 0
-    } catch (ignored){}
 
     const meta = {
         page: reqPage,
