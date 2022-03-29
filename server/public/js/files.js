@@ -32,13 +32,12 @@ const APIGetFiles = (path, page, size) => {
 const directoryPathBreadCrumb = document.getElementById("directory-path-breadcrumb")
 const directoryFilesContainer = document.getElementById("directory-view-files-container")
 
-const RefreshPageUI = () => {
-    // if(directoryPathBreadCrumb.childElementCount === 0){
+const RefreshPageUI = (updateBreadCrumb = true) => {
+    if(updateBreadCrumb){
         const root = APIFilesData[0]
         buildDirectoryPathBreadCrumbChild(root)
-    // }
+    }
 
-    console.log(APIFilesData)
     const APIFilesDataLen = APIFilesData.length
     directoryFilesContainer.innerHTML = ''
     for(let i = 1; i < APIFilesDataLen; i++){
@@ -57,6 +56,9 @@ const truncateFileName = (name) => {
 
 const addFileCard = (file) => {
     const encodedPath = file?.absolutePath?.encoded
+    const div = document.createElement("div")
+    div.className = 'col col-md-3 col-lg-2 file-item-div'
+
     const a = document.createElement("a")
     a.href = `#${encodedPath}`
     a.className = 'file-item card border-0'
@@ -79,9 +81,10 @@ const addFileCard = (file) => {
     } else {
         info.innerText = file?.sizeText
     }
-    a.appendChild(info)
 
-    return a
+    a.appendChild(info)
+    div.appendChild(a)
+    return div
 }
 
 const buildDirectoryPathBreadCrumbChild = (root) => {
