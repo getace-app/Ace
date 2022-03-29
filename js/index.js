@@ -1,4 +1,13 @@
 const {indexConfiguration} = require("../config");
+
+// darwin has rounded corner frame on its own, we can remove the custom one
+// because it causes some white space
+if(indexConfiguration.platform === 'darwin'){
+    document.querySelector('body.win-body .frame').style.borderRadius = 'unset'
+} else {
+    document.querySelector('body').style.background = 'transparent'
+}
+
 $(document).ready(function () {
     if (indexConfiguration.showDevTools) {
         const openDevToolButton = $('.windows-control-section #launchDevTools')
