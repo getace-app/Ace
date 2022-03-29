@@ -17,25 +17,17 @@
 <body>
 <div class="container-fluid h-100 p-0 pl-md-5 pr-md-5">
     <div class="row pl-5 pr-5 pb-5">
-        <div class="col-md-12 mt-4 mb-4 pt-4 pb-4 pl-5 pr-5 card border-0 w-100 border-r16"
-             style="height: fit-content;">
+        <div class="col-md-12 mt-4 pt-4 pb-4 pl-5 pr-5 card border-0 w-100 border-r16 bg-transparent">
             <div>
                 <img src="imgs/icon-colored.svg" alt="Ace's Icon" class="app-icon">
             </div>
         </div>
         <div class="col-12 col-md-9 mt-md-4 pt-3 pb-3 pl-4 pr-4 card border-0 w-100 border-r16">
             <div class="d-flex directory-path-container">
-                <div class="directory-path flex-fill d-flex justify-content-start align-items-center">
-                    <!--                    <span><a href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">..</a></span>-->
-                    <!--                    <span class="separator">-->
-                    <!--                        <i class="fa-solid fa-chevron-right ml-2 mr-2"></i>-->
-                    <!--                    </span>-->
-                    <span class="active">
-                        <a href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">Desktop 03129IT</a>
-                    </span>
+                <div class="directory-path flex-fill d-flex justify-content-start align-items-center" id="directory-path-breadcrumb">
                 </div>
                 <div class="directory-path view-toggle d-flex align-items-center">
-                    <button class="directory-view active">
+                    <button class="directory-view ml-md-1 mr-md-1 active">
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M10 3.67773H3V10.6777H10V3.67773Z" stroke="currentColor" stroke-width="2"
                                   stroke-linecap="round" stroke-linejoin="round"/>
@@ -47,20 +39,10 @@
                                   stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
-                    <button class="directory-view">
+                    <button class="directory-view ml-md-1 mr-md-1">
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 6.67773H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M8 12.6777H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M8 18.6777H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M3 6.67773H3.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M3 12.6777H3.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M3 18.6777H3.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
+                            <path d="M21 3.67773H3V10.6777H21V3.67773Z" stroke="#C7C7C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 14.6777H3V21.6777H21V14.6777Z" stroke="#C7C7C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
                     <div class="directory-view d-sm-block d-md-none download-folder-sm-separator"></div>
@@ -124,77 +106,7 @@
         <div class="col-12 col-md-3"></div>
         <div class="col-12 col-md-9 mb-2 directory-view-files">
             <div class="directory-files">
-                <div class="view select-mode grid">
-                    <a class="file-item card border-0 selected" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/zip-icon.svg" alt="File Icon">
-                        <p class="name">File</p>
-                        <p class="info">250KB</p>
-                    </a>
-                    <a class="file-item card border-0 selected" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/file-icon.svg" alt="File Icon">
-                        <p class="name">File</p>
-                        <p class="info">1.9KB</p>
-                    </a>
-                    <a class="file-item card border-0 selected" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/zip-icon.svg" alt="File Icon">
-                        <p class="name">File</p>
-                        <p class="info">250KB</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/video-icon.svg" alt="File Icon">
-                        <p class="name">Video</p>
-                        <p class="info">250MB</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/folder-icon.svg" alt="File Icon">
-                        <p class="name">Folder</p>
-                        <p class="info">23 Items</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/zip-icon.svg" alt="File Icon">
-                        <p class="name">File</p>
-                        <p class="info">250KB</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/video-icon.svg" alt="File Icon">
-                        <p class="name">Video</p>
-                        <p class="info">250MB</p>
-                    </a>
-                    <a class="file-item card border-0" href="#4a00b01a-6978-4d71-bfa2-28040942e7dc">
-                        <img class="file-icon" src="imgs/pdf-icon.svg" alt="File Icon">
-                        <p class="name">PDF</p>
-                        <p class="info">2MB</p>
-                    </a>
+                <div class="view select-mode grid" id="directory-view-files-container">
                 </div>
             </div>
         </div>

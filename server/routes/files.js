@@ -16,6 +16,7 @@ router.get('/ListFiles', cache(), (req, res) => {
     let success = true
     let data = null
     let dataSize = null
+    let totalSize = null
     let queryMore = false
     let reqPage = null
     let reqSize = null
@@ -56,13 +57,15 @@ router.get('/ListFiles', cache(), (req, res) => {
     try {
         dataSize = data ? data.length : null
         queryMore = dataSize && reqSize && dataSize === reqSize
+        totalSize = dataSize && dataSize > 0 ? data[0]['fileCounts'] : 0
     } catch (ignored){}
 
     const meta = {
         page: reqPage,
         size: reqSize,
         dataSize,
-        queryMore
+        queryMore,
+        totalSize
     }
 
     res.send({

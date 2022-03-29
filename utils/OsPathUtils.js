@@ -40,10 +40,44 @@ const toFileRecord = (filePath, name) => {
     }
 }
 
+const toBreadCrumb = (filePath) => {
+    if(!filePath) return {}
+
+    filePath = path.normalize(filePath)
+    const pathNames = filePath.split("\\")
+    const pathNamesLen = pathNames.length
+    const pathNamesEncoded = {}
+    if(pathNamesLen > 0) {
+        let encodedPathInput = ""
+        let rawPath = ""
+        for(let i = 0; i < pathNamesLen; i++){
+            encodedPathInput = pathNames[i]
+            if(encodedPathInput.length > 0) {
+                rawPath += encodedPathInput + "\\"
+
+                if (i === pathNamesLen - 1) {
+                    rawPath = filePath
+                }
+
+                pathNamesEncoded[encodedPathInput] = {
+                    raw: rawPath,
+                    encoded: btoa(rawPath)
+                }
+            }
+        }
+    }
+    return pathNamesEncoded
+}
+
 exports.ListFilesIn = (filePath, {page = 0, size = 20}) => {
     const files = []
-    const rootName = path.basename(filePath)
-    files.push(toFileRecord(filePath, rootName))
+
+    if(page === 0) {
+        const rootName = path.basename(filePath)
+        const rootRecord = toFileRecord(filePath, rootName)
+        rootRecord.breadcrumb = toBreadCrumb(filePath)
+        files.push(rootRecord)
+    }
 
     if(fs.lstatSync(filePath).isDirectory()) {
         const start = page * size
