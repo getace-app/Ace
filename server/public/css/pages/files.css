@@ -17,7 +17,7 @@ html, body, .container-fluid {
     font-weight: 500;
 }
 
-.directory-path span.active a {
+.directory-path span.active a, .cd-back {
     color: var(--primary-color);
 }
 
@@ -70,9 +70,7 @@ html, body, .container-fluid {
 .directory-view-files {
     overflow-x: hidden;
     overflow-y: auto;
-}
-
-.directory-view-files {
+    height: 100vh;
     scrollbar-width: thin;
     scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
 }
@@ -96,7 +94,6 @@ html, body, .container-fluid {
     height: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
 }
 
 .directory-files .view {
@@ -121,7 +118,6 @@ html, body, .container-fluid {
     display: flex;
     justify-content: center;
     align-items: center;
-    /*margin: 20px;*/
 }
 
 .directory-files .view.list .file-item {
@@ -168,15 +164,15 @@ a.file-item {
 
 .directory-view.download-folder-sm-separator {
     width: 1px;
-    height: 100%;
-    background: var(--gray-4);
+    height: 50%;
+    background: var(--gray-3);
     margin-left: 4px;
     margin-right: 4px;
 }
 
 .directory-view.download-folder-sm {
     font-size: 1.2em;
-    color: var(--gray-dark);
+    margin-top: -5px;
 }
 
 .file-details.card {
@@ -187,6 +183,7 @@ a.file-item {
     font-family: Sora-SemiBold, serif;
     font-weight: bolder;
     color: var(--gray-2);
+    word-break: break-all;
 }
 
 .file-details .no-of-items {
@@ -211,7 +208,6 @@ a.file-item {
     width: max-content;
     display: flex;
     align-self: center;
-    margin-top: 25vh;
 }
 
 .select-mode .selected {
@@ -228,11 +224,20 @@ a.file-item {
         font-size: .8em;
     }
 
+    .directory-path span {
+        display: none;
+    }
+
+    .directory-path span.active {
+        display: block;
+    }
+
     .directory-view-files {
         overflow: unset;
         padding-top: 7px;
         padding-right: 0;
         padding-left: 0;
+        height: unset;
     }
 
     .directory-files .view {
@@ -241,13 +246,12 @@ a.file-item {
 
     .directory-files .view.grid {
         display: flex;
-        justify-content: center;
     }
 
     .file-item-div {
         margin: 0 5px 15px 5px;
         padding: 0;
-        max-width: 30%;
+        max-width: 30.333%;
     }
 
     .directory-files .card {
