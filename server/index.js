@@ -66,6 +66,7 @@ class Server {
         const self = this
         const lastServerPort = Storage.getData(LAST_IP_PORT_KEY)
         isServerPortAvailable(lastServerPort, function onLoaded(port) {
+            Logger.info(SERVER_INDEX_LOG_TAG, `Using port -> ${port}`);
             self.server = app.listen(port, () => {
                 self.serverPort = self.server.address().port
 

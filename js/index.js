@@ -32,12 +32,14 @@ $(document).ready(function () {
     })
 
     $('#ip-address-copy').on('click', function () {
+        //disable button
         const ipAddressLabel = $('#ip-address')
         const address = ipAddressLabel.text()
 
         function updateTextLabel(text) {
             // set timeout to reset the ipAddressLabel back
             setTimeout(() => {
+                //re-enable button
                 ipAddressLabel.text(address)
             }, 3000)
 

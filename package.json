@@ -1,9 +1,9 @@
 {
   "name": "ace",
-  "version": "0.0.1",
+  "version": "0.0.5",
   "description": "An hybrid app to share files locally between device connected to the same WiFi",
   "main": "index.js",
-  "author": "Uche Emmanuel",
+  "author": "Ace Team",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
