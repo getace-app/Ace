@@ -1,6 +1,6 @@
 {
   "name": "ace",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "An hybrid app to share files locally between device connected to the same WiFi",
   "main": "index.js",
   "author": "Ace Team",
