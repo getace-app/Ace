@@ -35,10 +35,11 @@
     --pagination-radius: 10px;
 
     --gray-2: #343434;
-    --gray-3: #3d3d3d;
-    --gray-4: #C7C7C7;
+    --gray-3: #696969;
+    --gray-4: #9d9d9d;
 
     --scroll-bg: #ABBAC5;
+    --scroll-bg-hover: #b5c3ce;
 }
 
 html, body {
@@ -119,33 +120,40 @@ b {
     border-radius: 16px;
 }
 
-.primary-select select {
+.primary-select-btn button, .primary-select-btn button:focus {
     background: none;
-    border: none;
+    padding: 0;
     color: var(--primary-color);
     font-weight: 400;
-    -webkit-appearance: none;
-    appearance: none;
-    position: relative;
-    z-index: 20;
-    cursor: pointer;
-    margin-top: 0;
     outline: none;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.primary-select::after {
-    background: url("../imgs/chevron-down-sm.svg") no-repeat right transparent;
-    font-size: 1rem;
-    content: " ";
-    width: 17px;
-    height: 15px;
-    left: -19px;
-    overflow: hidden;
-    display: inline-flex;
-    position: relative;
-    z-index: 10;
-    top: 3px;
-    outline: none;
+.primary-select-btn .dropdown-toggle::after {
+    display: none;
+}
+
+.primary-select-btn svg {
+    width: 22px;
+    height: 20px;
+}
+
+.primary-select-btn .dropdown-menu {
+    border: solid 1px rgba(0, 0, 0, 0.35);
+    min-width: 7rem;
+    padding: 0;
+}
+
+.primary-select-btn .dropdown-menu li {
+    cursor: pointer;
+}
+
+.primary-select-btn .dropdown-menu li.active {
+    background: rgba(96, 150, 186, 0.16);
 }
 
 @media (max-width: 575.98px) {
@@ -166,5 +174,26 @@ b {
 
     .border-r16 {
         border-radius: 10px;
+    }
+
+    .primary-select-btn button span {
+        padding-top: 1px;
+    }
+
+    .primary-select-btn button {
+        font-size: .9em;
+    }
+
+    .primary-select-btn svg {
+        width: 18px;
+        height: 16px;
+    }
+
+    .primary-select-btn .dropdown-menu {
+        min-width: 4rem;
+    }
+
+    .primary-select-btn .dropdown-menu li {
+        font-size: .7em;
     }
 }

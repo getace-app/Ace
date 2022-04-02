@@ -1,14 +1,5 @@
 html, body, .container-fluid {
-    overflow-x: hidden;
-}
-
-.files-container-row {
-    padding-left: 3rem;
-    padding-right: 3rem;
-}
-
-.sort-by {
-    color: var(--gray-3);
+    overflow: hidden;
 }
 
 .directory-path span a {
@@ -47,18 +38,19 @@ html, body, .container-fluid {
     align-content: center;
     justify-content: center;
     align-items: center;
+    height: 100%;
 }
 
 .file-search-field svg {
-    width: 22px;
-    height: 22px;
+    width: 27px;
+    height: 27px;
 }
 
 .file-search-field input {
     width: 100%;
     height: 100%;
     border: none;
-    margin: 0 10px;
+    padding: 0 15px;
     outline: none;
 }
 
@@ -70,13 +62,20 @@ html, body, .container-fluid {
 .directory-view-files {
     overflow-x: hidden;
     overflow-y: auto;
-    height: 100vh;
+    -webkit-overflow-scrolling: touch;
+    height: 75vh;
     scrollbar-width: thin;
     scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
 }
 
 .directory-view-files::-webkit-scrollbar {
-    width: 15px;
+    width: 5px;
+}
+
+.directory-view-files::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-bg-hover);
+    border-radius: 30px;
+    border: 3px solid var(--scroll-bg-hover);
 }
 
 .directory-view-files::-webkit-scrollbar-track {
@@ -90,27 +89,37 @@ html, body, .container-fluid {
 }
 
 .directory-files {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 30px;
 }
 
-.directory-files .view {
+.directory-files.view.list .file-item-div {
     width: 100%;
-    padding-top: 20px;
+}
+
+.directory-files.view.list {
+    display: block;
+}
+
+.directory-files.view.list .file-item {
+    width: 98%;
+    max-width: unset;
+    display: inline-flex;
+}
+
+.directory-files.view.list .file-item .file-icon {
+    width: 40px;
+    height: 40px;
 }
 
 .file-item-div {
     margin: 0 20px 40px 20px;
-}
-
-.directory-files .view.list {
-    display: block;
+    display: flex;
+    justify-content: center;
 }
 
 .directory-files .card {
-    width: 200px;
+    min-width: 200px;
     height: 200px;
     max-width: 200px;
     max-height: 200px;
@@ -118,28 +127,15 @@ html, body, .container-fluid {
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-.directory-files .view.list .file-item {
-    width: 98%;
-    max-width: unset;
-    display: inline-flex;
-}
-
-a.file-item {
     text-decoration: none;
     color: var(--gray-3);
+    width: 100%;
 }
 
 .directory-files .card .file-icon {
     width: 80px;
     height: 80px;
     margin: 5px;
-}
-
-.directory-files .view.list .file-item .file-icon{
-    width: 40px;
-    height: 40px;
 }
 
 .directory-files .card p {
@@ -210,11 +206,34 @@ a.file-item {
     align-self: center;
 }
 
+.sort-by {
+    color: var(--gray-3);
+}
+
+.sort-by-list-item li label {
+    padding: 5px 20px;
+    cursor: pointer;
+}
+
 .select-mode .selected {
     border: 2px solid rgba(2, 62, 138, 0.27) !important;
 }
 
+.action-bar {
+    max-height: 70px;
+}
+
+input[name=sortMode] {
+    visibility: hidden;
+}
+
 @media (max-width: 575.98px) {
+    /*Because of iOS bottom address bar make the page height scrollable on mobile and a bit longer*/
+    .container-fluid {
+        height: 105vh;
+        overflow-y: auto;
+    }
+
     .files-container-row {
         padding-left: 2rem;
         padding-right: 2rem;
@@ -233,29 +252,24 @@ a.file-item {
     }
 
     .directory-view-files {
-        overflow: unset;
-        padding-top: 7px;
-        padding-right: 0;
-        padding-left: 0;
-        height: unset;
+        padding: 7px;
     }
 
-    .directory-files .view {
-        padding: 0;
-    }
-
-    .directory-files .view.grid {
+    .directory-files {
         display: flex;
+        align-self: center;
+        justify-content: unset;
+        padding-top: 0;
     }
 
     .file-item-div {
-        margin: 0 5px 15px 5px;
+        margin: 0 5px 15px .7rem;
         padding: 0;
         max-width: 30.333%;
     }
 
     .directory-files .card {
-        width: 100px;
+        min-width: 100px;
         height: 100px;
         border-radius: 5px;
     }
@@ -277,24 +291,22 @@ a.file-item {
         margin-top: 2px;
     }
 
+    .sort-by, .directory-select-items-btn {
+        font-size: .8em;
+        font-weight: 400;
+    }
+
     .sort-by {
-        font-size: .7em;
         padding-top: 2px;
+        font-weight: 500;
     }
 
-    .sort-by .primary-select {
-        margin-top: -4px;
-    }
-
-    .sort-by .primary-select::after {
-        left: -5px;
-        top: 3px;
+    .sort-by-list-item li label {
+        padding: 5px;
     }
 
     .directory-select-items-btn {
-        font-size: .7em;
-        margin-top: -5px;
-        font-weight: 400;
+        padding: 0;
     }
 
     .select-mode .selected .file-icon {
@@ -302,8 +314,20 @@ a.file-item {
         height: 18px;
     }
 
-    .directory-files .select-mode .selected .card p {
+    .directory-files.select-mode .selected .card p {
         margin-top: 2px;
         font-size: 6px;
+    }
+}
+
+@media (max-width: 572px) {
+    .file-item-div {
+        max-width: 28%;
+    }
+}
+
+@media (max-width: 360px) {
+    .file-item-div {
+        max-width: 28%;
     }
 }

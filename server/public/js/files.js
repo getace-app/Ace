@@ -1,4 +1,5 @@
 let APIFilesData = []
+let sortMode = null
 
 const APIGetFiles = (path, page, size) => {
     const requestOptions = {
@@ -34,7 +35,11 @@ const directoryFilesContainer = document.getElementById("directory-view-files-co
 const cdBackNavigation = document.querySelectorAll("a.cd-back")
 
 const searchInputField = document.getElementById("search-input")
+const sortInputs = $("input[name=sortMode]")
+const sortInputChecked = $("input[name=sortMode]:checked")
 const previewPaneMdName = document.querySelector("#preview-pane-md .name")
+const previewPaneMdCreatedOn = document.querySelector("#preview-pane-md span#created-on")
+const previewPaneMdModifiedOn = document.querySelector("#preview-pane-md span#modified-on")
 const previewPaneMdNoOfItems = document.querySelector("#preview-pane-md .no-of-items")
 const previewPaneMdDownloadButton = document.querySelector("#preview-pane-md .downloadFolderAsZip")
 
@@ -48,9 +53,10 @@ const RefreshPageUI = (updateBreadCrumb = true) => {
     }
 
     const APIFilesDataLen = APIFilesData.length
+    const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, APIFilesDataLen), sortMode)
     directoryFilesContainer.innerHTML = ''
-    for(let i = 1; i < APIFilesDataLen; i++){
-        directoryFilesContainer.appendChild(addFileCard(APIFilesData[i]))
+    for(let i = 0; i < sortedAPIFilesData.length; i++){
+        directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
     }
 }
 
@@ -66,7 +72,7 @@ const truncateFileName = (name) => {
 const addFileCard = (file) => {
     const encodedPath = file?.absolutePath?.encoded
     const div = document.createElement("div")
-    div.className = 'col col-md-3 col-lg-2 file-item-div'
+    div.className = 'col file-item-div'
 
     const a = document.createElement("a")
     a.href = `#${encodedPath}`
@@ -110,7 +116,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         const span = document.createElement("span")
         span.classList.add("separator")
         const i = document.createElement("i")
-        i.className = 'fa-solid fa-chevron-right ml-2 mr-2'
+        i.className = 'fa-solid fa-chevron-right ms-2 me-2'
         span.appendChild(i)
         return span
     }
@@ -154,6 +160,8 @@ const updatePreviewPane = async (file) => {
     const fileName = file?.name
     const truncFileName = truncateFileName(fileName)
     previewPaneMdName.textContent = fileName
+    previewPaneMdCreatedOn.textContent = toFileTime(file?.birthtimeMs)
+    previewPaneMdModifiedOn.textContent = toFileTime(file?.mtimeMs)
 
     if(file?.isDir) {
         searchInputField.setAttribute('placeholder', `Search ${truncFileName}`)
@@ -176,14 +184,18 @@ const getFileIcon = (file) => {
     }
 
     const ext = file?.ext
-    if(ext === '.pdf'){
-        return 'imgs/pdf-icon.svg'
-    } else if(ext === '.png' || ext === '.gif' || ext === '.jpg' || ext === '.jpeg'){
-        return 'imgs/image-icon.svg'
-    } else if(ext === '.mp4' || ext === '.3pg' || ext === '.mov'){
-        return 'imgs/video-icon.svg'
-    } else if(ext === '.zip' || ext === '.gz' || ext === '.tar'){
-        return 'imgs/zip-icon.svg'
+    if(ext) {
+        if ('.pdf'.includes(ext)) {
+            return 'imgs/pdf-icon.svg'
+        } else if ('.png.gif.jpg.jpeg'.includes(ext)) {
+            return 'imgs/image-icon.svg'
+        } else if ('.mp4.3pg.mov.webm'.includes(ext)) {
+            return 'imgs/video-icon.svg'
+        } else if ('.zip.gz.tar'.includes(ext)) {
+            return 'imgs/zip-icon.svg'
+        } else if ('.mp3.aac.wav.adp.au.mid.oga.weba.aiff.wma'.includes(ext)) {
+            return 'imgs/zip-icon.svg'
+        }
     }
 
     return 'imgs/file-icon.svg'
@@ -229,6 +241,22 @@ $('document').ready(function () {
             }
         })
     });
+
+    const previousSortMode = getStorageItem(_SORT_MODE, "Name")
+    changeSortMode($(`.sort-by-list-item li input[value=${previousSortMode}]`))
+    sortInputs.on('change', function(){
+        const option = $(this)
+        changeSortMode(option)
+    })
 })
+
+function changeSortMode(sortInputChecked){
+    sortMode = sortInputChecked.val()
+    setStorageItem(_SORT_MODE, sortMode)
+    $('.sort-by-list-item li').removeClass('active')
+    sortInputChecked.closest('li').addClass('active')
+    $('.sort-by-btn span:first-child').html(sortMode)
+    RefreshPageUI(false)
+}
 
 window.onhashchange = navigateToURLHashPath
