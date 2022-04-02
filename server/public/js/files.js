@@ -1,105 +1,99 @@
-let APIFilesData = []
-let sortMode = null
-
-const APIGetFiles = (path, page, size) => {
-    const requestOptions = {
-        method: 'GET',
-        redirect: 'follow'
-    };
-
-    const onSuccess = (res) => {
-        console.log(res)
-        const {success=false, data=[], meta} = res
-
-        if(success) {
-            if (data && data.length > 0) {
-                APIFilesData.push(...data)
-                RefreshPageUI()
-            }
-
-            const {queryMore = false} = meta
-            if(queryMore && queryMore === true){
-                APIGetFiles(path, page+1, size)
-            }
-        }
-    }
-
-    fetch(`/api/ListFiles?page=${page}&size=${size}&path=${path}`, requestOptions)
-        .then(res => res.json())
-        .then(res => onSuccess(res))
-}
-
 // elements
 const directoryPathBreadCrumb = document.getElementById("directory-path-breadcrumb")
 const directoryFilesContainer = document.getElementById("directory-view-files-container")
 const cdBackNavigation = document.querySelectorAll("a.cd-back")
+const changeDirectoryViewBtn = $(".change-directory-view")
 
 const searchInputField = document.getElementById("search-input")
 const sortInputs = $("input[name=sortMode]")
 const sortInputChecked = $("input[name=sortMode]:checked")
 const previewPaneMdName = document.querySelector("#preview-pane-md .name")
+const previewPaneMdFileDate = $("#preview-pane-md .file-date")
 const previewPaneMdCreatedOn = document.querySelector("#preview-pane-md span#created-on")
 const previewPaneMdModifiedOn = document.querySelector("#preview-pane-md span#modified-on")
 const previewPaneMdNoOfItems = document.querySelector("#preview-pane-md .no-of-items")
-const previewPaneMdDownloadButton = document.querySelector("#preview-pane-md .downloadFolderAsZip")
+const previewPaneMdDownloadButton = $(".btn.downloadSelectedFiles")
 
-const RefreshPageUI = (updateBreadCrumb = true) => {
-    if(updateBreadCrumb){
+let APIFilesData = []
+let selectedFiles = {}
+let rootPathEncoded = null
+let sortMode = null
+
+const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = true) => {
+    if(APIFilesData && APIFilesData.length > 0) {
         const root = APIFilesData[0]
-        buildDirectoryPathBreadCrumbChild(root)
-            .catch(e => console.log(e))
-        updatePreviewPane(root)
-            .catch(e => console.log(e))
+        rootPathEncoded = root?.absolutePath?.encoded
+        if (shouldUpdateBreadCrumb) {
+            buildDirectoryPathBreadCrumbChild(root).catch()
+        }
+
+        if (shouldUpdatePreviewPane) {
+            updatePreviewPane(root).catch()
+        }
     }
 
-    const APIFilesDataLen = APIFilesData.length
-    const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, APIFilesDataLen), sortMode)
+    const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, APIFilesData.length), sortMode)
     directoryFilesContainer.innerHTML = ''
     for(let i = 0; i < sortedAPIFilesData.length; i++){
         directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
     }
 }
 
-const truncateFileName = (name) => {
-    if(!name) return name
-
-    if(name.length > 15){
-        return `${name.substring(0, 15)}...`
-    }
-    return name
-}
-
 const addFileCard = (file) => {
     const encodedPath = file?.absolutePath?.encoded
+    const isDir = file?.isDir
+
     const div = document.createElement("div")
     div.className = 'col file-item-div'
 
     const a = document.createElement("a")
-    a.href = `#${encodedPath}`
+    a.href = `#${encodedPath}$${isDir ? 0 : 1}`
     a.className = 'file-item card border-0'
 
     const icon = document.createElement("img")
     icon.className = 'file-icon'
     icon.src = getFileIcon(file)
     icon.alt = file?.name
-    a.appendChild(icon)
 
     const name = document.createElement("p")
-    name.className = 'name'
+    name.className = 'name grid-view'
     name.innerText = truncateFileName(file?.name)
-    a.appendChild(name)
+
+    const nameInList = document.createElement("p")
+    nameInList.className = 'name list-view'
+    nameInList.innerText = truncateFileName(file?.name, 18)
 
     const info = document.createElement("p")
     info.className = 'info'
-    if(file?.isDir){
+    if(isDir){
         info.innerText = `${file?.fileCounts} items`
     } else {
         info.innerText = file?.sizeText
     }
 
+    a.appendChild(generateFileItemSelectionContainer())
+    a.appendChild(icon)
+    a.appendChild(name)
+    a.appendChild(nameInList)
     a.appendChild(info)
     div.appendChild(a)
     return div
+}
+
+const generateFileItemSelectionContainer = () => {
+    const selectIconContainer = document.createElement("div")
+    selectIconContainer.className = 'selection-icon-container float-end'
+    const selectIcon = document.createElement("img")
+    selectIcon.src = '../imgs/select-ellipse.svg'
+    selectIcon.className = 'selection-icon not-checked'
+
+    const selectIconSelected = document.createElement("img")
+    selectIconSelected.src = '../imgs/select-ellipse-checked.svg'
+    selectIconSelected.className = 'selection-icon checked'
+
+    selectIconContainer.appendChild(selectIcon)
+    selectIconContainer.appendChild(selectIconSelected)
+    return selectIconContainer
 }
 
 const buildDirectoryPathBreadCrumbChild = async (root) => {
@@ -158,6 +152,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
 
 const updatePreviewPane = async (file) => {
     const fileName = file?.name
+    const encodedPath = file?.absolutePath?.encoded
     const truncFileName = truncateFileName(fileName)
     previewPaneMdName.textContent = fileName
     previewPaneMdCreatedOn.textContent = toFileTime(file?.birthtimeMs)
@@ -167,14 +162,26 @@ const updatePreviewPane = async (file) => {
         searchInputField.setAttribute('placeholder', `Search ${truncFileName}`)
         const fileCounts = file?.fileCounts ? file?.fileCounts : 0
         previewPaneMdNoOfItems.textContent = `${fileCounts} items`
-        previewPaneMdDownloadButton.style.display = 'none'
+        previewPaneMdDownloadButton.css('display', 'none')
     } else {
         let ext = file?.ext ? `${file?.ext} | ` : ''
         ext = ext.replace(".", "").toUpperCase()
         const sizeText = file?.sizeText ? file?.sizeText : ''
         previewPaneMdNoOfItems.textContent = `${ext}${sizeText}`
-        previewPaneMdDownloadButton.style.display = 'block'
-        previewPaneMdDownloadButton.textContent = `Download ${truncFileName}`
+        previewPaneMdDownloadButton.attr('href', `/api/ListFiles/${encodedPath}/download`)
+        previewPaneMdDownloadButton.css('display', 'block')
+        previewPaneMdDownloadButton.text(`Download ${truncFileName}`)
+    }
+
+    previewPaneMdFileDate.css('display', 'block')
+}
+
+function previewFileInPane(filePath){
+    const pickedFile = APIFilesData.filter(file => file.absolutePath
+        && file.absolutePath.encoded && file.absolutePath.encoded === filePath)
+    if(pickedFile && pickedFile.length > 0){
+        updatePreviewPane(pickedFile[0])
+            .catch()
     }
 }
 
@@ -201,24 +208,24 @@ const getFileIcon = (file) => {
     return 'imgs/file-icon.svg'
 }
 
-const navigateToNewPath = (filePath = '') => {
-    APIFilesData = []
-    APIGetFiles(filePath, 0, 20)
+function changeSortMode(sortInputChecked){
+    sortMode = sortInputChecked.val()
+    setStorageItem(_SORT_MODE, sortMode)
+    $('.sort-by-list-item li').removeClass('active')
+    sortInputChecked.closest('li').addClass('active')
+    $('.sort-by-btn span:first-child').html(sortMode)
+    RefreshPageUI(false)
 }
 
-const navigateToURLHashPath = () => {
-    const urlHash = document.location.hash
-    const filePath = urlHash.replace("#", "")
+function toggleViewTo(value = 'grid'){
+    directoryFilesContainer.classList.remove('list')
+    directoryFilesContainer.classList.remove('grid')
+    directoryFilesContainer.classList.add(value)
 
-    const clickedFile = APIFilesData.filter(file => file.absolutePath
-        && file.absolutePath.encoded && file.absolutePath.encoded === filePath)
-    if(clickedFile && clickedFile.length > 0 && !clickedFile[0]?.isDir){
-        console.log(clickedFile)
-        updatePreviewPane(clickedFile[0])
-            .catch(e => console.log(e))
-        return
-    }
-    navigateToNewPath(filePath)
+    changeDirectoryViewBtn.removeClass('active')
+    $(`.change-directory-view[data-value=${value}]`).addClass('active')
+
+    setStorageItem(_VIEW_MODE, value)
 }
 
 $('document').ready(function () {
@@ -242,21 +249,63 @@ $('document').ready(function () {
         })
     });
 
+    // select previous sort mode if any
     const previousSortMode = getStorageItem(_SORT_MODE, "Name")
     changeSortMode($(`.sort-by-list-item li input[value=${previousSortMode}]`))
     sortInputs.on('change', function(){
         const option = $(this)
         changeSortMode(option)
     })
+
+    // select previous directory view
+    const previousDirView = getStorageItem(_VIEW_MODE, "grid")
+    toggleViewTo(previousDirView)
 })
 
-function changeSortMode(sortInputChecked){
-    sortMode = sortInputChecked.val()
-    setStorageItem(_SORT_MODE, sortMode)
-    $('.sort-by-list-item li').removeClass('active')
-    sortInputChecked.closest('li').addClass('active')
-    $('.sort-by-btn span:first-child').html(sortMode)
-    RefreshPageUI(false)
+const navigateToNewPath = (filePath = '') => {
+    APIFilesData = []
+    selectedFiles = []
+    APIGetFiles(filePath, 0, 20)
+}
+
+const navigateToURLHashPath = () => {
+    let { filePathDir = null} = documentLocationHashToFileInfo()
+    previewFileInPane(filePathDir)
+    navigateToNewPath(filePathDir)
+}
+
+const APIGetFiles = (path, page, size) => {
+    let { filePath = null, isFile = false } = documentLocationHashToFileInfo()
+
+    const requestOptions = {
+        method: 'GET',
+        redirect: 'follow'
+    };
+
+    const onSuccess = (res) => {
+        console.log(res)
+        const {success=false, data=[], meta} = res
+
+        if(success) {
+            if (data && data.length > 0) {
+                APIFilesData.push(...data)
+                RefreshPageUI(true, false)
+            }
+
+            const {queryMore = false} = meta
+            if(queryMore && queryMore === true){
+                APIGetFiles(path, page+1, size)
+            } else if(isFile){
+                previewFileInPane(filePath)
+            } else if(!isFile){
+                RefreshPageUI()
+            }
+        }
+    }
+
+    fetch(`/api/ListFiles?page=${page}&size=${size}&path=${path}`, requestOptions)
+        .then(res => res.json())
+        .then(res => onSuccess(res))
 }
 
 window.onhashchange = navigateToURLHashPath

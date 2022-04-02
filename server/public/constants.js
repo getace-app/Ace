@@ -10,6 +10,8 @@ const _CACHE_DURATION = 20
 
 const _SORT_MODE = "SORT_MODE"
 
+const _VIEW_MODE = "VIEW_MODE"
+
 // export the constants
 try {
     exports.CONNECTION_ID = _CONNECTION_ID

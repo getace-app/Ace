@@ -12,8 +12,10 @@ const OsPathUtils = {
 }
 
 const toAbsolutePath = (absolutePath) => {
-    return{
-        raw: path.normalize(absolutePath),
+    absolutePath = path.normalize(absolutePath)
+    absolutePath = absolutePath.replace(/\\/g, FILE_SEPARATOR)
+    return {
+        raw: absolutePath,
         encoded: btoa(unescape(absolutePath))
     }
 }
@@ -82,7 +84,7 @@ const toBreadCrumb = (filePath) => {
 const ListFilesIn = (filePath, {page = 0, size = 20}) => {
     const files = []
     filePath = filePath.replace(/\\/g, FILE_SEPARATOR)
-    console.log(filePath)
+
     const rootName = path.basename(filePath)
     const rootRecord = toFileRecord(filePath, rootName)
     const totalSize = rootRecord.fileCounts
@@ -97,7 +99,9 @@ const ListFilesIn = (filePath, {page = 0, size = 20}) => {
         fs.readdirSync(filePath).slice(start, end).forEach(name => {
             const absolutePath = `${filePath}${FILE_SEPARATOR}${name}`
             try {
-                files.push(toFileRecord(absolutePath, name))
+                const fileRecord = toFileRecord(absolutePath, name)
+                fileRecord.root = rootRecord
+                files.push(fileRecord)
             } catch (e){
                 Logger.error(e)
             }

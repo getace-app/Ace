@@ -21,7 +21,7 @@ html, body, .container-fluid {
 .directory-path.view-toggle button svg {
     width: 20px;
     height: 20px;
-    color: var(--gray-3);
+    color: var(--gray-4);
 }
 
 .directory-path.view-toggle button.active svg {
@@ -52,11 +52,6 @@ html, body, .container-fluid {
     border: none;
     padding: 0 15px;
     outline: none;
-}
-
-.directory-select-items-btn {
-    font-weight: 600;
-    color: var(--primary-color);
 }
 
 .directory-view-files {
@@ -93,8 +88,17 @@ html, body, .container-fluid {
     padding-bottom: 30px;
 }
 
+.file-item-div {
+    position: relative;
+    margin: 0 20px 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* List styling*/
 .directory-files.view.list .file-item-div {
     width: 100%;
+    margin: 0 0 30px;
 }
 
 .directory-files.view.list {
@@ -102,9 +106,31 @@ html, body, .container-fluid {
 }
 
 .directory-files.view.list .file-item {
-    width: 98%;
+    width: 100%;
     max-width: unset;
-    display: inline-flex;
+    display: flex;
+    flex-direction: row;
+    padding: 12px 2%;
+    height: max-content;
+    max-height: 70px;
+}
+
+.directory-files.view.list .file-item p {
+    margin-top: 0;
+}
+
+.directory-files.view.list .file-item .name {
+    text-align: start;
+    padding: 0 10px;
+}
+
+.directory-files.view.list .file-item .name.grid-view {
+    display: none;
+}
+
+.directory-files.view.list .file-item .info {
+    width: max-content;
+    flex-shrink: 0;
 }
 
 .directory-files.view.list .file-item .file-icon {
@@ -112,13 +138,16 @@ html, body, .container-fluid {
     height: 40px;
 }
 
-.file-item-div {
-    margin: 0 20px 40px 20px;
-    display: flex;
-    justify-content: center;
+.list .selection-icon-container, .list .selection-icon-container img {
+    position: unset;
 }
 
-.directory-files .card {
+.list .selection-icon-container{
+    margin: 0 10px 0 7px;
+}
+
+/* Grid styling*/
+.directory-files .file-item {
     min-width: 200px;
     height: 200px;
     max-width: 200px;
@@ -130,6 +159,10 @@ html, body, .container-fluid {
     text-decoration: none;
     color: var(--gray-3);
     width: 100%;
+}
+
+.directory-files.view.grid .file-item .name.list-view {
+    display: none;
 }
 
 .directory-files .card .file-icon {
@@ -160,15 +193,16 @@ html, body, .container-fluid {
 
 .directory-view.download-folder-sm-separator {
     width: 1px;
-    height: 50%;
+    height: 40%;
     background: var(--gray-3);
-    margin-left: 4px;
-    margin-right: 4px;
+    margin-left: 8px;
+    margin-right: 8px;
+    display: flex;
+    align-self: center;
 }
 
-.directory-view.download-folder-sm {
-    font-size: 1.2em;
-    margin-top: -5px;
+.directory-view.download-folder-sm svg {
+   padding: 2px;
 }
 
 .file-details.card {
@@ -195,7 +229,7 @@ html, body, .container-fluid {
     margin-bottom: 10px;
 }
 
-.file-details .downloadFolderAsZip {
+.btn.downloadSelectedFiles {
     background: var(--primary-color);
     color: white;
     border-radius: 12px;
@@ -215,6 +249,29 @@ html, body, .container-fluid {
     cursor: pointer;
 }
 
+.directory-select-items-btn {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.btn.directory-select-items-btn, .btn.directory-select-items-btn:focus {
+    color: var(--primary-color);
+    outline: none;
+    box-shadow: none;
+}
+
+.directory-select-items-btn.cancel {
+    display: none;
+}
+
+.directory-select-items-btn.selection-mode {
+    display: block !important;
+}
+
+.directory-select-items-btn.selection-mode.select {
+    display: none !important;
+}
+
 .select-mode .selected {
     border: 2px solid rgba(2, 62, 138, 0.27) !important;
 }
@@ -227,11 +284,45 @@ input[name=sortMode] {
     visibility: hidden;
 }
 
-@media (max-width: 575.98px) {
+.selection-icon-container, .selection-icon-container img {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 20px;
+    height: 20px;
+    float: right;
+    z-index: 999;
+}
+
+.file-item .selection-icon {
+    display: none;
+}
+
+.select-mode .file-item .selection-icon.not-checked {
+    display: block;
+}
+
+.select-mode .file-item.selected .selection-icon {
+    display: none;
+}
+
+.select-mode .file-item.selected .selection-icon.checked {
+    display: block;
+}
+
+.btn.sm.downloadSelectedFiles {
+    display: none;
+}
+
+@media (max-width: 576px) {
     /*Because of iOS bottom address bar make the page height scrollable on mobile and a bit longer*/
     .container-fluid {
         height: 105vh;
         overflow-y: auto;
+    }
+
+    .action-bar .card, .action-bar.card {
+        height: 50px;
     }
 
     .files-container-row {
@@ -240,7 +331,7 @@ input[name=sortMode] {
     }
 
     .directory-path, .file-search-field input {
-        font-size: .8em;
+        font-size: .9em;
     }
 
     .directory-path span {
@@ -262,16 +353,46 @@ input[name=sortMode] {
         padding-top: 0;
     }
 
-    .file-item-div {
+    .directory-files .card p.name {
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    /* List styling*/
+    .list .file-item .file-icon {
+        width: 24px !important;
+        height: 24px !important;
+        margin: 0;
+    }
+
+    .directory-files.view.list .file-item-div {
+        margin-bottom: 15px;
+    }
+
+    .list .directory-files .card p.name {
+        width: 100%;
+    }
+
+    .directory-files.view.list .file-item .info {
+        width: 50% !important;
+    }
+
+    .directory-files.view.list .file-item {
+        border-radius: 12px !important;
+        width: 100%;
+    }
+
+    /* Grid styling */
+    .grid .file-item-div {
         margin: 0 5px 15px .7rem;
         padding: 0;
         max-width: 30.333%;
     }
 
-    .directory-files .card {
+    .grid .file-item-div .card {
         min-width: 100px;
         height: 100px;
-        border-radius: 5px;
+        border-radius: 10px;
     }
 
     .directory-files .card .file-icon {
@@ -280,54 +401,65 @@ input[name=sortMode] {
         margin: 0;
     }
 
-    .directory-files .card p.name {
-        font-size: 10px;
-        margin-top: 4px;
+    .grid .directory-files .card p.name {
         word-break: break-all;
     }
 
     .directory-files .card p.info {
-        font-size: 8px;
+        font-size: 10px;
         margin-top: 2px;
     }
 
-    .sort-by, .directory-select-items-btn {
-        font-size: .8em;
+    .directory-select-items-btn {
+        font-size: .9em;
         font-weight: 400;
+        padding: 0;
     }
 
     .sort-by {
         padding-top: 2px;
         font-weight: 500;
+        font-size: .9em;
     }
 
     .sort-by-list-item li label {
         padding: 5px;
     }
 
-    .directory-select-items-btn {
-        padding: 0;
-    }
-
     .select-mode .selected .file-icon {
-        width: 18px;
-        height: 18px;
+        width: 33px;
+        height: 33px;
     }
 
-    .directory-files.select-mode .selected .card p {
-        margin-top: 2px;
-        font-size: 6px;
+    .selection-icon-container, .selection-icon-container img {
+        width: 15px;
+        height: 15px;
+        top: 3px;
+        right: 3px;
+    }
+
+    .btn.sm.downloadSelectedFiles {
+        display: block;
+        position: fixed;
+        bottom: 5vh;
+        z-index: 99999;
+        width: 90%;
+        margin: 0 5%;
+        padding: 10px;
+        border-radius: 7px;
     }
 }
 
 @media (max-width: 572px) {
-    .file-item-div {
+    /* Grid styling */
+    .grid .file-item-div {
         max-width: 28%;
     }
 }
 
 @media (max-width: 360px) {
-    .file-item-div {
+    /* Grid styling */
+    .grid .file-item-div {
         max-width: 28%;
     }
 }
