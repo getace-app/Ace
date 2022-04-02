@@ -77,19 +77,18 @@ router.get('/ListFiles', cache(), (req, res) => {
     })
 })
 
-router.get('/ListFiles/:encodedPath/download', cache(), (req, res) => {
+router.get('/ListFiles/:encodedPath/download', (req, res) => {
     let { encodedPath } = req.params
 
     try {
         encodedPath = atob(encodedPath)
         console.log(encodedPath)
-        res.download("C:/Users/hera/test.txt")
+        res.download(encodedPath)
     } catch (e) {
-
+        console.log(e)
+        // TODO: redirect to file not found page or error page
+        res.send("Unable to download file, probably due to permission issue")
     }
-
-    // TODO: redirect to file not found page or error page
-    res.send("Unable to download file, probably due to permission issue")
 })
 
 // router.get('/', (req, res) => {
