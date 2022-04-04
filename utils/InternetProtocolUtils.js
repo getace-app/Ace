@@ -1,8 +1,3 @@
-"use strict";
-
-// jquery
-const $ = require('jquery')
-
 const os = require("os");
 const wifiName = require('wifi-name');
 const {Logger} = require("./Logger");
@@ -71,9 +66,8 @@ exports.isServerPortAvailable = (port, onLoaded) => {
     }
 
     // let's make an options request here to check if the passed port is available or not
-    $.ajax({
-        url: `http://localhost:${_port}`,
-        type: 'OPTIONS'
+    fetch(`http://localhost:${_port}`, {
+        method: 'OPTIONS'
     }).then(ignored => onLoaded(0))
         .catch(ignored => onLoaded(_port))
 }

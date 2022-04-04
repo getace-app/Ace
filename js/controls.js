@@ -78,8 +78,8 @@ function animateChange_PowerButton(newState = 'on'){
     const currentState = powerButton.attr('data-state')
 
     let newPowerButtonIcon = currentState !== 'on' ?
-        '../resources/controls/power_on.svg'
-        : '../resources/controls/power_off.svg';
+        'resources/controls/power_on.svg'
+        : 'resources/controls/power_off.svg';
 
     powerButton.removeClass(currentState)
     powerButton.addClass(newState)
