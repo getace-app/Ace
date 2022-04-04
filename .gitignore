@@ -5,3 +5,4 @@ dist
 /.idea/jsLibraryMappings.xml
 /.idea/**
 .env
+/.idea/httpRequests

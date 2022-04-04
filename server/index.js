@@ -144,7 +144,7 @@ const ServerStates = {
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared view engines...")
 
     // set routes
-    app.use('/api', indexRouter)
+    app.use('/', indexRouter)
     app.use('/api', filesRouter)
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
 

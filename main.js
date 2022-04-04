@@ -34,8 +34,6 @@ function createWindow() {
     win.removeMenu();
     win.loadFile("./index.html");
 
-    win.webContents.openDevTools({ mode: "undocked"})
-
     configureIpcEvents(win)
 
     return win

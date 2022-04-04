@@ -1,7 +1,6 @@
 let express = require('express');
 let router = express.Router();
 
-const Constants = require('../public/constants')
 const {Storage} = require("../storage");
 const {DEFAULT_DIR} = require("../public/constants");
 const {ListFilesIn} = require("../../utils/OsPathUtils");
@@ -79,11 +78,9 @@ router.get('/ListFiles', cache(), (req, res) => {
 
 router.get('/ListFiles/:encodedPath/download', (req, res) => {
     let { encodedPath } = req.params
-
     try {
         encodedPath = atob(encodedPath)
-        console.log(encodedPath)
-        res.download(encodedPath)
+        res.download(encodedPath, null, { dotfiles: 'allow'})
     } catch (e) {
         console.log(e)
         // TODO: redirect to file not found page or error page
