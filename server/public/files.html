@@ -189,7 +189,11 @@
             </div>
         </div>
     </div>
-    <a class="btn downloadSelectedFiles sm" style="display: none" target="_blank"></a>
+
+    <!--suppress HtmlUnknownTarget -->
+    <form id="initiateDownload" action="/api/ListFiles/download" method="post" style="visibility: hidden">
+    </form>
+    <a class="btn downloadSelectedFiles sm d-md-none" style="display: none" target="_blank"></a>
 </div>
 </body>
 
@@ -202,6 +206,7 @@
     <script src="js/files.js" rel="script"></script>
     <script src="js/files/bytesize.js" rel="script"></script>
     <script src="js/files/selection-mode.js" rel="script"></script>
+    <script src="js/files/file-formdata.js" rel="script"></script>
     <script src="js/bootstrap/bootstrap.bundle.min.js"></script>
 </footer>
 </html>

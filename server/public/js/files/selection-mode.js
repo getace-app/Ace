@@ -16,24 +16,29 @@ const updatePreviewPane_SelectMode = async () => {
 
     if(fileCount > 0){
         previewPaneMdDownloadButton.css('display', 'block')
-        if(fileCount < 5) {
+        // if(fileCount < 5) {
             previewPaneMdDownloadButton.text(`Download ${fileCount} items`)
-        } else {
-            previewPaneMdDownloadButton.text(`Download as Zip`)
-        }
+        // } else {
+        //     previewPaneMdDownloadButton.text(`Download as Zip`)
+        // }
     } else {
         previewPaneMdDownloadButton.css('display', 'none')
     }
 
     new Promise(_ => {
         let cumulativeFileSize = 0
+        resetDownloadDataForm()
+
         selectedFileElems.each(function(){
-            const encodedPath = $(this).attr('href')
+            let encodedPath = $(this).attr('href')
+            encodedPath = removeDataBitsFromFilePath(encodedPath)
             const fileItem = APIFilesData.filter(item => item?.absolutePath?.encoded
                 === encodedPath.replace('#', ''))[0] ?? {}
             if(fileItem && fileItem?.size){
                 cumulativeFileSize += fileItem.size
             }
+
+            addFileToDownloadDataForm(encodedPath)
         })
 
         const { value, unit } = byteSize(cumulativeFileSize)
@@ -79,7 +84,6 @@ const toggleClickedFileItem = async () => {
 
 $('document').ready(function () {
     selectionModeSelectBtn.on('click', function () {
-        selectedFiles = {}
         directoryFilesContainerForSelectMode.addClass("select-mode")
         selectionModeBtn.addClass('selection-mode')
 
@@ -93,14 +97,14 @@ $('document').ready(function () {
             e.preventDefault()
         }).css('opacity', '.6')
 
+        resetDownloadDataForm()
         toggleClickedFileItem().catch()
     })
 
     selectionModeSelectAllBtn.on('click', function (){
         const selectAllBtn = $(this)
-        selectedFiles = {}
         if(!selectAllBtn.hasClass('selected-all')) {
-            selectedFiles[rootPathEncoded] = rootPathEncoded
+            // selectedFiles[rootPathEncoded] = rootPathEncoded
             selectAllBtn.addClass('selected-all')
             $(fileItemFileClass).addClass('selected')
             selectAllBtn.html('Unselect all')
@@ -113,10 +117,10 @@ $('document').ready(function () {
     })
 
     selectionModeCancelBtn.on('click', function () {
-        selectedFiles = {}
         selectionModeSelectAllBtn.removeClass('selected-all')
         directoryFilesContainerForSelectMode.removeClass("select-mode")
         selectionModeBtn.removeClass('selection-mode')
+        resetDownloadDataForm()
         RefreshPageUI(false)
         navigateToURLHashPath()
     })

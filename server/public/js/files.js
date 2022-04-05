@@ -13,6 +13,7 @@ const previewPaneMdCreatedOn = document.querySelector("#preview-pane-md span#cre
 const previewPaneMdModifiedOn = document.querySelector("#preview-pane-md span#modified-on")
 const previewPaneMdNoOfItems = document.querySelector("#preview-pane-md .no-of-items")
 const previewPaneMdDownloadButton = $(".btn.downloadSelectedFiles")
+const initiateDownloadFormEle = document.querySelector('#initiateDownload')
 
 let APIFilesData = []
 let selectedFiles = {}
@@ -175,9 +176,11 @@ const updatePreviewPane = async (file) => {
         ext = ext.replace(".", "").toUpperCase()
         const sizeText = file?.sizeText ? file?.sizeText : ''
         previewPaneMdNoOfItems.textContent = `${ext}${sizeText}`
-        previewPaneMdDownloadButton.attr('href', `/api/ListFiles/${encodedPath}/download`)
         previewPaneMdDownloadButton.css('display', 'block')
         previewPaneMdDownloadButton.text(`Download ${truncFileName}`)
+
+        resetDownloadDataForm()
+        addFileToDownloadDataForm(encodedPath)
 
         const clickedFileItem = $(`.${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`)
         clickedFileItem.addClass('in-preview').attr('data-href', clickedFileItem.attr('href'))
@@ -298,7 +301,6 @@ const APIGetFiles = (path, page, size) => {
     };
 
     const onSuccess = (res) => {
-        console.log(res)
         const {success=false, data=[], meta} = res
 
         if(success) {

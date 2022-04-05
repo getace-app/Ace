@@ -56,6 +56,12 @@ const getFileDirectory = (filePath, isFile) => {
     return filePath
 }
 
+const removeDataBitsFromFilePath = (path) => {
+    let filePath = path.replace("#", "")
+    filePath = filePath.replace(HASH_DIR_TAG, "")
+    filePath = filePath.replace(HASH_FILE_TAG, "")
+    return filePath.replace(HASH_NO_RELOAD_TAG, "")
+}
 
 const documentLocationHashToFileInfo = () => {
     const urlHash = document.location.hash
@@ -66,12 +72,7 @@ const documentLocationHashToFileInfo = () => {
     try {
         isFile = urlHash.endsWith(HASH_FILE_TAG)
         ignoreReload = urlHash.endsWith(HASH_NO_RELOAD_TAG) || isFile
-
-        filePath = urlHash.replace("#", "")
-        filePath = filePath.replace(HASH_DIR_TAG, "")
-        filePath = filePath.replace(HASH_FILE_TAG, "")
-        filePath = filePath.replace(HASH_NO_RELOAD_TAG, "")
-
+        filePath = removeDataBitsFromFilePath(urlHash)
         filePathDir = getFileDirectory(filePath, isFile)
     } catch (ignored){}
 

@@ -3,9 +3,14 @@ let router = express.Router();
 
 const {Storage} = require("../storage");
 const {DEFAULT_DIR} = require("../public/constants");
-const {ListFilesIn} = require("../../utils/OsPathUtils");
+const {ListFilesIn, OsPathUtils} = require("../../utils/OsPathUtils");
 const {Logger} = require("../../utils/Logger");
 const {cache} = require("../cacheManager");
+const os = require("os");
+const path = require("path");
+const fs = require("fs");
+const archiver = require('archiver');
+
 const TAG = 'fileRouter'
 
 router.get('/ListFiles', cache(), (req, res) => {
@@ -86,6 +91,32 @@ router.get('/ListFiles/:encodedPath/download', (req, res) => {
         // TODO: redirect to file not found page or error page
         res.send("Unable to download file, probably due to permission issue")
     }
+})
+
+router.post('/ListFiles/download', async (req, res) => {
+    let {files = []} = req.body
+    let downloadLink, fileEncodedPath
+    if (files.length === 1) {
+        fileEncodedPath = files[0]
+    } else {
+        // compress the files into zip
+        const zipFilePath = path.join(OsPathUtils.tmpdir(),
+            OsPathUtils.timedTmpFileName('zip', 'Download_'))
+        const output = fs.createWriteStream(zipFilePath)
+        const archive = archiver('zip', {
+            zlib: {level: 9} // Sets the compression level.
+        });
+        archive.pipe(output)
+        files.forEach(encodedFilePath => {
+            const filePath = atob(encodedFilePath)
+            archive.file(filePath, {name: OsPathUtils.basename(filePath)})
+        })
+        await archive.finalize()
+        fileEncodedPath = btoa(zipFilePath)
+    }
+
+    downloadLink = `/api/ListFiles/${fileEncodedPath}/download`
+    res.send(downloadLink)
 })
 
 // router.get('/', (req, res) => {

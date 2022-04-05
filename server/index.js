@@ -5,6 +5,7 @@
  *
  */
 const mustacheExpress = require('mustache-express')
+const bodyParser = require('body-parser')
 const express = require("express");
 const app = express();
 
@@ -139,6 +140,9 @@ const ServerStates = {
     Logger.info(SERVER_INDEX_LOG_TAG, `Generated needed shared ip-address -> ${ServerImpl.localIp}`)
 
     app.engine('html', mustacheExpress())
+    app.use( bodyParser.json());
+    app.use(bodyParser.urlencoded({ extended: true }));
+
     app.set('view engine', 'html')
     app.set('views', __dirname + '/views')
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared view engines...")

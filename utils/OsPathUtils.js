@@ -8,7 +8,13 @@ const {Logger} = require("./Logger");
 const FILE_SEPARATOR = "/"
 
 const OsPathUtils = {
-    homedir : () => os.homedir()
+    homedir : () => os.homedir(),
+    tmpdir : () => os.tmpdir(),
+    basename: (inp) => path.basename(inp),
+    timedTmpFileName : (ext, mode = '') => {
+        const date = new Date()
+        return `Ace_${mode}${date.getTime()}.${ext}`
+    }
 }
 
 const toAbsolutePath = (absolutePath) => {
