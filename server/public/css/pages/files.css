@@ -90,7 +90,8 @@ html, body, .container-fluid {
 
 .file-item-div {
     position: relative;
-    margin: 0 20px 40px 20px;
+    /*margin: 0 20px 40px 20px;*/
+    padding: 0 20px 40px 20px;
     display: flex;
     justify-content: center;
 }
@@ -227,14 +228,16 @@ html, body, .container-fluid {
     color: var(--gray-3);
     margin-top: 10px;
     margin-bottom: 10px;
+    font-size: 14px;
 }
 
 .btn.downloadSelectedFiles {
     background: var(--primary-color);
     color: white;
-    border-radius: 12px;
-    padding-top: 15px;
-    padding-bottom: 15px;
+    font-size: .9em;
+    border-radius: 7px;
+    padding-top: 10px;
+    padding-bottom: 10px;
     width: max-content;
     display: flex;
     align-self: center;
@@ -272,7 +275,7 @@ html, body, .container-fluid {
     display: none !important;
 }
 
-.select-mode .selected {
+.select-mode .selected, .in-preview {
     border: 2px solid rgba(2, 62, 138, 0.27) !important;
 }
 
@@ -323,6 +326,10 @@ input[name=sortMode] {
 
     .action-bar .card, .action-bar.card {
         height: 50px;
+    }
+
+    .cd-back {
+        font-size: 1.2em;
     }
 
     .files-container-row {
@@ -426,7 +433,7 @@ input[name=sortMode] {
         padding: 5px;
     }
 
-    .select-mode .selected .file-icon {
+    .select-mode .selected .file-icon, .in-preview .file-icon {
         width: 33px;
         height: 33px;
     }
@@ -445,7 +452,7 @@ input[name=sortMode] {
         z-index: 99999;
         width: 90%;
         margin: 0 5%;
-        padding: 10px;
+        padding: 12px;
         border-radius: 7px;
     }
 }

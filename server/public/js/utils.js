@@ -74,3 +74,7 @@ const documentLocationHashToFileInfo = () => {
         urlHash, isFile, filePath, filePathDir
     }
 }
+
+const truncateEncodedPath = (encodedPath) => {
+    return encodedPath ? encodedPath.replace(/[^\w\s]/gi, '_') : encodedPath
+}

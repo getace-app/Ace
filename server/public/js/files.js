@@ -19,6 +19,8 @@ let selectedFiles = {}
 let rootPathEncoded = null
 let sortMode = null
 
+const FILE_ITEM_PREFIX = 'file-item-'
+
 const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = true) => {
     if(APIFilesData && APIFilesData.length > 0) {
         const root = APIFilesData[0]
@@ -48,7 +50,7 @@ const addFileCard = (file) => {
 
     const a = document.createElement("a")
     a.href = `#${encodedPath}$${isDir ? 0 : 1}`
-    a.className = 'file-item card border-0'
+    a.className = `file-item card border-0 ${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`
 
     const icon = document.createElement("img")
     icon.className = 'file-icon'
@@ -171,6 +173,9 @@ const updatePreviewPane = async (file) => {
         previewPaneMdDownloadButton.attr('href', `/api/ListFiles/${encodedPath}/download`)
         previewPaneMdDownloadButton.css('display', 'block')
         previewPaneMdDownloadButton.text(`Download ${truncFileName}`)
+
+        $('.file-item').removeClass('in-preview')
+        $(`.${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`).addClass('in-preview')
     }
 
     previewPaneMdFileDate.css('display', 'block')
@@ -269,9 +274,12 @@ const navigateToNewPath = (filePath = '') => {
 }
 
 const navigateToURLHashPath = () => {
-    let { filePathDir = null} = documentLocationHashToFileInfo()
-    previewFileInPane(filePathDir)
-    navigateToNewPath(filePathDir)
+    let { filePath = null, filePathDir = null, isFile = false} = documentLocationHashToFileInfo()
+    previewFileInPane(filePath)
+
+    if(!isFile || APIFilesData.length === 0) {
+        navigateToNewPath(filePathDir)
+    }
 }
 
 const APIGetFiles = (path, page, size) => {
@@ -308,4 +316,7 @@ const APIGetFiles = (path, page, size) => {
         .then(res => onSuccess(res))
 }
 
-window.onhashchange = navigateToURLHashPath
+window.onhashchange = function(e) {
+    e.preventDefault()
+    navigateToURLHashPath()
+}

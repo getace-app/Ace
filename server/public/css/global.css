@@ -116,8 +116,8 @@ b {
     box-shadow: none;
 }
 
-.border-r16 {
-    border-radius: 16px;
+.border-r12 {
+    border-radius: 12px;
 }
 
 .primary-select-btn button, .primary-select-btn button:focus {
@@ -156,7 +156,17 @@ b {
     background: rgba(96, 150, 186, 0.16);
 }
 
-@media (max-width: 575.98px) {
+a.btn:focus {
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .border-r12 {
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 576px) {
     .custom.card, .custom75.row {
         width: 100%;
     }
@@ -172,7 +182,7 @@ b {
         align-items: center;
     }
 
-    .border-r16 {
+    .border-r12 {
         border-radius: 10px;
     }
 
