@@ -1,3 +1,7 @@
+const HASH_DIR_TAG = '$0'
+const HASH_FILE_TAG = '$1'
+const HASH_NO_RELOAD_TAG = '$9'
+
 function toFileTime(time, format = "DD-MMM-YYYY, h:mm:ssA", defaultValue = '-') {
     if (time) {
         return moment(time).format(format)
@@ -46,9 +50,7 @@ const getFileDirectory = (filePath, isFile) => {
             path = path.slice(0, path.length-1)
             path = path.join('/')
             return btoa(path)
-        } catch (ignored) {
-            console.log(ignored)
-        }
+        } catch (ignored) {}
     }
 
     return filePath
@@ -58,20 +60,23 @@ const getFileDirectory = (filePath, isFile) => {
 const documentLocationHashToFileInfo = () => {
     const urlHash = document.location.hash
     let isFile = false
+    let ignoreReload = false
     let filePath = null
     let filePathDir = null
     try {
-        isFile = urlHash.endsWith('$1')
+        isFile = urlHash.endsWith(HASH_FILE_TAG)
+        ignoreReload = urlHash.endsWith(HASH_NO_RELOAD_TAG) || isFile
 
         filePath = urlHash.replace("#", "")
-        filePath = filePath.replace("$0", "")
-        filePath = filePath.replace("$1", "")
+        filePath = filePath.replace(HASH_DIR_TAG, "")
+        filePath = filePath.replace(HASH_FILE_TAG, "")
+        filePath = filePath.replace(HASH_NO_RELOAD_TAG, "")
 
         filePathDir = getFileDirectory(filePath, isFile)
     } catch (ignored){}
 
     return {
-        urlHash, isFile, filePath, filePathDir
+        urlHash, isFile, filePath, filePathDir, ignoreReload
     }
 }
 

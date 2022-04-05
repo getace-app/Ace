@@ -5,12 +5,25 @@ const selectionModeSelectAllBtn = $(".directory-select-items-btn.select-all")
 const selectionModeCancelBtn = $(".directory-select-items-btn.cancel")
 const selectionModeBtn = $('.directory-select-items-btn')
 
+const fileItemFileClass = 'a.file-item.is-file'
+
 const updatePreviewPane_SelectMode = async () => {
     const selectedFileElems = $('.file-item.selected')
     const fileCount = selectedFileElems.length
     previewPaneMdName.textContent = `${fileCount} items selected`
     previewPaneMdNoOfItems.textContent = ''
     previewPaneMdFileDate.css('display', 'none')
+
+    if(fileCount > 0){
+        previewPaneMdDownloadButton.css('display', 'block')
+        if(fileCount < 5) {
+            previewPaneMdDownloadButton.text(`Download ${fileCount} items`)
+        } else {
+            previewPaneMdDownloadButton.text(`Download as Zip`)
+        }
+    } else {
+        previewPaneMdDownloadButton.css('display', 'none')
+    }
 
     new Promise(_ => {
         let cumulativeFileSize = 0
@@ -26,7 +39,6 @@ const updatePreviewPane_SelectMode = async () => {
         const { value, unit } = byteSize(cumulativeFileSize)
         previewPaneMdNoOfItems.textContent = `About ${value} ${unit}`
     }).catch()
-
 }
 
 const selectFileItem = (item, selected) => {
@@ -54,32 +66,59 @@ const selectFileItem = (item, selected) => {
     updatePreviewPane_SelectMode().catch()
 }
 
+const toggleClickedFileItem = async () => {
+    const { filePathDir } = documentLocationHashToFileInfo()
+    const tagHref = `#${filePathDir}${HASH_NO_RELOAD_TAG}`
+
+    let clickedFileItem = $(`a.file-item[href='${tagHref}']`)
+    clickedFileItem.attr('href', clickedFileItem.attr('data-href'))
+        .removeAttr('data-href')
+
+    $('.file-item').removeClass('in-preview') // toggle off any clicked file
+}
+
 $('document').ready(function () {
     selectionModeSelectBtn.on('click', function () {
         selectedFiles = {}
         directoryFilesContainerForSelectMode.addClass("select-mode")
         selectionModeBtn.addClass('selection-mode')
 
-        $('a.file-item').on('click', function (e) {
+        $(fileItemFileClass).on('click', function (e) {
             e.preventDefault()
             const fileItem = $(this)
             selectFileItem(fileItem, true)
         })
+
+        $('a.file-item.is-dir').on('click', function (e) {
+            e.preventDefault()
+        }).css('opacity', '.6')
+
+        toggleClickedFileItem().catch()
     })
 
     selectionModeSelectAllBtn.on('click', function (){
+        const selectAllBtn = $(this)
         selectedFiles = {}
-        selectedFiles[rootPathEncoded] = rootPathEncoded
-        $('a.file-item').addClass('selected')
+        if(!selectAllBtn.hasClass('selected-all')) {
+            selectedFiles[rootPathEncoded] = rootPathEncoded
+            selectAllBtn.addClass('selected-all')
+            $(fileItemFileClass).addClass('selected')
+            selectAllBtn.html('Unselect all')
+        } else {
+            selectAllBtn.removeClass('selected-all')
+            $(fileItemFileClass).removeClass('selected')
+            selectAllBtn.html('Select all')
+        }
         updatePreviewPane_SelectMode().catch()
     })
 
     selectionModeCancelBtn.on('click', function () {
         selectedFiles = {}
+        selectionModeSelectAllBtn.removeClass('selected-all')
         directoryFilesContainerForSelectMode.removeClass("select-mode")
         selectionModeBtn.removeClass('selection-mode')
-        $('a.file-item').removeClass('selected')
         RefreshPageUI(false)
+        navigateToURLHashPath()
     })
 
     changeDirectoryViewBtn.on('click', function(){

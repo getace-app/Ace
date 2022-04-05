@@ -59,6 +59,7 @@ html, body, .container-fluid {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     height: 75vh;
+    padding-left: 10px;
     scrollbar-width: thin;
     scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
 }

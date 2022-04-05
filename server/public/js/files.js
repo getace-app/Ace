@@ -50,7 +50,7 @@ const addFileCard = (file) => {
 
     const a = document.createElement("a")
     a.href = `#${encodedPath}$${isDir ? 0 : 1}`
-    a.className = `file-item card border-0 ${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`
+    a.className = `file-item card border-0 ${!isDir ? 'is-file' : 'is-dir'} ${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`
 
     const icon = document.createElement("img")
     icon.className = 'file-icon'
@@ -70,10 +70,10 @@ const addFileCard = (file) => {
     if(isDir){
         info.innerText = `${file?.fileCounts} items`
     } else {
+        a.appendChild(generateFileItemSelectionContainer())
         info.innerText = file?.sizeText
     }
 
-    a.appendChild(generateFileItemSelectionContainer())
     a.appendChild(icon)
     a.appendChild(name)
     a.appendChild(nameInList)
@@ -156,9 +156,14 @@ const updatePreviewPane = async (file) => {
     const fileName = file?.name
     const encodedPath = file?.absolutePath?.encoded
     const truncFileName = truncateFileName(fileName)
+    const { filePathDir } = documentLocationHashToFileInfo()
+    const tagHref = `#${filePathDir}${HASH_NO_RELOAD_TAG}`
+
     previewPaneMdName.textContent = fileName
     previewPaneMdCreatedOn.textContent = toFileTime(file?.birthtimeMs)
     previewPaneMdModifiedOn.textContent = toFileTime(file?.mtimeMs)
+
+    await toggleClickedFileItem()
 
     if(file?.isDir) {
         searchInputField.setAttribute('placeholder', `Search ${truncFileName}`)
@@ -174,8 +179,9 @@ const updatePreviewPane = async (file) => {
         previewPaneMdDownloadButton.css('display', 'block')
         previewPaneMdDownloadButton.text(`Download ${truncFileName}`)
 
-        $('.file-item').removeClass('in-preview')
-        $(`.${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`).addClass('in-preview')
+        const clickedFileItem = $(`.${FILE_ITEM_PREFIX}${truncateEncodedPath(encodedPath)}`)
+        clickedFileItem.addClass('in-preview').attr('data-href', clickedFileItem.attr('href'))
+            .attr('href', tagHref)
     }
 
     previewPaneMdFileDate.css('display', 'block')
@@ -274,12 +280,13 @@ const navigateToNewPath = (filePath = '') => {
 }
 
 const navigateToURLHashPath = () => {
-    let { filePath = null, filePathDir = null, isFile = false} = documentLocationHashToFileInfo()
+    let { filePath = null, filePathDir = null, ignoreReload = false} = documentLocationHashToFileInfo()
     previewFileInPane(filePath)
 
-    if(!isFile || APIFilesData.length === 0) {
-        navigateToNewPath(filePathDir)
-    }
+    const fetchData = APIFilesData.length === 0 || !ignoreReload
+    if(!fetchData) return
+
+    navigateToNewPath(filePathDir)
 }
 
 const APIGetFiles = (path, page, size) => {
