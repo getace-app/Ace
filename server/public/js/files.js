@@ -271,9 +271,10 @@ $('document').ready(function () {
         changeSortMode(option)
     })
 
+    // disable changing directory view
     // select previous directory view
-    const previousDirView = getStorageItem(_VIEW_MODE, "grid")
-    toggleViewTo(previousDirView)
+    // const previousDirView = getStorageItem(_VIEW_MODE, "grid")
+    // toggleViewTo(previousDirView)
 })
 
 const navigateToNewPath = (filePath = '') => {

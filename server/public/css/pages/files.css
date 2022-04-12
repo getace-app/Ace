@@ -28,6 +28,11 @@ html, body, .container-fluid {
     color: var(--primary-color);
 }
 
+/* Disable changing the directory view for current version */
+.view-toggle {
+    display: none !important;
+}
+
 .directory-path .separator {
     font-size: .6em;
     color: var(--gray-3);
