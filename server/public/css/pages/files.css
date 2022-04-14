@@ -492,38 +492,22 @@ input[name=sortMode] {
 }
 
 @media (max-width: 380px) {
-    /* Grid styling */
-    .grid .file-item-div .card .file-icon {
-        width: 30px;
-        height: 30px;
+    .grid.directory-files {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        row-gap: 1em;
     }
 
-    .grid .file-item-div .card {
-        width: 100px;
-        min-width: 100px;
-        height: 100px;
-        border-radius: 10px;
-        white-space: nowrap;
-    }
-}
-
-@media (max-width: 367px) {
-    /* Grid styling */
-    .grid .file-item-div .card .file-icon {
-        width: 30px;
-        height: 30px;
-    }
-
-    .grid .file-item-div {
+    .grid.directory-files .file-item-div {
         width: 100px;
         height: 100px;
     }
 
-    .grid .file-item-div .card {
-        width: 100px;
-        min-width: 100px;
-        height: 100px;
-        border-radius: 10px;
-        white-space: nowrap;
+    .directory-files .card p.name {
+        font-size: .7rem;
+        margin-bottom: 5px;
+    }
+
+    .directory-files .card p.info {
+        font-size: .5rem;
     }
 }
