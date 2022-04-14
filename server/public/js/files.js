@@ -60,11 +60,11 @@ const addFileCard = (file) => {
 
     const name = document.createElement("p")
     name.className = 'name grid-view'
-    name.innerText = truncateFileName(file?.name)
+    name.innerText = file?.name
 
     const nameInList = document.createElement("p")
     nameInList.className = 'name list-view'
-    nameInList.innerText = truncateFileName(file?.name, 18)
+    nameInList.innerText = file?.name
 
     const info = document.createElement("p")
     info.className = 'info'
@@ -104,7 +104,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         const span = document.createElement("span")
         const a = document.createElement("a")
         a.href = `#${encodedPath}`
-        a.text = truncateFileName(name)
+        a.text = name
         span.appendChild(a)
         return span
     }

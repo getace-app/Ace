@@ -23,6 +23,13 @@ function removeFileFromDownloadDataForm(encodedPath){
 const submitDownloadRequest = (e) => {
     e.preventDefault()
 
+    // disable the download button
+    const currentButtonText = previewPaneMdDownloadButton.first().text()
+    previewPaneMdDownloadButton.attr('data-text', currentButtonText)
+    previewPaneMdDownloadButton.addClass('disabled')
+    previewPaneMdDownloadButton.attr('disabled', true)
+    previewPaneMdDownloadButton.text('Downloading...')
+
     // noinspection JSCheckFunctionSignatures
     const requestOptions = {
         method: 'POST',
@@ -40,4 +47,10 @@ const processDownloads = (link) => {
     const a = document.createElement('a')
     a.href = link
     a.click()
+
+    // re-enable the download button
+    const prevButtonText = previewPaneMdDownloadButton.attr('data-text')
+    previewPaneMdDownloadButton.removeClass('disabled')
+    previewPaneMdDownloadButton.removeAttr('disabled', true)
+    previewPaneMdDownloadButton.text(prevButtonText)
 }

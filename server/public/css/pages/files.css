@@ -89,16 +89,24 @@ html, body, .container-fluid {
     border: 3px solid var(--scroll-bg);
 }
 
-.directory-files {
-    padding-top: 20px;
-    padding-bottom: 30px;
+.directory-view-files .directory-files {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    row-gap: 1.2em;
+    column-gap: .5em;
+    justify-content: unset;
+    padding-top: 0;
+    margin: 0;
+    padding-bottom: 10%;
+    place-items: center;
 }
 
 .file-item-div {
-    position: relative;
-    padding: 0 20px 40px 20px;
-    display: flex;
     justify-content: center;
+    position: relative;
+    display: flex;
+    width: 200px;
+    height: 200px;
 }
 
 /* List styling*/
@@ -157,17 +165,14 @@ html, body, .container-fluid {
 
 /* Grid styling*/
 .directory-files .file-item {
-    min-width: 200px;
-    height: 200px;
-    max-width: 200px;
-    max-height: 200px;
+    width: 100%;
     border-radius: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
     color: var(--gray-3);
-    width: 100%;
+    white-space: nowrap;
 }
 
 .directory-files.view.grid .file-item .name.list-view {
@@ -175,9 +180,9 @@ html, body, .container-fluid {
 }
 
 .directory-files .card .file-icon {
-    width: 80px;
-    height: 80px;
-    margin: 5px;
+    width: 60%;
+    height: 60%;
+    padding: 5px;
 }
 
 .directory-files .card p {
@@ -189,13 +194,15 @@ html, body, .container-fluid {
 }
 
 .directory-files .card p.name {
-    margin-top: 10px;
+    font-size: .9rem;
     font-family: Sora, serif;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
 }
 
 .directory-files .card p.info {
-    margin-top: 7px;
-    font-size: .8em;
+    font-size: .6rem;
     color: var(--gray-4);
     font-family: Sora-ExtraLight, serif;
 }
@@ -330,11 +337,24 @@ input[name=sortMode] {
     display: none;
 }
 
+@media (max-width: 645px) {
+    .grid.directory-files {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        row-gap: 1em;
+    }
+
+    .grid.directory-files .file-item-div {
+        width: 120px;
+        height: 120px;
+    }
+}
+
 @media (max-width: 576px) {
     /*Because of iOS bottom address bar make the page height scrollable on mobile and a bit longer*/
     .container-fluid {
         height: 105vh;
         overflow-y: auto;
+        padding-top: 10px !important;
     }
 
     .action-bar .card, .action-bar.card {
@@ -350,8 +370,15 @@ input[name=sortMode] {
         padding-right: 2rem;
     }
 
+    /* directory path styling */
     .directory-path, .file-search-field input {
         font-size: .9em;
+        font-weight: 500;
+    }
+
+    .directory-path .file-search-field svg {
+        width: 20px;
+        height: 20px;
     }
 
     .directory-path span {
@@ -360,73 +387,68 @@ input[name=sortMode] {
 
     .directory-path span.active {
         display: block;
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 70%;
     }
 
-    .directory-view-files {
-        padding: 7px;
+    .directory-path span.active a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 70%;
+        display: block;
     }
 
-    .directory-files {
-        display: flex;
-        align-self: center;
-        justify-content: unset;
-        padding-top: 0;
+    /* directory view files*/
+    .directory-view-files .directory-files {
+        padding-bottom: 50%;
     }
 
-    .directory-files .card p.name {
+    .directory-view-files .directory-files .card p.name {
         font-size: 11px;
-        margin-top: 4px;
     }
 
     /* List styling*/
-    .directory-files.view.list .file-item-div {
+    .list.directory-files .file-item-div {
         margin: 0 0 10px;
     }
+
     .list .file-item .file-icon {
         width: 24px !important;
         height: 24px !important;
         margin: 0;
     }
 
-    .list .directory-files .card p.name {
+    .list.directory-files .card p.name {
         width: 100%;
     }
 
-    /*.directory-files.view.list .file-item .info {*/
-    /*    width: 50% !important;*/
-    /*}*/
 
-    .directory-files.view.list .file-item {
+    .list.directory-files.view .file-item {
         border-radius: 12px !important;
         width: 100%;
     }
 
     /* Grid styling */
-    .grid .file-item-div {
-        margin: 0 5px 15px .7rem;
-        padding: 0;
-        max-width: 30.333%;
+    .grid.directory-files {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        row-gap: 1em;
+        column-gap: .5em;
     }
 
-    .grid .file-item-div .card {
-        min-width: 100px;
-        height: 100px;
-        border-radius: 10px;
+    .grid.directory-files .file-item-div {
+        width: 110px;
+        height: 110px;
     }
 
-    .directory-files .card .file-icon {
-        width: 35px;
-        height: 35px;
-        margin: 0;
-    }
-
-    .grid .directory-files .card p.name {
-        word-break: break-all;
+    .grid.directory-files .file-item {
+        border-radius: 15px;
     }
 
     .directory-files .card p.info {
-        font-size: 10px;
-        margin-top: 2px;
+        font-family: Sora, serif;
     }
 
     .directory-select-items-btn {
@@ -469,16 +491,39 @@ input[name=sortMode] {
     }
 }
 
-@media (max-width: 572px) {
+@media (max-width: 380px) {
     /* Grid styling */
-    .grid .file-item-div {
-        max-width: 28%;
+    .grid .file-item-div .card .file-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .grid .file-item-div .card {
+        width: 100px;
+        min-width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        white-space: nowrap;
     }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 367px) {
     /* Grid styling */
+    .grid .file-item-div .card .file-icon {
+        width: 30px;
+        height: 30px;
+    }
+
     .grid .file-item-div {
-        max-width: 28%;
+        width: 100px;
+        height: 100px;
+    }
+
+    .grid .file-item-div .card {
+        width: 100px;
+        min-width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        white-space: nowrap;
     }
 }
