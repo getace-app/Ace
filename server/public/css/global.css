@@ -156,6 +156,10 @@ b {
     background: rgba(96, 150, 186, 0.16);
 }
 
+.btn {
+    box-shadow: 0 12px 12px rgba(1, 42, 94, 0.15);
+}
+
 a.btn:focus {
     box-shadow: none;
 }

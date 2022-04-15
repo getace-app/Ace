@@ -291,6 +291,7 @@ const navigateToURLHashPath = () => {
     if(!fetchData) return
 
     navigateToNewPath(filePathDir)
+    cancelSelectionMode()
 }
 
 const APIGetFiles = (path, page, size) => {

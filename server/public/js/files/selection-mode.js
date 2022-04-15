@@ -82,6 +82,12 @@ const toggleClickedFileItem = async () => {
     $('.file-item').removeClass('in-preview') // toggle off any clicked file
 }
 
+const cancelSelectionMode = () => {
+    selectionModeSelectAllBtn.removeClass('selected-all')
+    directoryFilesContainerForSelectMode.removeClass("select-mode")
+    selectionModeBtn.removeClass('selection-mode')
+}
+
 $('document').ready(function () {
     selectionModeSelectBtn.on('click', function () {
         directoryFilesContainerForSelectMode.addClass("select-mode")
@@ -116,10 +122,8 @@ $('document').ready(function () {
         updatePreviewPane_SelectMode().catch()
     })
 
-    selectionModeCancelBtn.on('click', function () {
-        selectionModeSelectAllBtn.removeClass('selected-all')
-        directoryFilesContainerForSelectMode.removeClass("select-mode")
-        selectionModeBtn.removeClass('selection-mode')
+    selectionModeCancelBtn.on('click', function() {
+        cancelSelectionMode()
         resetDownloadDataForm()
         RefreshPageUI(false)
         navigateToURLHashPath()

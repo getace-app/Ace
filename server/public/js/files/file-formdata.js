@@ -38,10 +38,10 @@ const submitDownloadRequest = (e) => {
 
     fetch('/api/ListFiles/download', requestOptions)
         .then(res => res.text())
-        .then(res => processDownloads(res))
+        .then(res => processDownload(res))
 }
 
-const processDownloads = (link) => {
+const processDownload = (link) => {
     if(!link) return
 
     const a = document.createElement('a')

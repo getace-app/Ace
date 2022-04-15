@@ -91,7 +91,7 @@ html, body, .container-fluid {
 
 .directory-view-files .directory-files {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     row-gap: 1.2em;
     column-gap: .5em;
     justify-content: unset;
@@ -166,6 +166,7 @@ html, body, .container-fluid {
 /* Grid styling*/
 .directory-files .file-item {
     width: 100%;
+    height: 100%;
     border-radius: 20px;
     display: flex;
     justify-content: center;
@@ -180,8 +181,8 @@ html, body, .container-fluid {
 }
 
 .directory-files .card .file-icon {
-    width: 60%;
-    height: 60%;
+    width: 55%;
+    height: 55%;
     padding: 5px;
 }
 
@@ -339,7 +340,7 @@ input[name=sortMode] {
 
 @media (max-width: 645px) {
     .grid.directory-files {
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
         row-gap: 1em;
     }
 
@@ -362,7 +363,8 @@ input[name=sortMode] {
     }
 
     .cd-back {
-        font-size: 1.2em;
+        font-size: 1em;
+        padding: 0 20px 0 10px;
     }
 
     .files-container-row {
@@ -376,7 +378,7 @@ input[name=sortMode] {
         font-weight: 500;
     }
 
-    .directory-path .file-search-field svg {
+    .file-search-field svg {
         width: 20px;
         height: 20px;
     }
@@ -433,7 +435,7 @@ input[name=sortMode] {
 
     /* Grid styling */
     .grid.directory-files {
-        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
         row-gap: 1em;
         column-gap: .5em;
     }
@@ -482,7 +484,7 @@ input[name=sortMode] {
     .btn.sm.downloadSelectedFiles {
         display: block;
         position: fixed;
-        bottom: 5vh;
+        bottom: 3vh;
         z-index: 99999;
         width: 90%;
         margin: 0 5%;
@@ -493,7 +495,7 @@ input[name=sortMode] {
 
 @media (max-width: 380px) {
     .grid.directory-files {
-        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
         row-gap: 1em;
     }
 
@@ -503,7 +505,7 @@ input[name=sortMode] {
     }
 
     .directory-files .card p.name {
-        font-size: .7rem;
+        font-size: .6rem;
         margin-bottom: 5px;
     }
 
