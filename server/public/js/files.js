@@ -8,6 +8,7 @@ const changeDirectoryViewBtn = $(".change-directory-view")
 const searchInputField = document.getElementById("search-input")
 const sortInputs = $("input[name=sortMode]")
 const sortInputChecked = $("input[name=sortMode]:checked")
+const previewPaneMdThumbnail = document.querySelector("#preview-pane-md #preview-thumbnail")
 const previewPaneMdName = document.querySelector("#preview-pane-md .name")
 const previewPaneMdFileDate = $("#preview-pane-md .file-date")
 const previewPaneMdCreatedOn = document.querySelector("#preview-pane-md span#created-on")
@@ -24,7 +25,7 @@ let sortMode = null
 const FILE_ITEM_PREFIX = 'file-item-'
 
 const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = true) => {
-    if(APIFilesData && APIFilesData.length > 0) {
+    if (APIFilesData && APIFilesData.length > 0) {
         const root = APIFilesData[0]
         rootPathEncoded = root?.absolutePath?.encoded
         if (shouldUpdateBreadCrumb) {
@@ -39,7 +40,7 @@ const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = 
     const filesLength = APIFilesData.length
     directoryFilesMessageContainer.innerHTML = ''
     directoryFilesContainer.innerHTML = ''
-    if(filesLength > 1) {
+    if (filesLength > 1) {
         const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, filesLength), sortMode)
         for (let i = 0; i < sortedAPIFilesData.length; i++) {
             directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
@@ -75,7 +76,7 @@ const addFileCard = (file) => {
 
     const info = document.createElement("p")
     info.className = 'info'
-    if(isDir){
+    if (isDir) {
         info.innerText = `${file?.fileCounts} items`
     } else {
         a.appendChild(generateFileItemSelectionContainer())
@@ -107,7 +108,7 @@ const generateFileItemSelectionContainer = () => {
 }
 
 const buildDirectoryPathBreadCrumbChild = async (root) => {
-    function buildDirectoryPathBreadCrumbChild_buildChild(name, encodedPath){
+    function buildDirectoryPathBreadCrumbChild_buildChild(name, encodedPath) {
         const span = document.createElement("span")
         const a = document.createElement("a")
         a.href = `#${encodedPath}`
@@ -116,7 +117,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         return span
     }
 
-    function buildDirectoryPathBreadCrumbChild_separatorChild(){
+    function buildDirectoryPathBreadCrumbChild_separatorChild() {
         const span = document.createElement("span")
         span.classList.add("separator")
         const i = document.createElement("i")
@@ -130,7 +131,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
     const pathKeysLen = pathKeys.length
     let canCDBack = false
     directoryPathBreadCrumb.innerHTML = ''
-    for(let i = 0; i < pathKeysLen; i++) {
+    for (let i = 0; i < pathKeysLen; i++) {
         const name = pathKeys[i]
         const pathObj = breadCrumbPaths[name]
         const encodedPath = pathObj?.encoded
@@ -138,13 +139,13 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         const child = buildDirectoryPathBreadCrumbChild_buildChild(name, encodedPath)
         directoryPathBreadCrumb.appendChild(child)
 
-        if(i !== pathKeysLen-1){
+        if (i !== pathKeysLen - 1) {
             directoryPathBreadCrumb.appendChild(buildDirectoryPathBreadCrumbChild_separatorChild())
         } else {
             child.classList.add("active")
         }
 
-        if(i === pathKeysLen-2){
+        if (i === pathKeysLen - 2) {
             canCDBack = true
             cdBackNavigation.forEach(el => {
                 el.href = `#${encodedPath}`
@@ -153,7 +154,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         }
     }
 
-    if(!canCDBack){
+    if (!canCDBack) {
         cdBackNavigation.forEach(el => {
             el.style.display = 'none'
         })
@@ -164,10 +165,11 @@ const updatePreviewPane = async (file) => {
     const fileName = file?.name
     const encodedPath = file?.absolutePath?.encoded
     const truncFileName = truncateFileName(fileName)
-    const { filePathDir } = documentLocationHashToFileInfo()
+    const {filePathDir} = documentLocationHashToFileInfo()
     const tagHref = `#${filePathDir}${HASH_NO_RELOAD_TAG}`
     const birthDate = toFileTime(file?.birthtimeMs)
     const modifiedDate = toFileTime(file?.mtimeMs)
+    const ext = file?.ext
 
     previewPaneMdName.textContent = fileName
     previewPaneMdName.setAttribute('title', fileName)
@@ -181,19 +183,20 @@ const updatePreviewPane = async (file) => {
     previewPaneMdModifiedOn.parentElement.setAttribute('title', modifiedDate)
 
     await toggleClickedFileItem()
+    previewFileThumbnail({name: fileName, ext, encodedPath}).catch()
 
-    if(file?.isDir) {
+    if (file?.isDir) {
         searchInputField.setAttribute('placeholder', `Search ${truncFileName}`)
         const fileCounts = file?.fileCounts ? file?.fileCounts : 0
         previewPaneMdNoOfItems.textContent = `${fileCounts} items`
         previewPaneMdDownloadButton.css('display', 'none')
     } else {
-        let ext = file?.ext ? `${file?.ext} | ` : ''
-        ext = ext.replace(".", "").toUpperCase()
+        let _ext = ext ? `${ext} | ` : ''
+        _ext = _ext.replace(".", "").toUpperCase()
         const sizeText = file?.sizeText ? file?.sizeText : ''
-        previewPaneMdNoOfItems.textContent = `${ext}${sizeText}`
+        previewPaneMdNoOfItems.textContent = `${_ext}${sizeText}`
         previewPaneMdDownloadButton.css('display', 'block')
-        previewPaneMdDownloadButton.text(`Download ${truncFileName}`)
+        previewPaneMdDownloadButton.text(`Download ${fileName}`)
 
         resetDownloadDataForm()
         addFileToDownloadDataForm(encodedPath)
@@ -206,39 +209,28 @@ const updatePreviewPane = async (file) => {
     previewPaneMdFileDate.css('display', 'block')
 }
 
-function previewFileInPane(filePath){
+function previewFileInPane(filePath) {
     const pickedFile = APIFilesData.filter(file => file.absolutePath
         && file.absolutePath.encoded && file.absolutePath.encoded === filePath)
-    if(pickedFile && pickedFile.length > 0){
+    if (pickedFile && pickedFile.length > 0) {
         updatePreviewPane(pickedFile[0])
             .catch()
     }
 }
 
-const getFileIcon = (file) => {
-    if(file?.isDir){
-        return 'imgs/folder-icon.svg'
+async function previewFileThumbnail({name, ext, encodedPath}) {
+    previewPaneMdThumbnail.innerHTML = ''
+    if(isFileAnImage(ext)){
+        const domain = `${document.location.protocol}//${document.location.host}`
+        const thumbnail = document.createElement('img')
+        thumbnail.className = 'preview-thumbnail'
+        thumbnail.src = `${domain}${routes.LIST_FILES}/${encodedPath}/download`
+        thumbnail.alt = name
+        previewPaneMdThumbnail.appendChild(thumbnail)
     }
-
-    const ext = file?.ext
-    if(ext) {
-        if ('.pdf'.includes(ext)) {
-            return 'imgs/pdf-icon.svg'
-        } else if ('.png.gif.jpg.jpeg'.includes(ext)) {
-            return 'imgs/image-icon.svg'
-        } else if ('.mp4.3pg.mov.webm'.includes(ext)) {
-            return 'imgs/video-icon.svg'
-        } else if ('.zip.gz.tar'.includes(ext)) {
-            return 'imgs/zip-icon.svg'
-        } else if ('.mp3.aac.wav.adp.au.mid.oga.weba.aiff.wma'.includes(ext)) {
-            return 'imgs/zip-icon.svg'
-        }
-    }
-
-    return 'imgs/file-icon.svg'
 }
 
-function changeSortMode(sortInputChecked){
+function changeSortMode(sortInputChecked) {
     sortMode = sortInputChecked.val()
     setStorageItem(_SORT_MODE, sortMode)
     $('.sort-by-list-item li').removeClass('active')
@@ -247,7 +239,7 @@ function changeSortMode(sortInputChecked){
     RefreshPageUI(false)
 }
 
-function toggleViewTo(value = 'grid'){
+function toggleViewTo(value = 'grid') {
     directoryFilesContainer.classList.remove('list')
     directoryFilesContainer.classList.remove('grid')
     directoryFilesContainer.classList.add(value)
@@ -265,7 +257,7 @@ $('document').ready(function () {
     // select previous sort mode if any
     const previousSortMode = getStorageItem(_SORT_MODE, "Name")
     changeSortMode($(`.sort-by-list-item li input[value=${previousSortMode}]`))
-    sortInputs.on('change', function(){
+    sortInputs.on('change', function () {
         const option = $(this)
         changeSortMode(option)
     })
@@ -283,50 +275,45 @@ const navigateToNewPath = (filePath = '') => {
 }
 
 const navigateToURLHashPath = () => {
-    let { filePath = null, filePathDir = null, ignoreReload = false} = documentLocationHashToFileInfo()
+    let {filePath = null, filePathDir = null, ignoreReload = false} = documentLocationHashToFileInfo()
     previewFileInPane(filePath)
 
     const fetchData = APIFilesData.length === 0 || !ignoreReload
-    if(!fetchData) return
+    if (!fetchData) return
 
     navigateToNewPath(filePathDir)
     cancelSelectionMode()
 }
 
 const APIGetFiles = (path, page, size) => {
-    let { filePath = null, isFile = false } = documentLocationHashToFileInfo()
-
-    const requestOptions = {
-        method: 'GET',
-        redirect: 'follow'
-    };
+    let {filePath = null, isFile = false} = documentLocationHashToFileInfo()
 
     const onSuccess = (res) => {
-        const {success=false, data=[], meta} = res
+        const {success = false, data = [], meta} = res
 
-        if(success) {
+        if (success) {
             if (data && data.length > 0) {
                 APIFilesData.push(...data)
                 RefreshPageUI(true, false)
             }
 
             const {queryMore = false} = meta
-            if(queryMore && queryMore === true){
-                APIGetFiles(path, page+1, size)
-            } else if(isFile){
+            if (queryMore && queryMore === true) {
+                APIGetFiles(path, page + 1, size)
+            } else if (isFile) {
                 previewFileInPane(filePath)
-            } else if(!isFile){
+            } else if (!isFile) {
                 RefreshPageUI()
             }
         }
     }
 
-    fetch(`/api/ListFiles?page=${page}&size=${size}&path=${path}`, requestOptions)
+    fetch(`${routes.LIST_FILES}?page=${page}&size=${size}&path=${path}`)
         .then(res => res.json())
         .then(res => onSuccess(res))
 }
 
-window.onhashchange = function(e) {
+window.onhashchange = function (e) {
     e.preventDefault()
     navigateToURLHashPath()
 }

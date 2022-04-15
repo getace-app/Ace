@@ -6,7 +6,6 @@ const {DEFAULT_DIR} = require("../public/constants");
 const {ListFilesIn, OsPathUtils} = require("../../utils/OsPathUtils");
 const {Logger} = require("../../utils/Logger");
 const {cache} = require("../cacheManager");
-const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const archiver = require('archiver');
@@ -87,9 +86,9 @@ router.get('/ListFiles/:encodedPath/download', (req, res) => {
         encodedPath = atob(encodedPath)
         res.download(encodedPath, null, { dotfiles: 'allow'})
     } catch (e) {
-        console.log(e)
+        Logger.error(TAG, e)
         // TODO: redirect to file not found page or error page
-        res.send("Unable to download file, probably due to permission issue")
+        res.send("Send error message to user, if known add Learn More link")
     }
 })
 

@@ -36,7 +36,7 @@ const submitDownloadRequest = (e) => {
         body: new URLSearchParams(new FormData(initiateDownloadFormEle))
     }
 
-    fetch('/api/ListFiles/download', requestOptions)
+    fetch(routes.DOWNLOAD_FILE_URI, requestOptions)
         .then(res => res.text())
         .then(res => processDownload(res))
 }

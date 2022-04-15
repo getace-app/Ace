@@ -56,6 +56,33 @@ const getFileDirectory = (filePath, isFile) => {
     return filePath
 }
 
+const getFileIcon = (file) => {
+    if(file?.isDir){
+        return 'imgs/folder-icon.svg'
+    }
+
+    const ext = file?.ext
+    if(ext) {
+        if ('.pdf'.includes(ext)) {
+            return 'imgs/pdf-icon.svg'
+        } else if (isFileAnImage(ext)) {
+            return 'imgs/image-icon.svg'
+        } else if ('.mp4.3pg.mov.webm'.includes(ext)) {
+            return 'imgs/video-icon.svg'
+        } else if ('.zip.gz.tar'.includes(ext)) {
+            return 'imgs/zip-icon.svg'
+        } else if ('.mp3.aac.wav.adp.au.mid.oga.weba.aiff.wma'.includes(ext)) {
+            return 'imgs/zip-icon.svg'
+        }
+    }
+
+    return 'imgs/file-icon.svg'
+}
+
+const isFileAnImage = (ext) => {
+    return ext && ext !== '' && '.png.gif.jpg.jpeg'.includes(ext)
+}
+
 const removeDataBitsFromFilePath = (path) => {
     let filePath = path.replace("#", "")
     filePath = filePath.replace(HASH_DIR_TAG, "")

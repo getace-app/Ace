@@ -12,6 +12,11 @@ const _SORT_MODE = "SORT_MODE"
 
 const _VIEW_MODE = "VIEW_MODE"
 
+const routes = {
+    LIST_FILES : '/api/ListFiles',
+    DOWNLOAD_FILE_URI : '/api/ListFiles/download'
+}
+
 // export the constants
 try {
     exports.CONNECTION_ID = _CONNECTION_ID
@@ -23,4 +28,6 @@ try {
     exports.LAST_IP_PORT_KEY = _LAST_IP_PORT_KEY
 
     exports.CACHE_DURATION = _CACHE_DURATION
+
+    exports.ROUTES = routes
 } catch (ex) { }
