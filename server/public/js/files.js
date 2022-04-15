@@ -1,6 +1,7 @@
 // elements
 const directoryPathBreadCrumb = document.getElementById("directory-path-breadcrumb")
 const directoryFilesContainer = document.getElementById("directory-view-files-container")
+const directoryFilesMessageContainer = document.getElementById("message-container")
 const cdBackNavigation = document.querySelectorAll("a.cd-back")
 const changeDirectoryViewBtn = $(".change-directory-view")
 
@@ -35,10 +36,16 @@ const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = 
         }
     }
 
-    const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, APIFilesData.length), sortMode)
+    const filesLength = APIFilesData.length
+    directoryFilesMessageContainer.innerHTML = ''
     directoryFilesContainer.innerHTML = ''
-    for(let i = 0; i < sortedAPIFilesData.length; i++){
-        directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
+    if(filesLength > 1) {
+        const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, filesLength), sortMode)
+        for (let i = 0; i < sortedAPIFilesData.length; i++) {
+            directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
+        }
+    } else {
+        showEmptyFolderMessage()
     }
 }
 
@@ -159,10 +166,19 @@ const updatePreviewPane = async (file) => {
     const truncFileName = truncateFileName(fileName)
     const { filePathDir } = documentLocationHashToFileInfo()
     const tagHref = `#${filePathDir}${HASH_NO_RELOAD_TAG}`
+    const birthDate = toFileTime(file?.birthtimeMs)
+    const modifiedDate = toFileTime(file?.mtimeMs)
 
     previewPaneMdName.textContent = fileName
-    previewPaneMdCreatedOn.textContent = toFileTime(file?.birthtimeMs)
-    previewPaneMdModifiedOn.textContent = toFileTime(file?.mtimeMs)
+    previewPaneMdName.setAttribute('title', fileName)
+
+    previewPaneMdCreatedOn.textContent = birthDate
+    previewPaneMdCreatedOn.setAttribute('title', birthDate)
+    previewPaneMdCreatedOn.parentElement.setAttribute('title', birthDate)
+
+    previewPaneMdModifiedOn.textContent = modifiedDate
+    previewPaneMdModifiedOn.setAttribute('title', modifiedDate)
+    previewPaneMdModifiedOn.parentElement.setAttribute('title', modifiedDate)
 
     await toggleClickedFileItem()
 
@@ -244,24 +260,7 @@ function toggleViewTo(value = 'grid'){
 
 $('document').ready(function () {
     navigateToURLHashPath()
-
-    searchInputField.addEventListener("keyup", event => {
-        if (event.isComposing || event.keyCode === 229) {
-            return;
-        }
-
-        let searchValue = searchInputField.value
-        searchValue = searchValue.toLowerCase()
-        $('.file-item-div').each(function() {
-            const fileItem = $(this)
-            const fileName = fileItem.find('.file-item .name').text()
-            if(fileName && !fileName.toLowerCase().includes(searchValue)){
-                fileItem.css('display', 'none')
-            } else {
-                fileItem.css('display', 'initial')
-            }
-        })
-    });
+    initSearchInputField()
 
     // select previous sort mode if any
     const previousSortMode = getStorageItem(_SORT_MODE, "Name")

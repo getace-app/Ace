@@ -1,5 +1,35 @@
-html, body, .container-fluid {
+html, body {
     overflow: hidden;
+}
+
+.container-fluid {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
+}
+
+*::-webkit-scrollbar {
+    width: 5px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-bg-hover);
+    border-radius: 30px;
+    border: 3px solid var(--scroll-bg-hover);
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-bg);
+    border-radius: 30px;
+    border: 3px solid var(--scroll-bg);
 }
 
 .directory-path span a {
@@ -65,28 +95,6 @@ html, body, .container-fluid {
     -webkit-overflow-scrolling: touch;
     height: 75vh;
     padding-left: 10px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
-}
-
-.directory-view-files::-webkit-scrollbar {
-    width: 5px;
-}
-
-.directory-view-files::-webkit-scrollbar-thumb:hover {
-    background-color: var(--scroll-bg-hover);
-    border-radius: 30px;
-    border: 3px solid var(--scroll-bg-hover);
-}
-
-.directory-view-files::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.directory-view-files::-webkit-scrollbar-thumb {
-    background-color: var(--scroll-bg);
-    border-radius: 30px;
-    border: 3px solid var(--scroll-bg);
 }
 
 .directory-view-files .directory-files {
@@ -224,6 +232,7 @@ html, body, .container-fluid {
 
 .file-details.card {
     height: max-content;
+    white-space: nowrap;
 }
 
 .file-details .name {
@@ -231,6 +240,8 @@ html, body, .container-fluid {
     font-weight: bolder;
     color: var(--gray-2);
     word-break: break-all;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .file-details .no-of-items {
@@ -245,6 +256,8 @@ html, body, .container-fluid {
     margin-top: 10px;
     margin-bottom: 10px;
     font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .btn.downloadSelectedFiles {
@@ -338,6 +351,29 @@ input[name=sortMode] {
     display: none;
 }
 
+.directory-view-files #message-container {
+    display: flex;
+    flex-direction: column;
+    height: 50%;
+    justify-content: center;
+    align-items: center;
+    margin-left: -50px;
+}
+
+#message-container p.nothing-here {
+    font-size: .9rem;
+    margin: 0;
+    text-align: center;
+    color: var(--gray-3);
+    width: 70%;
+}
+
+#message-container img.search-blue-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+}
+
 @media (max-width: 645px) {
     .grid.directory-files {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -348,16 +384,18 @@ input[name=sortMode] {
         width: 120px;
         height: 120px;
     }
+
+    .directory-view-files #message-container {
+        margin-left: 0;
+    }
+
+    #message-container img.search-blue-icon {
+        width: 50px;
+        height: 50px;
+    }
 }
 
 @media (max-width: 576px) {
-    /*Because of iOS bottom address bar make the page height scrollable on mobile and a bit longer*/
-    .container-fluid {
-        height: 105vh;
-        overflow-y: auto;
-        padding-top: 10px !important;
-    }
-
     .action-bar .card, .action-bar.card {
         height: 50px;
     }
@@ -401,11 +439,6 @@ input[name=sortMode] {
         text-overflow: ellipsis;
         width: 70%;
         display: block;
-    }
-
-    /* directory view files*/
-    .directory-view-files .directory-files {
-        padding-bottom: 50%;
     }
 
     .directory-view-files .directory-files .card p.name {
