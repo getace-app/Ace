@@ -11,10 +11,11 @@ const OsPathUtils = {
     homedir : () => os.homedir(),
     tmpdir : () => os.tmpdir(),
     basename: (inp) => path.basename(inp),
-    timedTmpFileName : (ext, mode = '') => {
+    timedTmpFileName : (ext, name = '') => {
         const date = new Date()
-        return `Ace_${mode}${date.getTime()}.${ext}`
-    }
+        return `Ace_${name}${date.getTime()}.${ext}`
+    },
+    asFileRecord: (filePath) => toFileRecord(filePath, path.basename(filePath))
 }
 
 const toAbsolutePath = (absolutePath) => {

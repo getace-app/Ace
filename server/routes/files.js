@@ -1,8 +1,8 @@
 let express = require('express');
 let router = express.Router();
 
-const {Storage} = require("../storage");
-const {DEFAULT_DIR} = require("../public/constants");
+const {Storage, HISTORY_STORAGE_KEY} = require("../storage");
+const {DEFAULT_DIR, HIST_TAGS} = require("../public/constants");
 const {ListFilesIn, OsPathUtils} = require("../../utils/OsPathUtils");
 const {Logger} = require("../../utils/Logger");
 const {cache} = require("../cacheManager");
@@ -14,7 +14,7 @@ const TAG = 'fileRouter'
 
 router.get('/ListFiles', cache(), (req, res) => {
     const query = req.query
-    const { path, page, size } = req.query
+    const {path, page, size} = req.query
     let decodedPath = Storage.getData(DEFAULT_DIR)
     let success = true
     let data = null
@@ -25,7 +25,7 @@ router.get('/ListFiles', cache(), (req, res) => {
     let reqSize = null
     let message = ":ListFiles: successful"
 
-    if(page || size) {
+    if (page || size) {
         try {
             reqPage = parseInt(page)
             reqSize = parseInt(size)
@@ -37,17 +37,17 @@ router.get('/ListFiles', cache(), (req, res) => {
     }
 
     // if `path` is null or undefined, use default directory
-    if(success && path !== null && path !== undefined && path){
+    if (success && path !== null && path !== undefined && path) {
         try {
             decodedPath = atob(path)
-        } catch (e){
+        } catch (e) {
             Logger.error(TAG, e)
             success = false
             message = ":ListFiles: failed to decode path"
         }
     }
 
-    if(success) {
+    if (success) {
         try {
             const listFiles = ListFilesIn(decodedPath, {page: reqPage, size: reqSize})
             data = listFiles.data
@@ -69,35 +69,56 @@ router.get('/ListFiles', cache(), (req, res) => {
         totalSize
     }
 
+    if(success){
+        addFileAccessToHistory(HIST_TAGS.ACCESSED_FILE_LIST, decodedPath, {
+            ...req.headers
+        }).catch()
+    }
+
     res.send({
         success,
         data,
         meta,
         message,
-        _props : {
+        _props: {
             query
         }
     })
 })
 
 router.get('/ListFiles/:encodedPath/download', (req, res) => {
-    let { encodedPath } = req.params
+    const {encodedPath} = req.params
     try {
-        encodedPath = atob(encodedPath)
-        res.download(encodedPath, null, { dotfiles: 'allow'})
+        const decodedPath = atob(encodedPath)
+
+        addFileAccessToHistory(HIST_TAGS.DOWNLOAD, decodedPath, {
+            ...req.headers
+        }).catch()
+
+        res.download(decodedPath, null, {dotfiles: 'allow'})
     } catch (e) {
         Logger.error(TAG, e)
-        // TODO: redirect to file not found page or error page
-        res.send("Send error message to user, if known add Learn More link")
+        res.send({
+            status: 'error',
+            code: 'ERR_001',
+            message: "Error downloading specified file"
+        })
     }
 })
 
 router.post('/ListFiles/download', async (req, res) => {
-    let {files = []} = req.body
-    let downloadLink, fileEncodedPath
-    if (files.length === 1) {
-        fileEncodedPath = files[0]
-    } else {
+    const {files = []} = req.body
+
+    if(!files || files.length === 0){
+        res.send({
+            status: 'error',
+            code: 'ERR_002',
+            message: "Please specify the file(s) you want to download"
+        })
+    }
+
+    let fileEncodedPath = files[0]
+    if (files.length > 1) {
         // compress the files into zip
         const zipFilePath = path.join(OsPathUtils.tmpdir(),
             OsPathUtils.timedTmpFileName('zip', 'Download_'))
@@ -108,69 +129,26 @@ router.post('/ListFiles/download', async (req, res) => {
         archive.pipe(output)
         files.forEach(encodedFilePath => {
             const filePath = atob(encodedFilePath)
-            archive.file(filePath, {name: OsPathUtils.basename(filePath)})
+            archive.file(filePath, {
+                name: OsPathUtils.basename(filePath)
+            })
         })
         await archive.finalize()
         fileEncodedPath = btoa(zipFilePath)
-    }
 
-    downloadLink = `/api/ListFiles/${fileEncodedPath}/download`
-    res.send(downloadLink)
+        addFileAccessToHistory(HIST_TAGS.ZIP_FOR_DOWNLOAD, zipFilePath, {
+            ...req.headers
+        }).catch()
+    }
+    res.send(`/api/ListFiles/${fileEncodedPath}/download`)
 })
 
-// router.get('/', (req, res) => {
-//     files(req, res)
-// })
-//
-// router.get('/files/:absolutePath*?', (req, res) => {
-//     files(req, res, false)
-// })
-//
-// // make all routing next
-// // get a value from the Storage
-// router.get("/getData", (req, res) => {
-//     const params = req.query
-//     res.send(Storage.getData(params.key))
-// })
-//
-// // delete a file from the server's data
-// router.delete("/removeFile", (req, res) => {
-//     const params = req.query
-//
-//     let currentData = JSON.parse(Storage.getData(Constants.DATA))
-//     let newData = {}
-//
-//     // filter out deleted key
-//     const newKeys = Object.keys(currentData['files'])
-//     newKeys.filter(key => key !== params.id).map(key => {
-//         newData[key] = currentData['files'][key]
-//     })
-//
-//     currentData = {
-//         files: {
-//             ...newData
-//         }
-//     }
-//
-//     // store the new data
-//     Storage.saveData(Constants.DATA, JSON.stringify(currentData))
-//
-//     res.send("File removed!")
-// })
-//
-// // download file
-// router.get("/download/:id", (req, res) => {
-//     const params = req.params
-//     const files = JSON.parse(Storage.getData(Constants.DATA))['files']
-//     const file = files[params.id]
-//
-//     if (file === undefined)
-//         res.send(`
-// File [${params.id}]
-// not
-// found`)
-//
-//     else res.download(file.path)
-// })
+const addFileAccessToHistory = async (type, filePath, meta = {}) => {
+    Storage.addToAccessHistory({
+        type, meta,
+        data: OsPathUtils.asFileRecord(filePath),
+        createdAt: (new Date()).getTime()
+    }).catch()
+}
 
 exports.filesRouter = router;

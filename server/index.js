@@ -13,6 +13,7 @@ const Config = require("../config");
 const Constants = require('./public/constants')
 const {filesRouter} = require("./routes/files")
 const {indexRouter} = require("./routes");
+const {historyRouter} = require("./routes/history");
 
 // prepare logger
 const {Logger} = require("../utils/Logger");
@@ -150,6 +151,7 @@ const ServerStates = {
     // set routes
     app.use('/', indexRouter)
     app.use('/api', filesRouter)
+    app.use('/api', historyRouter)
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
 
     // set the static directories

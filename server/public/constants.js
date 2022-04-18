@@ -14,7 +14,15 @@ const _VIEW_MODE = "VIEW_MODE"
 
 const routes = {
     LIST_FILES : '/api/ListFiles',
-    DOWNLOAD_FILE_URI : '/api/ListFiles/download'
+    DOWNLOAD_FILE_URI : '/api/ListFiles/download',
+    GET_HISTORY : '/api/History',
+}
+
+const _HIST_TAGS = {
+    ACCESSED_FILE_LIST: "access_file_list",
+    DOWNLOAD : "download",
+    ZIP_FOR_DOWNLOAD: "zip_for_download",
+    ACCESSED_HISTORY_PAGE: "accessed_history_page",
 }
 
 // export the constants
@@ -30,4 +38,6 @@ try {
     exports.CACHE_DURATION = _CACHE_DURATION
 
     exports.ROUTES = routes
+
+    exports.HIST_TAGS = _HIST_TAGS
 } catch (ex) { }
