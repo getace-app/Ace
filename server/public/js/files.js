@@ -167,8 +167,8 @@ const updatePreviewPane = async (file) => {
     const truncFileName = truncateFileName(fileName)
     const {filePathDir} = documentLocationHashToFileInfo()
     const tagHref = `#${filePathDir}${HASH_NO_RELOAD_TAG}`
-    const birthDate = toFileTime(file?.birthtimeMs)
-    const modifiedDate = toFileTime(file?.mtimeMs)
+    const birthDate = toRecordTime(file?.birthtimeMs)
+    const modifiedDate = toRecordTime(file?.mtimeMs)
     const ext = file?.ext
 
     previewPaneMdName.textContent = fileName

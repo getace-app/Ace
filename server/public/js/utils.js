@@ -2,8 +2,12 @@ const HASH_DIR_TAG = '$0'
 const HASH_FILE_TAG = '$1'
 const HASH_NO_RELOAD_TAG = '$9'
 
-function toFileTime(time, format = "DD-MMM-YYYY, h:mm:ssA", defaultValue = '-') {
+function toRecordTime(time, format = "DD-MMM-YYYY, h:mm:ssA", defaultValue = '-', useToday = false) {
     if (time) {
+        if(useToday) {
+            const today = moment(new Date().getTime()).format('DD MMM, YYYY')
+            return moment(time).format(format).replace(today, 'Today,')
+        }
         return moment(time).format(format)
     }
 
@@ -110,4 +114,10 @@ const documentLocationHashToFileInfo = () => {
 
 const truncateEncodedPath = (encodedPath) => {
     return encodedPath ? encodedPath.replace(/[^\w\s]/gi, '_') : encodedPath
+}
+
+const getApproxDeviceNameFromUA = (ua) => {
+    let name = ua.match(/\((.*);/)
+    if(name.length > 1) name = name[1]
+    return name.replace(';', '')
 }

@@ -1,3 +1,7 @@
+.history .custom.card.pane {
+    min-height: 600px
+}
+
 .header-history {
     font-family: Sora-Bold, serif;
     color: var(--primary-color);
@@ -21,11 +25,24 @@
 }
 
 .history-list ul li.hist-item-record {
-    padding-bottom: 30px;
+    padding: 10px 10px 25px;
 }
 
 .hist-item-record .icon {
+    min-width: 40px;
+    min-height: 40px;
+    height: 40px;
     margin-right: 10px;
+    background: #F3F6FB;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hist-item-record .icon img {
+    width: 50%;
+    height: 50%;
 }
 
 .hist-item-record p {
@@ -50,5 +67,13 @@
         width: 50px;
         position: relative;
         padding: 30px 0;
+    }
+
+    .history .custom.card.pane {
+        min-height: 60%
+    }
+
+    .history-list ul li.hist-item-record {
+        padding: 5px 5px 25px;
     }
 }
