@@ -174,9 +174,52 @@ a.btn:focus {
     box-shadow: none;
 }
 
+.app-icon {
+    padding: 40px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.header {
+    font-family: Sora-Bold, serif;
+    color: var(--primary-color);
+}
+
+.h600 .custom.card {
+    min-height: 600px
+}
+
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    margin-left: 0;
+}
+
+.form-switch .form-check-input {
+    border-radius: 32px;
+    height: 20px;
+}
+
 @media (max-width: 768px) {
     .border-r12 {
         border-radius: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-icon {
+        width: 50px;
+        position: relative;
+        padding: 30px 0;
+    }
+
+    .h600 .custom.card.pane {
+        min-height: 60%
     }
 }
 
