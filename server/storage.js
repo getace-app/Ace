@@ -6,11 +6,12 @@
  * File details etc
  */
 const {getMonthIndex, getYear} = require("../utils/DateTimeUtils");
-
-const storage = window.localStorage
+const Store = require('electron-store')
+const storage = new Store({name: "ace-store"})
+console.log(storage.path)
 const STORAGE_PREFIX = 'ACE_'
 
-const HISTORY_STORAGE_KEY = `HIST_${getMonthIndex()}_${getYear()}`
+const HISTORY_STORAGE_KEY = `ACCESS_HISTORY`
 
 class Storage {
     
@@ -19,11 +20,11 @@ class Storage {
     }
 
     saveData(key, input){
-        storage.setItem(STORAGE_PREFIX + key, input)
+        storage.set(STORAGE_PREFIX + key, input)
     }
 
     getData(key){
-        return storage.getItem(STORAGE_PREFIX + key)
+        return storage.get(STORAGE_PREFIX + key)
     }
 
     getStorage(){
@@ -32,15 +33,15 @@ class Storage {
 
     async addToAccessHistory(record){
         // add new record to history
-        let currentFileHistory = this.getData(HISTORY_STORAGE_KEY) ?? '[]'
-        currentFileHistory = JSON.parse(currentFileHistory) ?? []
-        currentFileHistory.push(record)
-        this.saveData(HISTORY_STORAGE_KEY, JSON.stringify(currentFileHistory))
+        const _record = {
+            ...record,
+            createdAt: (new Date()).getTime()
+        }
+        this.saveData(`${HISTORY_STORAGE_KEY}.${_record.createdAt}`, _record);
     }
 
     getAccessHistory(){
-        const currentFileHistory = this.getData(HISTORY_STORAGE_KEY) ?? '[]'
-        return JSON.parse(currentFileHistory) ?? []
+        return this.getData(HISTORY_STORAGE_KEY) ?? {}
     }
 }
 

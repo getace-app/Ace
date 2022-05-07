@@ -6,7 +6,7 @@
   "author": "Ace Team",
   "license": "MIT",
   "scripts": {
-    "start": "electron .",
+    "start": "electron . --trace-deprecation",
     "postinstall": "install-app-deps",
     "build": "electron-builder"
   },

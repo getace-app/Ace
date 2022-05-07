@@ -146,8 +146,7 @@ router.post('/ListFiles/download', async (req, res) => {
 const addFileAccessToHistory = async (type, filePath, meta = {}) => {
     Storage.addToAccessHistory({
         type, meta,
-        data: OsPathUtils.asFileRecord(filePath),
-        createdAt: (new Date()).getTime()
+        data: OsPathUtils.asFileRecord(filePath)
     }).catch()
 }
 

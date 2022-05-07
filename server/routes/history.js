@@ -15,9 +15,12 @@ router.get('/History', cache(), (req, res) => {
         }
     }).catch()
 
+    const {start, end} = req.query
+    let historyList = Storage.getAccessHistory()
+    historyList = Object.values(historyList)
     res.send({
         success: true,
-        data: Storage.getAccessHistory(),
+        data: historyList,
         message: ":History: successful"
     })
 })
