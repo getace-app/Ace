@@ -8,3 +8,24 @@
 #select-network-adapter.dropdown-toggle::after {
     display: none;
 }
+
+#passcodeInput, #passcodeInput:focus {
+    width: max-content;
+    border: none;
+    outline: none;
+    text-align: right;
+    font-size: 1em;
+}
+
+#maskPasscode, #editPasscode, #maskPasscode img, #editPasscode img {
+    width: 22px;
+}
+
+#passcodeContainer {
+    padding: 7px;
+}
+
+#passcodeContainer.active {
+    background: #F3F6FB;
+    border-radius: 8px;
+}

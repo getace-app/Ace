@@ -31,7 +31,20 @@
                             <div class="d-flex">
                                 <section class="flex-grow-1 d-flex align-items-center">Passcode</section>
                                 <section class="align-self-end">
-                                    <span>****</span>
+                                <section class="align-self-end">
+                                    <div class="d-inline-flex me-1" id="passcodeContainer">
+                                        <div id="passcodeInput" style="margin-top: 3px">···3</div>
+                                        <button class="btn btn-light shadow-none bg-transparent border-0 p-0"
+                                                id="maskPasscode" value="on">
+                                            <img src="imgs/eye.svg" alt="Masked passcode view" style="margin-top: 3px"/>
+                                        </button>
+                                    </div>
+                                    <div class="d-inline-flex">
+                                        <button class="btn btn-light shadow-none bg-transparent border-0 p-0"
+                                                id="editPasscode">
+                                            <img src="imgs/edit-pen.svg" alt="Edit passcode"/>
+                                        </button>
+                                    </div>
                                 </section>
                             </div>
                         </div>
@@ -107,5 +120,6 @@
     <script src="js/jquery/jquery.js" rel="script"></script>
     <script src="js/index.js" rel="script"></script>
     <script src="js/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/settings.js" rel="script"></script>
 </footer>
 </html>
