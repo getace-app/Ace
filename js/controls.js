@@ -11,6 +11,20 @@ const historyButton = $('#history')
 const ipAddressContainer = $('.wifi-info.ip-address')
 const ipAddressLabel = $('p#ip-address')
 
+function startServer(onStarted) {
+    changeWifiTitle("Initializing...")
+    Server.startServer({
+        onStarted
+    })
+}
+
+function stopServer(onStopped) {
+    changeWifiTitle("Turning off...")
+    Server.stopServer({
+        onStopped
+    })
+}
+
 function setControlsListeners() {
     // control the server state
     powerButton.on('click', function () {
@@ -20,28 +34,22 @@ function setControlsListeners() {
         self.addClass('disabled')
 
         if (self.attr('data-state') === 'on') {
-            changeWifiTitle("Turning off...")
-            Server.stopServer({
-                onStopped: () => {
-                    allControlButtons.addClass('disabled')
-                    animateChange_PowerButton('off')
-                    ipAddressContainer.fadeOut()
-                    Logger.info(CONTROLS_JS_LOG_TAG, "Server turned off!")
+            stopServer(() => {
+                allControlButtons.addClass('disabled')
+                animateChange_PowerButton('off')
+                ipAddressContainer.fadeOut()
+                Logger.info(CONTROLS_JS_LOG_TAG, "Server turned off!")
 
-                    loadWifiName()
-                }
+                loadWifiName()
             })
         } else {
-            changeWifiTitle("Initializing...")
-            Server.startServer({
-                onStarted: server => {
-                    allControlButtons.removeClass('disabled')
-                    animateChange_PowerButton('on')
-                    ipAddressContainer.fadeIn()
-                    ipAddressLabel.html(server.getServerUrl())
+            startServer(server => {
+                allControlButtons.removeClass('disabled')
+                animateChange_PowerButton('on')
+                ipAddressContainer.fadeIn()
+                ipAddressLabel.html(server.getServerUrl())
 
-                    loadWifiName()
-                }
+                loadWifiName()
             })
         }
     })
@@ -50,7 +58,7 @@ function setControlsListeners() {
     powerButton.click()
 
     // open qrcode
-    qrcodeButton.on('click', function(){
+    qrcodeButton.on('click', function () {
         console.log(Server.qrcodeUrl())
         openUrl(Server.qrcodeUrl(), () => {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the qrcode webpage")
@@ -58,7 +66,7 @@ function setControlsListeners() {
     })
 
     // open settings
-    settingsButton.on('click', function(){
+    settingsButton.on('click', function () {
         console.log(Server.settingsUrl())
         openUrl(Server.settingsUrl(), () => {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the settings page")
@@ -66,7 +74,7 @@ function setControlsListeners() {
     })
 
     // open history
-    historyButton.on('click', function(){
+    historyButton.on('click', function () {
         console.log(Server.deviceHistoryUrl())
         openUrl(Server.deviceHistoryUrl(), () => {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the history webpage")
@@ -74,7 +82,7 @@ function setControlsListeners() {
     })
 }
 
-function animateChange_PowerButton(newState = 'on'){
+function animateChange_PowerButton(newState = 'on') {
     const currentState = powerButton.attr('data-state')
 
     let newPowerButtonIcon = currentState !== 'on' ?
@@ -92,7 +100,7 @@ function animateChange_PowerButton(newState = 'on'){
     powerButton.removeClass('disabled')
 }
 
-function changeWifiTitle(message){
+function changeWifiTitle(message) {
     $('p#wifi-name').text(message)
 }
 
@@ -108,4 +116,22 @@ function loadWifiName() {
 $('document').ready(function () {
     // set the control button listeners
     setControlsListeners()
+
+    // check for pending restart request
+    setInterval(() => {
+        fetch(`${Server.getServerUrl()}/api/PendingRestart`)
+            .then(res => res.text())
+            .then(res => {
+                // TODO: do pending restart
+                // try {
+                //     if (Boolean(res)) {
+                //         stopServer(() =>
+                //             startServer(server => {
+                //                 ipAddressLabel.html(server.getServerUrl())
+                //             }))
+                //     }
+                // } catch (ignored) {
+                // }
+            })
+    }, 2500)
 })

@@ -1,37 +1,50 @@
-/**
- * This class handles the store for the application
- *
- * Generally, I'm making use of the app's localstorage
- * and I'll be saving various data
- * File details etc
- */
-const {getMonthIndex, getYear} = require("../utils/DateTimeUtils");
 const Store = require('electron-store')
+const {DEFAULT_DIR} = require("./public/constants");
 const storage = new Store({name: "ace-store"})
-console.log(storage.path)
-const STORAGE_PREFIX = 'ACE_'
 
-const HISTORY_STORAGE_KEY = `ACCESS_HISTORY`
+const STORAGE_PREFIX = 'ACE_'
+const HISTORY_STORAGE_KEY = 'ACCESS_HISTORY'
+const PASSCODE_STORAGE_KEY = 'PASSCODE'
+const NETWORK_INTERFACES_STORAGE_KEY = 'networkInterfaces'
+const DEFAULT_NETWORK_INTERFACE_STORAGE_KEY = 'defaultNetworkInterfaceName'
+const JOIN_BY_QR = 'joinbyQR'
+const PENDING_SERVER_RESTART = 'pendingServerRestart'
 
 class Storage {
-    
+
     constructor() {
-        
+
     }
 
-    saveData(key, input){
+    saveData(key, input) {
         storage.set(STORAGE_PREFIX + key, input)
     }
 
-    getData(key){
+    getData(key) {
         return storage.get(STORAGE_PREFIX + key)
     }
 
-    getStorage(){
+    savePasscode(passcode) {
+        this.savePendingRestart(true)
+        if (passcode === '0000') {
+            storage.delete(`${STORAGE_PREFIX}${PASSCODE_STORAGE_KEY}`)
+            return false
+        } else {
+            this.saveData(PASSCODE_STORAGE_KEY, btoa(passcode))
+            return true
+        }
+    }
+
+    getPasscode() {
+        const passcode = this.getData(PASSCODE_STORAGE_KEY)
+        return passcode ? atob(passcode) : null
+    }
+
+    getStorage() {
         return storage
     }
 
-    async addToAccessHistory(record){
+    async addToAccessHistory(record) {
         // add new record to history
         const _record = {
             ...record,
@@ -40,8 +53,52 @@ class Storage {
         this.saveData(`${HISTORY_STORAGE_KEY}.${_record.createdAt}`, _record);
     }
 
-    getAccessHistory(){
+    getAccessHistory() {
         return this.getData(HISTORY_STORAGE_KEY) ?? {}
+    }
+
+    saveNetworkAdapters(adapters) {
+        this.saveData(NETWORK_INTERFACES_STORAGE_KEY, adapters)
+    }
+
+    getNetworkAdapters() {
+        return this.getData(NETWORK_INTERFACES_STORAGE_KEY) ?? [];
+    }
+
+    saveDefaultNetworkAdapter(adapter) {
+        if(adapter && typeof adapter === 'string') {
+            this.saveData(DEFAULT_NETWORK_INTERFACE_STORAGE_KEY, adapter)
+            this.savePendingRestart(true)
+        }
+    }
+
+    getDefaultNetworkAdapter() {
+        return this.getData(DEFAULT_NETWORK_INTERFACE_STORAGE_KEY) ?? 'Wi-Fi' ;
+    }
+
+    saveDefaultDirectory(directoryPath) {
+        if(directoryPath && typeof directoryPath === 'string')
+            this.saveData(DEFAULT_DIR, directoryPath)
+    }
+
+    getDefaultDirectory() {
+        return this.getData(DEFAULT_DIR);
+    }
+
+    saveJoinByQRState(active = false) {
+        this.saveData(JOIN_BY_QR, active)
+    }
+
+    getJoinByQRState() {
+        return this.getData(JOIN_BY_QR) ?? true;
+    }
+
+    savePendingRestart(active = false) {
+        this.saveData(PENDING_SERVER_RESTART, active)
+    }
+
+    getPendingRestart() {
+        return this.getData(PENDING_SERVER_RESTART) ?? false;
     }
 }
 

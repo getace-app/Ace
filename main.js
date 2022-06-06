@@ -1,9 +1,8 @@
-// noinspection JSIgnoredPromiseFromCall
-
 const {app, BrowserWindow} = require("electron");
 const { configureIpcEvents } = require('./ipcEvents')
 
 const path = require("path");
+const ElectronStore = require("electron-store");
 
 const appName = "Ace";
 exports.appName = appName;
@@ -32,23 +31,23 @@ function createWindow() {
     });
 
     win.removeMenu();
-    win.loadFile("./index.html");
-
-    configureIpcEvents(win)
-
+    win.loadFile("./index.html").catch();
     return win
 }
 
 app.whenReady().then(function () {
-    createWindow()
+    let win = createWindow()
 
     app.on("activate", () => {
         // On macOS it's common to re-create a window in the app when the
         // dock icon is clicked and there are no other windows open.
         if (BrowserWindow.getAllWindows().length === 0) {
-            createWindow();
+            win = createWindow();
         }
     });
+
+    configureIpcEvents(win)
+    ElectronStore.initRenderer()
 });
 
 // Quit when all windows are closed.
@@ -57,15 +56,3 @@ app.on("window-all-closed", () => {
     // to stay active until the user quits explicitly with Cmd + Q
     if (process.platform !== "darwin") app.quit();
 });
-
-// configure electron-reload
-const _isProdEnv = process.env.NODE_ENV !== 'production'
-exports.isProdEnv = _isProdEnv
-
-const ignoredNode = /node_modules|[/\\]\./;
-const ignoredServerPublicDir = /server\/public|[/\\]\./; // all folders in server/public
-if (_isProdEnv) {
-    require('electron-reload')(__dirname,
-        {ignored: [ignoredNode, ignoredServerPublicDir]});
-}
-// end electron-reload configuration

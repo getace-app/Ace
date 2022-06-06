@@ -1,11 +1,9 @@
-let express = require('express');
-let router = express.Router();
+const express = require('express');
+const router = express.Router();
 
 const {Storage} = require("../storage");
 const {cache} = require("../cacheManager");
 const {HIST_TAGS} = require("../public/constants");
-
-const TAG = 'historyRouter'
 
 router.get('/History', cache(), (req, res) => {
     Storage.addToAccessHistory({

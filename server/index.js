@@ -14,6 +14,7 @@ const Constants = require('./public/constants')
 const {filesRouter} = require("./routes/files")
 const {indexRouter} = require("./routes");
 const {historyRouter} = require("./routes/history");
+const {settingsRouter} = require("./routes/settings");
 
 // prepare logger
 const {Logger} = require("../utils/Logger");
@@ -22,12 +23,13 @@ const {OsPathUtils} = require("../utils/OsPathUtils");
 const {generateRandomDigits} = require("../utils/General");
 const {getLocalIp, isServerPortAvailable} = require("../utils/InternetProtocolUtils");
 const {LAST_IP_PORT_KEY} = require("./public/constants");
+const {initAuthManager} = require("./authManager");
 
 const SERVER_INDEX_LOG_TAG = 'Server/main.js'
 
 const ServerImpl = {
 
-    localIp : getLocalIp(),
+    getLocalIp : () => getLocalIp(),
 
     getServerUrl : (forceLocal = false) => {
         // noinspection HttpUrlsUsage
@@ -48,6 +50,9 @@ const ServerImpl = {
     },
 
     startServer : ({onStarted = undefined})  => {
+        initAuthManager(app)
+        ServerImpl.serverUrl = `${ServerImpl.getLocalIp()}`;
+
         Logger.info(SERVER_INDEX_LOG_TAG, "Attempting to start server");
 
         if (ServerImpl.serverState === ServerStates.RUNNING) {
@@ -134,14 +139,17 @@ const ServerStates = {
     STOPPED: -1
 };
 
+exports.Server = ServerImpl;
+exports.ServerStates = ServerStates;
+
 (function (){
     Logger.info(SERVER_INDEX_LOG_TAG, 'Constructing the a server instance')
 
-    ServerImpl.serverUrl = `${ServerImpl.localIp}`;
-    Logger.info(SERVER_INDEX_LOG_TAG, `Generated needed shared ip-address -> ${ServerImpl.localIp}`)
+    ServerImpl.serverUrl = `${ServerImpl.getLocalIp()}`;
+    Logger.info(SERVER_INDEX_LOG_TAG, `Generated needed shared ip-address -> ${ServerImpl.getLocalIp()}`)
 
     app.engine('html', mustacheExpress())
-    app.use( bodyParser.json());
+    app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({ extended: true }));
 
     app.set('view engine', 'html')
@@ -152,6 +160,7 @@ const ServerStates = {
     app.use('/', indexRouter)
     app.use('/api', filesRouter)
     app.use('/api', historyRouter)
+    app.use('/api', settingsRouter)
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared routers...")
 
     // set the static directories
@@ -164,6 +173,3 @@ const ServerStates = {
     initAppServer()
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared localStorage...")
 })();
-
-exports.Server = ServerImpl;
-exports.ServerStates = ServerStates

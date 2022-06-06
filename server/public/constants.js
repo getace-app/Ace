@@ -15,7 +15,11 @@ const _VIEW_MODE = "VIEW_MODE"
 const routes = {
     LIST_FILES : '/api/ListFiles',
     DOWNLOAD_FILE_URI : '/api/ListFiles/download',
-    GET_HISTORY : '/api/History',
+    HISTORY : '/api/History',
+    PASSCODE : '/api/Passcode',
+    NETWORK_ADAPTERS : '/api/NetworkAdapters',
+    DEF_NETWORK_ADAPTER : '/api/DefaultNetworkAdapters',
+    OTHER_SETTINGS : '/api/OtherSettings',
 }
 
 const _HIST_TAGS = {

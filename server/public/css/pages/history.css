@@ -35,7 +35,7 @@
 
 .hist-item-record p.info {
     font-family: Sora, serif;
-    color: #141D26;
+    color: var(--text-black);
     font-size: .9em;
 }
 

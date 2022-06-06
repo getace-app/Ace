@@ -22,70 +22,99 @@
     <div class="row h-100">
         <div class="col-12">
             <div class="d-flex flex-column align-items-center h-100 w-100 h600">
-                <div class="custom card border-0 mt-md-5 mb-3 bg-transparent" style="max-width: 70%; width: 60%">
+                <div class="custom card border-0 mt-md-5 mb-3 bg-transparent" style="max-width: 60%; width: 50%">
                     <div class="card-body d-flex flex-column">
                         <header class="mb-5">
                             <h3 class="header">Settings</h3>
                         </header>
                         <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4">
                             <div class="d-flex">
-                                <section class="flex-grow-1 d-flex align-items-center">Passcode</section>
+                                <section class="flex-grow-1 d-flex align-items-center">
+                                    <div>
+                                        Passcode <br/>
+                                        <small class="text-danger">Requires app restart</small>
+                                    </div>
+                                </section>
                                 <section class="align-self-end">
-                                <section class="align-self-end">
-                                    <div class="d-inline-flex me-1" id="passcodeContainer">
-                                        <div id="passcodeInput" style="margin-top: 3px">···3</div>
+                                    <div class="d-inline-flex align-items-center pt-2 pb-2" id="passcodeContainer">
+                                        <div class="passcode-hidden me-2">
+                                            <i class="fa fa-circle"></i>
+                                            <i class="fa fa-circle"></i>
+                                            <i class="fa fa-circle"></i>
+                                            <i class="fa fa-circle"></i>
+                                        </div>
+                                        <div id="passcodeInput" class="me-2" style="display: none" tabindex="0">
+                                            0000
+                                        </div>
                                         <button class="btn btn-light shadow-none bg-transparent border-0 p-0"
                                                 id="maskPasscode" value="on">
-                                            <img src="imgs/eye.svg" alt="Masked passcode view" style="margin-top: 3px"/>
+                                            <img src="imgs/eye.svg" alt="Masked passcode view"/>
+                                        </button>
+                                        <button class="btn btn-light shadow-none bg-transparent border-0 p-0 ms-3"
+                                                id="editPasscodeBtn">
+                                            <img src="imgs/edit-pen.svg" alt="Edit passcode view"/>
                                         </button>
                                     </div>
-                                    <div class="d-inline-flex">
-                                        <button class="btn btn-light shadow-none bg-transparent border-0 p-0"
-                                                id="editPasscode">
-                                            <img src="imgs/edit-pen.svg" alt="Edit passcode"/>
+                                    <div class="d-inline-flex align-items-center ms-2">
+                                        <button class="btn btn-primary shadow-none border-0 ps-3 pe-3"
+                                                style="display:none;" id="savePasscodeBtn">
+                                            Save
                                         </button>
                                     </div>
                                 </section>
                             </div>
                         </div>
-                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4">
+                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4 d-none">
                             <div class="d-flex">
-                                <section class="flex-grow-1 d-flex align-items-center">Default Directory</section>
+                                <section class="flex-grow-1 d-flex align-items-center">
+                                    <div>
+                                        Default Directory <br/>
+                                        <small class="text-danger">Requires app restart</small>
+                                    </div>
+                                </section>
                                 <section class="align-self-end">
-                                    <button class="btn btn-light shadow-none d-flex align-items-center">
-                                        <span>C:/Desktop</span> <i class="fa-solid fa-chevron-right ms-2"></i>
-                                    </button>
+                                    <label for="defaultDirectory">
+                                        <input id="defaultDirectory" type="file" webkitdirectory="true" directory
+                                               style="display: none"/>
+                                        <span class="btn btn-light shadow-none d-flex align-items-center"
+                                              id="defaultAccessDirectory">
+                                            <span></span> <i class="fa-solid fa-chevron-right ms-2"></i>
+                                        </span>
+                                    </label>
                                 </section>
                             </div>
                         </div>
-                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4">
-                            <div class="d-flex">
+                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4 d-none">
+                            <a class="d-flex text-decoration-none" href="#">
                                 <section class="flex-grow-1 d-flex align-items-center">Connected devices (1)</section>
                                 <section class="align-self-end">
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </section>
-                            </div>
+                            </a>
                         </div>
                         <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4">
                             <div class="d-flex">
-                                <section class="flex-grow-1 d-flex align-items-center">Default Network Adapter</section>
+                                <section class="flex-grow-1 d-flex align-items-center">
+                                    <div>
+                                        Default Network Adapter <br/>
+                                        <small class="text-danger">Requires app restart</small>
+                                    </div>
+                                </section>
                                 <section class="align-self-end">
                                     <div class="dropdown">
                                         <button class="btn btn-light dropdown-toggle shadow-none" type="button"
-                                                id="select-network-adapter" data-bs-toggle="dropdown"
+                                                id="selectedNetworkAdapter" data-bs-toggle="dropdown"
                                                 aria-expanded="false">
-                                            VirtualBox Host-only Network <i class="fa-solid fa-chevron-down ms-2"></i>
+                                            <span></span><i class="fa-solid fa-chevron-down ms-2"></i>
                                         </button>
-                                        <ul class="dropdown-menu" aria-labelledby="select-network-adapter">
-                                            <li><a class="dropdown-item active" href="#">Action</a></li>
-                                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                        <ul id='networkAdapterSelector' class="dropdown-menu"
+                                            aria-labelledby="selectedNetworkAdapter">
                                         </ul>
                                     </div>
                                 </section>
                             </div>
                         </div>
-                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4">
+                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4 d-none">
                             <div class="d-flex">
                                 <section class="flex-grow-1 d-flex align-items-center">Join by scanning QR code
                                 </section>
@@ -99,24 +128,26 @@
                                 </section>
                             </div>
                         </div>
-                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4">
-                            <div class="d-flex">
+                        <div class="card border-0 border-r12 ps-md-5 pe-md-5 mb-4 d-none">
+                            <a class="d-flex text-decoration-none" href="#">
                                 <section class="flex-grow-1 d-flex align-items-center">Restrict access to download
                                     folder/file
                                 </section>
                                 <section class="align-self-end">
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </section>
-                            </div>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </body>
 
 <footer>
+    <script src="constants.js" rel="script"></script>
     <script src="js/jquery/jquery.js" rel="script"></script>
     <script src="js/index.js" rel="script"></script>
     <script src="js/bootstrap/bootstrap.bundle.min.js"></script>

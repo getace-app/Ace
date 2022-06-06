@@ -1,4 +1,4 @@
-const { minimize, showDevTools } = app
+const { minimize, showDevTools, quit } = app
 
 // darwin has rounded corner frame on its own, we can remove the custom one
 // because it causes some white space
@@ -39,6 +39,6 @@ $(document).ready(function () {
     }
 
     $('.windows-control-section #minimize').on('click', () => minimize())
-    $('.windows-control-section #close').on('click',() => app.quit())
+    $('.windows-control-section #close').on('click',() => quit())
     $('#ip-address-copy').on('click', onCopyAddressClicked)
 });

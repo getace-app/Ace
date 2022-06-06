@@ -1,7 +1,7 @@
-let express = require('express');
-let router = express.Router();
+const express = require('express');
+const router = express.Router();
 
-const {Storage, HISTORY_STORAGE_KEY} = require("../storage");
+const {Storage} = require("../storage");
 const {DEFAULT_DIR, HIST_TAGS} = require("../public/constants");
 const {ListFilesIn, OsPathUtils} = require("../../utils/OsPathUtils");
 const {Logger} = require("../../utils/Logger");

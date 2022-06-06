@@ -89,7 +89,7 @@ const APIGetAccessHistory = () => {
         } else showEmptyHistoryPage()
     }
 
-    fetch(`${routes.GET_HISTORY}?${getFilterRange()}`)
+    fetch(`${routes.HISTORY}?${getFilterRange()}`)
         .then(res => res.json())
         .then(res => populateList(res))
 }

@@ -40,6 +40,8 @@
 
     --scroll-bg: #ABBAC5;
     --scroll-bg-hover: #b5c3ce;
+
+    --text-black: #141D26;
 }
 
 html, body {
@@ -113,7 +115,7 @@ b {
 }
 
 .pagination .page-item .page-link {
-    color: #141D26;
+    color: var(--text-black);
     margin: 0;
 }
 
@@ -203,6 +205,19 @@ a.btn:focus {
 .form-switch .form-check-input {
     border-radius: 32px;
     height: 20px;
+}
+
+.btn.btn-light {
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: .8em;
+    background: #F3F6FB;
+}
+
+.btn.btn-primary {
+    border-radius: 8px;
+    font-size: .8em;
+    background: var(--primary-color);
 }
 
 @media (max-width: 768px) {

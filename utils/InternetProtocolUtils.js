@@ -1,54 +1,62 @@
 const os = require("os");
 const wifiName = require('wifi-name');
 const {Logger} = require("./Logger");
-const {turnOnNetworkAdapterDebugging} = require("../config");
+const {Storage} = require("../server/storage");
 
-// TODO: this needs to be configurable in the user's Settings but for now we can make it static
-//  there is a problem where a PC with multiple network adapters affect which network interface gets selected
-//  temporary solution is to pick interfaces with name 'Wi-Fi' by default for now
-const networkInterfaceName = 'wi-fi'
+function getIPv4Address(iFaces) {
+    let alias = 0;
+    let ipAddress = undefined;
+    iFaces.forEach(function (iFaces) {
+        if ("IPv4" !== iFaces.family || iFaces.internal !== false) return;
+        if (ipAddress === undefined) {
+            if (alias >= 1) {
+                // this single interface has multiple ipv4 addresses
+                ipAddress = iFaces.address;
+            } else {
+                // this interface has only one ipv4 address
+                ipAddress = iFaces.address;
+            }
+        } else return;
+        ++alias;
 
-const debugNetworkAdapters = () => {
-    Logger.group("Debug Network Adapters Info")
-    let iFaces = os.networkInterfaces();
-    Object.keys(iFaces).forEach(function (ifName) {
-        let alias = 0;
-        Logger.group(ifName)
-        iFaces[ifName].forEach(function (iFaces) {
-            if ("IPv4" !== iFaces.family || iFaces.internal !== false) return;
-            Logger.info(JSON.stringify(iFaces))
-            ++alias;
-        });
-        Logger.groupEnd()
+        Logger.info(JSON.stringify(iFaces))
     });
-    Logger.groupEnd()
-};
 
-// provides a log of the network adapters and their info
-if(turnOnNetworkAdapterDebugging) debugNetworkAdapters()
+    return ipAddress;
+}
 
 const provideLocalIp = () => {
-    const _networkInterfaceName = networkInterfaceName.toLowerCase()
+    Logger.group("Network Adapters Info")
+    let networkInterfaceName = Storage.getDefaultNetworkAdapter()
+
     let ipAddress = undefined;
     let iFaces = os.networkInterfaces();
-    Object.keys(iFaces)
-        .filter(ifName => ifName && ifName.toLowerCase() === _networkInterfaceName)
-        .forEach(function (ifName) {
-        let alias = 0;
-        iFaces[ifName].forEach(function (iFaces) {
-            if ("IPv4" !== iFaces.family || iFaces.internal !== false) return;
+    const iFacesKeys = Object.keys(iFaces) ?? []
+
+    const selectedInterfaceAvailable = iFacesKeys.filter(ifName => ifName
+        && ifName === networkInterfaceName && iFaces[ifName].length > 0).length > 0
+
+    if(selectedInterfaceAvailable){
+        ipAddress = getIPv4Address(iFaces[networkInterfaceName])
+    }
+
+    if(ipAddress === undefined) {
+        for (let i = 0; i < iFacesKeys.length; i++) {
+            const ifName = iFacesKeys[i]
+            const _iFaces = iFaces[ifName]
+
+            Logger.group(ifName)
+            ipAddress = getIPv4Address(_iFaces)
             if (ipAddress === undefined) {
-                if (alias >= 1) {
-                    // this single interface has multiple ipv4 addresses
-                    ipAddress = iFaces.address;
-                } else {
-                    // this interface has only one ipv4 address
-                    ipAddress = iFaces.address;
-                }
-            } else return;
-            ++alias;
-        });
-    });
+                Storage.saveDefaultNetworkAdapter(ifName)
+            }
+            Logger.groupEnd()
+        }
+    }
+    Logger.groupEnd()
+
+    // save network interfaces to storage
+    Storage.saveNetworkAdapters(iFacesKeys)
 
     return ipAddress;
 };
