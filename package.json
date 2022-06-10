@@ -1,6 +1,6 @@
 {
   "name": "ace",
-  "version": "0.0.8",
+  "version": "0.0.10",
   "description": "An hybrid app to share files locally between device connected to the same WiFi",
   "main": "main.js",
   "author": "Ace Team",
@@ -45,7 +45,6 @@
     "express": "^4.17.1",
     "express-async-handler": "^1.1.4",
     "express-basic-auth": "^1.2.1",
-    "express-session": "^1.17.3",
     "jquery": "^3.6.0",
     "memory-cache": "^0.2.0",
     "moment": "^2.29.1",

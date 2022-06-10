@@ -156,6 +156,8 @@ exports.ServerStates = ServerStates;
     app.set('views', __dirname + '/views')
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared view engines...")
 
+    initAuthManager(app)
+
     // set routes
     app.use('/', indexRouter)
     app.use('/api', filesRouter)
