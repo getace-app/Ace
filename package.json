@@ -14,9 +14,16 @@
   "build": {
     "mac": {
       "icon": "./build/icon.icns",
-      "target": "dmg",
       "type": "development",
-      "darkModeSupport": true
+      "darkModeSupport": true,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
     },
     "win": {
       "icon": "./build/icon.ico",
