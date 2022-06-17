@@ -24,6 +24,10 @@ let sortMode = null
 
 const FILE_ITEM_PREFIX = 'file-item-'
 
+directoryFilesContainer.addEventListener("animationend", () => {
+    directoryFilesContainer.classList.remove("slide-in", "slide-out")
+});
+
 const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = true) => {
     if (APIFilesData && APIFilesData.length > 0) {
         const root = APIFilesData[0]
@@ -41,10 +45,13 @@ const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = 
     directoryFilesMessageContainer.innerHTML = ''
     directoryFilesContainer.innerHTML = ''
     if (filesLength > 1) {
+        const dataAnimDirection = directoryFilesContainer.getAttribute('data-anim')
+        directoryFilesContainer.classList.add(dataAnimDirection)
         const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, filesLength), sortMode)
         for (let i = 0; i < sortedAPIFilesData.length; i++) {
             directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
         }
+        $('.directory-view-files').scrollTop(0)
     } else {
         showEmptyFolderMessage()
     }
@@ -87,6 +94,11 @@ const addFileCard = (file) => {
     a.appendChild(name)
     a.appendChild(nameInList)
     a.appendChild(info)
+
+    a.addEventListener('click',() => {
+        directoryFilesContainer.setAttribute("data-anim", "slide-in")
+    })
+
     div.appendChild(a)
     return div
 }
@@ -149,14 +161,19 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
             canCDBack = true
             cdBackNavigation.forEach(el => {
                 el.href = `#${encodedPath}`
-                el.style.display = 'block'
+                el.classList.remove('disabled')
+                el.addEventListener('click', () => {
+                    directoryFilesContainer.setAttribute("data-anim", "slide-out")
+                })
             })
         }
     }
 
     if (!canCDBack) {
         cdBackNavigation.forEach(el => {
-            el.style.display = 'none'
+            el.href = document.location.href
+            el.classList.add("disabled")
+            $(el).off()
         })
     }
 }

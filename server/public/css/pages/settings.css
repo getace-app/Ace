@@ -41,6 +41,7 @@ section {
 
 .dropdown-item {
     padding: 10px;
+    font-size: .8em;
 }
 
 .dropdown-item:hover, .dropdown-item:focus {
