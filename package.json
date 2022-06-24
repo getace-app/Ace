@@ -1,7 +1,7 @@
 {
   "name": "ace",
   "version": "0.0.11",
-  "description": "An hybrid app to share files locally between device connected to the same WiFi",
+  "description": "Access your files across multiple devices seamlessly",
   "main": "main.js",
   "author": "Ace Team",
   "license": "MIT",
