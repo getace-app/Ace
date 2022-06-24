@@ -1,6 +1,6 @@
 const _CONNECTION_ID = "CONNECTION_ID"
 
-const _DEFAULT_DIR = "DEFAULT_DIR"
+const _DEFAULT_DIR = "DEFAULT_DIR_v12"
 
 const _DATA = "DATA"
 
