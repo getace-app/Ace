@@ -1,7 +1,17 @@
+const toggleMessageContainer = (show = false) => {
+    const currentDisplayState = directoryFilesMessageContainer.style.display
+    if(currentDisplayState && !show) {
+        directoryFilesMessageContainer.innerHTML = ''
+        directoryFilesMessageContainer.style.display = 'none'
+    } else {
+        directoryFilesMessageContainer.style.display = 'flex'
+    }
+}
 const showEmptyFolderMessage = () => {
     const messageP = document.createElement("p")
     messageP.className = 'nothing-here'
     messageP.textContent = "Oops! Nothing is here."
+    toggleMessageContainer(true)
     directoryFilesMessageContainer.appendChild(messageP)
 }
 
@@ -19,6 +29,7 @@ const showEmptySearchMessage = () => {
     img.alt = messageP2.textContent
     img.src = '/imgs/search-blue-bg.svg'
 
+    toggleMessageContainer(true)
     directoryFilesMessageContainer.appendChild(img)
     directoryFilesMessageContainer.appendChild(messageP1)
     directoryFilesMessageContainer.appendChild(messageP2)

@@ -1,11 +1,14 @@
 // elements
-const directoryPathBreadCrumb = document.getElementById("directory-path-breadcrumb")
-const directoryFilesContainer = document.getElementById("directory-view-files-container")
-const directoryFilesMessageContainer = document.getElementById("message-container")
+const directoryPathBreadCrumb = document.getElementById("directoryPathBreadcrumb")
+const directoryFilesContainers = document.querySelectorAll(".directory-view-files-container")
+const directoryFilesMessageContainer = document.getElementById("messageContainer")
 const cdBackNavigation = document.querySelectorAll("a.cd-back")
 const changeDirectoryViewBtn = $(".change-directory-view")
+const smSearch = $("#smSearch")
+const smSearchClose = $("#smSearchClose")
+const searchPlaceholderIcon = $('#searchPlaceholderIcon')
 
-const searchInputField = document.getElementById("search-input")
+const searchInputField = $(".search-input")
 const sortInputs = $("input[name=sortMode]")
 const sortInputChecked = $("input[name=sortMode]:checked")
 const previewPaneMdThumbnail = document.querySelector("#preview-pane-md #preview-thumbnail")
@@ -21,12 +24,9 @@ let APIFilesData = []
 let selectedFiles = {}
 let rootPathEncoded = null
 let sortMode = null
+let directoryFilesContainer = directoryFilesContainers[0]
 
 const FILE_ITEM_PREFIX = 'file-item-'
-
-directoryFilesContainer.addEventListener("animationend", () => {
-    directoryFilesContainer.classList.remove("slide-in", "slide-out")
-});
 
 const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = true) => {
     if (APIFilesData && APIFilesData.length > 0) {
@@ -42,11 +42,12 @@ const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = 
     }
 
     const filesLength = APIFilesData.length
-    directoryFilesMessageContainer.innerHTML = ''
+    toggleMessageContainer()
     directoryFilesContainer.innerHTML = ''
     if (filesLength > 1) {
-        const dataAnimDirection = directoryFilesContainer.getAttribute('data-anim')
-        directoryFilesContainer.classList.add(dataAnimDirection)
+        // const dataAnimDirection = directoryFilesContainer.getAttribute('data-anim')
+        // directoryFilesContainer.classList.add(dataAnimDirection)
+        // directoryFilesContainer.classList.add('animate__fadeIn')
         const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, filesLength), sortMode)
         for (let i = 0; i < sortedAPIFilesData.length; i++) {
             directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
@@ -85,6 +86,7 @@ const addFileCard = (file) => {
     info.className = 'info'
     if (isDir) {
         info.innerText = `${file?.fileCounts} items`
+        a.addEventListener('click',() => animateFilesContainer('animate__slideInRight'))
     } else {
         a.appendChild(generateFileItemSelectionContainer())
         info.innerText = file?.sizeText
@@ -94,10 +96,6 @@ const addFileCard = (file) => {
     a.appendChild(name)
     a.appendChild(nameInList)
     a.appendChild(info)
-
-    a.addEventListener('click',() => {
-        directoryFilesContainer.setAttribute("data-anim", "slide-in")
-    })
 
     div.appendChild(a)
     return div
@@ -125,6 +123,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         const a = document.createElement("a")
         a.href = `#${encodedPath}`
         a.text = name
+        a.addEventListener('click', () => animateFilesContainer('animate__slideInLeft'))
         span.appendChild(a)
         return span
     }
@@ -162,9 +161,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
             cdBackNavigation.forEach(el => {
                 el.href = `#${encodedPath}`
                 el.classList.remove('disabled')
-                el.addEventListener('click', () => {
-                    directoryFilesContainer.setAttribute("data-anim", "slide-out")
-                })
+                el.addEventListener('click', () => animateFilesContainer('animate__slideInLeft'))
             })
         }
     }
@@ -179,7 +176,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
 }
 
 const updatePreviewPane = async (file) => {
-    const fileName = file?.name
+    const fileName = getFileName(file)
     const encodedPath = file?.absolutePath?.encoded
     const truncFileName = truncateFileName(fileName)
     const {filePathDir} = documentLocationHashToFileInfo()
@@ -203,7 +200,7 @@ const updatePreviewPane = async (file) => {
     previewFileThumbnail({name: fileName, ext, encodedPath}).catch()
 
     if (file?.isDir) {
-        searchInputField.setAttribute('placeholder', `Search ${truncFileName}`)
+        searchInputField.attr('placeholder', `Search ${truncFileName}`)
         const fileCounts = file?.fileCounts ? file?.fileCounts : 0
         previewPaneMdNoOfItems.textContent = `${fileCounts} items`
         previewPaneMdDownloadButton.css('display', 'none')
@@ -283,6 +280,13 @@ $('document').ready(function () {
     // select previous directory view
     // const previousDirView = getStorageItem(_VIEW_MODE, "grid")
     // toggleViewTo(previousDirView)
+
+    directoryFilesContainers.forEach(item => {
+        item.addEventListener('animationend', function(){
+            item.classList.remove("animate__slideInLeft", "animate__slideOutLeft",
+                'animate__slideOutRight', 'animate__slideInRight')
+        })
+    })
 })
 
 const navigateToNewPath = (filePath = '') => {
@@ -328,6 +332,22 @@ const APIGetFiles = (path, page, size) => {
     fetch(`${routes.LIST_FILES}?page=${page}&size=${size}&path=${path}`)
         .then(res => res.json())
         .then(res => onSuccess(res))
+}
+
+const animateFilesContainer = (animation) => {
+    if('animate__slideInRight'){
+        directoryFilesContainers[0].classList.remove('active')
+        directoryFilesContainers[0].classList.add("animate__slideOutLeft")
+        directoryFilesContainers[1].classList.add('active', animation)
+        directoryFilesContainer.innerHTML = ''
+        directoryFilesContainer = directoryFilesContainers[1]
+    } else {
+        directoryFilesContainers[1].classList.remove('active')
+        directoryFilesContainers[1].classList.add("animate__slideOutRight")
+        directoryFilesContainers[0].classList.add('active', animation)
+        directoryFilesContainer.innerHTML = ''
+        directoryFilesContainer = directoryFilesContainers[0]
+    }
 }
 
 window.onhashchange = function (e) {

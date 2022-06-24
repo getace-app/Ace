@@ -37,6 +37,13 @@ function setStorageItem(key, value){
     localStorage.setItem(key, value)
 }
 
+const getFileName = (file) => {
+    const fileName = file?.name
+    if(fileName && fileName.trim() !== '')
+        return fileName
+    return 'Home'
+}
+
 const truncateFileName = (name, length = 12) => {
     if(!name) return name
 

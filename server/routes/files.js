@@ -49,7 +49,8 @@ router.get('/ListFiles', cache(), (req, res) => {
 
     if (success) {
         try {
-            const listFiles = ListFilesIn(decodedPath, {page: reqPage, size: reqSize})
+            const showDotFiles = Storage.getShowHiddenFiles()
+            const listFiles = ListFilesIn(decodedPath, {page: reqPage, size: reqSize, showDotFiles})
             data = listFiles.data
             dataSize = listFiles.dataSize
             totalSize = listFiles.totalSize

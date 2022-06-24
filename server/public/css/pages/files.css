@@ -103,6 +103,14 @@ html, body {
     padding-left: 10px;
 }
 
+.directory-view-files-container {
+    display: none !important;
+}
+
+.directory-view-files-container.active {
+    display: grid !important;
+}
+
 .directory-view-files .directory-files {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -360,7 +368,7 @@ input[name=sortMode] {
     display: none;
 }
 
-.directory-view-files #message-container {
+.directory-view-files #messageContainer {
     display: flex;
     flex-direction: column;
     height: 50%;
@@ -369,7 +377,7 @@ input[name=sortMode] {
     margin-left: -50px;
 }
 
-#message-container p.nothing-here {
+#messageContainer p.nothing-here {
     font-size: .9rem;
     margin: 0;
     text-align: center;
@@ -377,7 +385,7 @@ input[name=sortMode] {
     width: 70%;
 }
 
-#message-container img.search-blue-icon {
+#messageContainer img.search-blue-icon {
     width: 72px;
     height: 72px;
     margin-bottom: 20px;
@@ -393,6 +401,31 @@ input[name=sortMode] {
     margin: 10px 0;
 }
 
+.breadcrumb-search {
+    border: none;
+    border-left: solid 1px var(--gray-5);
+    background: none;
+}
+
+.breadcrumb-search.close {
+    border: none;
+}
+
+.in-search-mode.active, .in-search-mode-inverse {
+    display: none !important;
+}
+
+.in-search-mode-inverse.active {
+    display: flex !important;
+}
+
+.in-search-mode-inverse svg {
+    width: 27px !important;
+    height: 27px !important;
+    margin-left: 10px;
+    z-index: 9999;
+}
+
 @media (max-width: 645px) {
     .grid.directory-files {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -404,11 +437,11 @@ input[name=sortMode] {
         height: 120px;
     }
 
-    .directory-view-files #message-container {
+    .directory-view-files #messageContainer {
         margin-left: 0;
     }
 
-    #message-container img.search-blue-icon {
+    #messageContainer img.search-blue-icon {
         width: 50px;
         height: 50px;
     }

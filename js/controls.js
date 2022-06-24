@@ -118,10 +118,10 @@ $('document').ready(function () {
     setControlsListeners()
 
     // check for pending restart request
-    setInterval(() => {
-        fetch(`${Server.getServerUrl()}/api/PendingRestart`)
-            .then(res => res.text())
-            .then(res => {
+    // setInterval(() => {
+        // fetch(`${Server.getServerUrl()}/api/PendingRestart`)
+        //     .then(res => res.text())
+        //     .then(res => {
                 // TODO: do pending restart
                 // try {
                 //     if (Boolean(res)) {
@@ -132,6 +132,6 @@ $('document').ready(function () {
                 //     }
                 // } catch (ignored) {
                 // }
-            })
-    }, 2500)
+            // })
+    // }, 2500)
 })

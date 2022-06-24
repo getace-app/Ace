@@ -4,6 +4,7 @@ const editPasscodeBtn = $("#editPasscodeBtn")
 const savePasscodeBtn = $("#savePasscodeBtn")
 const passwordHidden = $('.passcode-hidden')
 const passcodeInput = $('#passcodeInput')
+const showHiddenFilesInput = $('#showHiddenFiles')
 
 const selectedNetworkAdapter = document.querySelector('#selectedNetworkAdapter span')
 const defaultAccessDirectorySpan = $('#defaultAccessDirectory span')
@@ -74,14 +75,16 @@ async function populateNetworkAdapters({defaultAdapter, adapters}) {
     selectedNetworkAdapter.textContent = selectedAdapter
 }
 
-async function populateOtherSettings({joinByQR, defaultDirectory}){
+async function populateOtherSettings({joinByQR, defaultDirectory, showHiddenFiles}){
     defaultAccessDirectorySpan.text(defaultDirectory)
     turnOnJoinByQRCodeInput.attr('checked', joinByQR)
+    showHiddenFilesInput.attr('checked', showHiddenFiles)
 }
 
 function updateOtherSettings(){
     const jsonBody = JSON.stringify({
-        joinByQR : turnOnJoinByQRCodeInput.attr('checked') === true
+        joinByQR : turnOnJoinByQRCodeInput[0].checked,
+        showHiddenFiles : showHiddenFilesInput[0].checked
     })
 
     fetch(routes.OTHER_SETTINGS, {
@@ -144,6 +147,7 @@ passcodeInput.on('keydown paste', function (event) {
 
 defaultDirectoryInput.on('change', updateOtherSettings)
 turnOnJoinByQRCodeInput.on('change', updateOtherSettings)
+showHiddenFilesInput.on('change', updateOtherSettings)
 
 
 // document ready
@@ -156,7 +160,6 @@ $('document').ready(function () {
             passcodeInput.text(passcode)
         }
     })
-
     fetch(routes.NETWORK_ADAPTERS)
         .then(res => res.json())
         .then(res => populateNetworkAdapters(res))

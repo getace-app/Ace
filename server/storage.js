@@ -9,6 +9,7 @@ const NETWORK_INTERFACES_STORAGE_KEY = 'networkInterfaces'
 const DEFAULT_NETWORK_INTERFACE_STORAGE_KEY = 'defaultNetworkInterfaceName'
 const JOIN_BY_QR = 'joinbyQR'
 const PENDING_SERVER_RESTART = 'pendingServerRestart'
+const SHOW_HIDDEN_FILES = 'showHiddenFiles'
 
 class Storage {
 
@@ -25,7 +26,6 @@ class Storage {
     }
 
     savePasscode(passcode) {
-        this.savePendingRestart(true)
         if (passcode === '0000') {
             storage.delete(`${STORAGE_PREFIX}${PASSCODE_STORAGE_KEY}`)
             return false
@@ -68,12 +68,15 @@ class Storage {
     saveDefaultNetworkAdapter(adapter) {
         if(adapter && typeof adapter === 'string') {
             this.saveData(DEFAULT_NETWORK_INTERFACE_STORAGE_KEY, adapter)
-            this.savePendingRestart(true)
         }
     }
 
     getDefaultNetworkAdapter() {
-        return this.getData(DEFAULT_NETWORK_INTERFACE_STORAGE_KEY) ?? 'Wi-Fi' ;
+        let defaultWifiName = 'Wi-Fi'
+        if (process.platform === "darwin")
+            defaultWifiName = 'en0'
+
+        return this.getData(DEFAULT_NETWORK_INTERFACE_STORAGE_KEY) ?? defaultWifiName;
     }
 
     saveDefaultDirectory(directoryPath) {
@@ -99,6 +102,14 @@ class Storage {
 
     getPendingRestart() {
         return this.getData(PENDING_SERVER_RESTART) ?? false;
+    }
+
+    saveShowHiddenFiles(enabled = false){
+        this.saveData(SHOW_HIDDEN_FILES, enabled)
+    }
+
+    getShowHiddenFiles() {
+        return this.getData(SHOW_HIDDEN_FILES) ?? false;
     }
 }
 
