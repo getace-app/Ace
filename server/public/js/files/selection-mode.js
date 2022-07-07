@@ -1,5 +1,5 @@
 // implementation for selection mode
-const directoryFilesContainerForSelectMode = $('#directory-view-files-container')
+const directoryFilesContainerForSelectMode = $('.directory-view-files-container')
 const selectionModeSelectBtn = $(".directory-select-items-btn.select")
 const selectionModeSelectAllBtn = $(".directory-select-items-btn.select-all")
 const selectionModeCancelBtn = $(".directory-select-items-btn.cancel")
@@ -16,11 +16,7 @@ const updatePreviewPane_SelectMode = async () => {
 
     if(fileCount > 0){
         previewPaneMdDownloadButton.css('display', 'block')
-        // if(fileCount < 5) {
-            previewPaneMdDownloadButton.text(`Download ${fileCount} items`)
-        // } else {
-        //     previewPaneMdDownloadButton.text(`Download as Zip`)
-        // }
+        previewPaneMdDownloadButton.text(`Download ${fileCount} items`)
     } else {
         previewPaneMdDownloadButton.css('display', 'none')
     }

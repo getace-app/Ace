@@ -1,4 +1,4 @@
-const { minimize, showDevTools, quit } = app
+const { minimize, showDevTools, quit, openHelpSection, closeHelpSection } = app
 
 // darwin has rounded corner frame on its own, we can remove the custom one
 // because it causes some white space
@@ -40,5 +40,19 @@ $(document).ready(function () {
 
     $('.windows-control-section #minimize').on('click', () => minimize())
     $('.windows-control-section #close').on('click',() => quit())
-    $('#ip-address-copy').on('click', onCopyAddressClicked)
+    $('#ip-address-copy').on('click', () => onCopyAddressClicked())
+    $('#howItWorks, #howItWorks img, #howItWorksIcon, #howItWorksIcon img').on('click', () => openHelpSection())
+    $('#closeHelp').on('click', () => closeHelpSection())
+
+    setTimeout(() => {
+        const element = $('#howItWorks')
+        element.addClass('animate__animated animate__slideOutLeft')
+        element.on('animationend', () => {
+            element.hide()
+            $('#howItWorksIcon').css('display', 'flex')
+            $('.custom-title-bar')
+                .css('padding-top', '10px')
+                .css('padding-bottom', '7px')
+        });
+    }, 5000)
 });

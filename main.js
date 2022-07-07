@@ -1,5 +1,5 @@
 const {app, BrowserWindow} = require("electron");
-const { configureIpcEvents } = require('./ipcEvents')
+const { configureIpcEvents, defWinHeight} = require('./ipcEvents')
 
 const path = require("path");
 const ElectronStore = require("electron-store");
@@ -14,7 +14,7 @@ exports.appDir = app_dir;
 function createWindow() {
     const win = new BrowserWindow({
         width: 386,
-        height: 186,
+        height: defWinHeight,
         title: appName,
         resizable: false,
         frame: false,

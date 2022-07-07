@@ -9,12 +9,22 @@
     <link rel="stylesheet" href="styles/global.css">
     <link rel="stylesheet" href="styles/index.css">
     <link rel="stylesheet" href="styles/controls.css">
+    <link rel="stylesheet" href="server/public/plugins/animate.min.css">
 </head>
 <body class="win-body">
 <div class="frame">
     <nav class="custom-title-bar">
         <div class="title-section">
-            <img src="server/public/imgs/icon-white.svg" class="app-icon" alt="Ace icon" />
+            <div class="app-icon-div">
+                <img src="server/public/imgs/icon-white.svg" class="app-icon" alt="Ace icon"/>
+            </div>
+            <div id="howItWorks">
+                <p>How it works</p>
+                <img src="resources/controls/icons8_help.svg" alt="Help icon"/>
+            </div>
+            <div id="howItWorksIcon">
+                <img src="resources/controls/icons8_help.svg" alt="Help icon"/>
+            </div>
         </div>
         <div class="windows-control-section">
             <button class="nav-icon" id="launchDevTools" style="display: none">
@@ -33,13 +43,13 @@
             <img src="resources/controls/power_off.svg" alt="Power button"/>
         </button>
         <button class="btn dependent disabled" id="qrcode">
-            <img src="resources/controls/icons8_qr_code%201.svg" alt="QR code button"/>
+            <img src="resources/controls/icons8_qr_code.svg" alt="QR code button"/>
         </button>
         <button class="btn dependent disabled" id="settings">
-            <img src="resources/controls/icons8_settings%201.svg" alt="Settings button"/>
+            <img src="resources/controls/icons8_settings.svg" alt="Settings button"/>
         </button>
         <button class="btn dependent disabled" id="history">
-            <img src="resources/controls/icons8_time_machine%201.svg" alt="History button"/>
+            <img src="resources/controls/icons8_time_machine.svg" alt="History button"/>
         </button>
     </section>
     <section style="display: flex;justify-content: space-between">
@@ -51,8 +61,23 @@
         <section class="wifi-info ip-address" style="display: none">
             <!--        IP Address -->
             <p id="ip-address" class="info">-</p>
-            <img id="ip-address-copy" class="btn" width="12" src="resources/controls/copy.svg" alt="WiFi Icon"/>
+            <img id="ip-address-copy" class="btn" width="14" src="resources/controls/copy.svg" alt="WiFi Icon"/>
         </section>
+    </section>
+    <section id="help">
+        <div>
+            <h3>How it works</h3>
+            <img src="resources/close_white_24dp.svg" alt="Close Help Section" id="closeHelp"/>
+        </div>
+        <div>
+            <ol>
+                <li>Power on Ace on your host device</li>
+                <li>Making sure you are connected to the same Wi-Fi network as your Host, Enter the generated IP address
+                    into any browser or use the QR code option
+                </li>
+                <li>Start viewing and downloading your files!</li>
+            </ol>
+        </div>
     </section>
 </div>
 </body>
