@@ -22,10 +22,7 @@ const initAuthManager = (app) => {
 }
 
 const adminAuthManager = (req, res, next) => {
-    // let passcode = Storage.getData(PASSCODE_STORAGE_KEY)
-    // passcode = atob(passcode)
-    // console.log(passcode)
-    console.log("processing router...")
+    // TODO: configure admin authentication
     next()
 }
 

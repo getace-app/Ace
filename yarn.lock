@@ -1019,10 +1019,10 @@ dotenv@^9.0.2:
   resolved "https://registry.yarnpkg.com/dotenv/-/dotenv-9.0.2.tgz#dacc20160935a37dea6364aa1bef819fb9b6ab05"
   integrity sha512-I9OvvrHp4pIARv4+x9iuewrWycX6CcZtoAu1XrzPxc5UygMJXJZYmBsynku8IkrJwgypE5DGNjDPmPRhDCptUg==
 
-downloads-folder@^3.0.3:
-  version "3.0.3"
-  resolved "https://registry.yarnpkg.com/downloads-folder/-/downloads-folder-3.0.3.tgz#7ab674f1aa25b2b88ecbedc446437a6b596d63ea"
-  integrity sha512-UEg97LaqEyALq7c28ONg7P/W62g8MQNiYox5fI1BSRyklvnIRyWNdjgpDXTgYPSlOLxxqmYIb86NIznrMIqvNQ==
+downloads-folder@3.0.1:
+  version "3.0.1"
+  resolved "https://registry.yarnpkg.com/downloads-folder/-/downloads-folder-3.0.1.tgz#ecb8c0b7aa342d9b2d7eb34de598b8324f6690f1"
+  integrity sha512-d3JQ+cdTO8b6yXA/Mae4KpuqKldP+QWBCWpC2oELfOIzXDf07qbGlF3Ool2aaQkahp1vrGG0ko5pRaXZvDX4nw==
   optionalDependencies:
     registry-js "^1.9.0"
 

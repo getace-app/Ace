@@ -1,16 +1,19 @@
 // elements
-const directoryPathBreadCrumb = document.getElementById("directoryPathBreadcrumb")
 const directoryFilesContainers = document.querySelectorAll(".directory-view-files-container")
+const directoryPathBreadCrumb = document.getElementById("directoryPathBreadcrumb")
 const directoryFilesMessageContainer = document.getElementById("messageContainer")
+
 const cdBackNavigation = document.querySelectorAll("a.cd-back")
 const changeDirectoryViewBtn = $(".change-directory-view")
-const smSearch = $("#smSearch")
-const smSearchClose = $("#smSearchClose")
-const searchPlaceholderIcon = $('#searchPlaceholderIcon')
 
+const searchPlaceholderIcon = $('#searchPlaceholderIcon')
 const searchInputField = $(".search-input")
+const smSearchClose = $("#smSearchClose")
+const smSearch = $("#smSearch")
+
 const sortInputs = $("input[name=sortMode]")
 const sortInputChecked = $("input[name=sortMode]:checked")
+
 const previewPaneMdThumbnail = document.querySelector("#preview-pane-md #preview-thumbnail")
 const previewPaneMdName = document.querySelector("#preview-pane-md .name")
 const previewPaneMdFileDate = $("#preview-pane-md .file-date")
@@ -18,6 +21,7 @@ const previewPaneMdCreatedOn = document.querySelector("#preview-pane-md span#cre
 const previewPaneMdModifiedOn = document.querySelector("#preview-pane-md span#modified-on")
 const previewPaneMdNoOfItems = document.querySelector("#preview-pane-md .no-of-items")
 const previewPaneMdDownloadButton = $(".btn.downloadSelectedFiles")
+
 const initiateDownloadFormEle = document.querySelector('#initiateDownload')
 
 let APIFilesData = []
@@ -45,9 +49,6 @@ const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = 
     toggleMessageContainer()
     directoryFilesContainer.innerHTML = ''
     if (filesLength > 1) {
-        // const dataAnimDirection = directoryFilesContainer.getAttribute('data-anim')
-        // directoryFilesContainer.classList.add(dataAnimDirection)
-        // directoryFilesContainer.classList.add('animate__fadeIn')
         const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, filesLength), sortMode)
         for (let i = 0; i < sortedAPIFilesData.length; i++) {
             directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
@@ -105,11 +106,11 @@ const generateFileItemSelectionContainer = () => {
     const selectIconContainer = document.createElement("div")
     selectIconContainer.className = 'selection-icon-container float-end'
     const selectIcon = document.createElement("img")
-    selectIcon.src = '../imgs/select-ellipse.svg'
+    selectIcon.src = '../res/select-ellipse.svg'
     selectIcon.className = 'selection-icon not-checked'
 
     const selectIconSelected = document.createElement("img")
-    selectIconSelected.src = '../imgs/select-ellipse-checked.svg'
+    selectIconSelected.src = '../res/select-ellipse-checked.svg'
     selectIconSelected.className = 'selection-icon checked'
 
     selectIconContainer.appendChild(selectIcon)
@@ -276,7 +277,7 @@ $('document').ready(function () {
         changeSortMode(option)
     })
 
-    // disable changing directory view
+    // TODO: disable changing directory view
     // select previous directory view
     // const previousDirView = getStorageItem(_VIEW_MODE, "grid")
     // toggleViewTo(previousDirView)

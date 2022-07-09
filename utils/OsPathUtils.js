@@ -1,17 +1,24 @@
-const os = require('os');
-
-const path = require('path')
+const os = require('os')
 const fs = require('fs')
+const path = require('path')
+const {Logger} = require("./Logger")
 const byteSize = require('byte-size')
-const downloadsFolder = require('downloads-folder');
-const {Logger} = require("./Logger");
+const downloadsFolder = require('downloads-folder')
 
 const FILE_SEPARATOR = "/"
 const DOT_FILES_CHAR_REGEX = /^[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/
 
+const resolveHomeDir = () => {
+    try {
+        return downloadsFolder()
+    } catch (e) {
+        console.log(e)
+    }
+    return os.homedir()
+}
+
 const OsPathUtils = {
-    // homedir : () => os.homedir(),
-    homedir: () => downloadsFolder() ?? os.homedir(),
+    homedir: () => resolveHomeDir(),
     tmpdir: () => os.tmpdir(),
     basename: (inp) => path.basename(inp),
     timedTmpFileName: (ext, name = '') => {

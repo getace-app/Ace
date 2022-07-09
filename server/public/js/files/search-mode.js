@@ -1,18 +1,24 @@
+// implementation for search mode
 let smSearchStateActive = false
+let winWidth = window.innerWidth
+
+const filterFileItems = (keyword = '') => {
+    keyword = keyword.toLowerCase()
+    $('.file-item-div').each(function() {
+        const fileItem = $(this)
+        const fileName = fileItem.find('.file-item .name').text()
+        if(fileName && !fileName.toLowerCase().includes(keyword)){
+            fileItem.css('display', 'none')
+        } else {
+            fileItem.css('display', 'initial')
+        }
+    })
+}
 
 const initSearchInputField = () => {
     searchInputField.on("keyup", function(){
-        let searchValue = $(this).val()
-        searchValue = searchValue.toLowerCase()
-        $('.file-item-div').each(function() {
-            const fileItem = $(this)
-            const fileName = fileItem.find('.file-item .name').text()
-            if(fileName && !fileName.toLowerCase().includes(searchValue)){
-                fileItem.css('display', 'none')
-            } else {
-                fileItem.css('display', 'initial')
-            }
-        })
+        const searchValue = $(this).val()
+        filterFileItems(searchValue)
 
         const visibleItems = $('.file-item-div:visible').length
         toggleMessageContainer()
@@ -55,10 +61,12 @@ smSearchClose.on('click', function (){
         .addClass('animate__fadeIn')
     $('.in-search-mode-inverse').removeClass('active')
     smSearchStateActive = false
+    filterFileItems()
 })
 
 window.addEventListener('resize', function (){
-    if(smSearchStateActive){
+    if(smSearchStateActive && window.innerWidth !== winWidth){
         smSearchClose.click()
+        winWidth = window.innerWidth
     }
 });

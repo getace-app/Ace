@@ -15,7 +15,7 @@ router.get('/History', cache(), (req, res) => {
 
     const {start, end} = req.query
     let historyList = Storage.getAccessHistory()
-    historyList = Object.values(historyList)
+    historyList = Object.values(historyList).reverse().slice(0, 20)
     res.send({
         success: true,
         data: historyList,

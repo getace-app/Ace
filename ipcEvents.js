@@ -5,7 +5,7 @@ const SHOW_DEVTOOLS = 'showDevTools'
 const QUIT = 'quit'
 const OPEN_HELP_SECTION = 'openHelpSection'
 const CLOSE_HELP_SECTION = 'closeHelpSection'
-const defWinHeight = 186
+const defWinHeight = 190
 
 const configureIpcEvents = (win) => {
     // minimize app
@@ -14,7 +14,7 @@ const configureIpcEvents = (win) => {
     })
 
     //show devtools
-    ipcMain.on(SHOW_DEVTOOLS, (event, options = { mode : 'undocked'}) => {
+    ipcMain.on(SHOW_DEVTOOLS, (event, options = {mode: 'undocked'}) => {
         win.webContents.openDevTools(options)
     })
 
@@ -25,11 +25,11 @@ const configureIpcEvents = (win) => {
 
     // resize app for help
     ipcMain.on(OPEN_HELP_SECTION, () => {
-        win.setBounds({ height : 550 }, true)
+        win.setBounds({height: 570}, true)
     })
 
     ipcMain.on(CLOSE_HELP_SECTION, () => {
-        win.setBounds({ height : defWinHeight }, true)
+        win.setBounds({height: defWinHeight}, true)
     })
 }
 

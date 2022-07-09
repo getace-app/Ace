@@ -40,6 +40,8 @@ router.get('/ListFiles', cache(), (req, res) => {
     if (success && path !== null && path !== undefined && path) {
         try {
             decodedPath = atob(path)
+            // save last directory visited
+            Storage.saveDefaultDirectory(decodedPath)
         } catch (e) {
             Logger.error(TAG, e)
             success = false

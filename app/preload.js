@@ -8,6 +8,8 @@ const {Logger} = require("../utils/Logger");
 
 const { MINIMIZE_APP, SHOW_DEVTOOLS, QUIT, OPEN_HELP_SECTION, CLOSE_HELP_SECTION } = require('../ipcEvents').eventNames
 
+const { version } = require('../package.json');
+
 contextBridge.exposeInMainWorld('ace', {
     config : {
         platform, showDevTools
@@ -18,6 +20,7 @@ contextBridge.exposeInMainWorld('ace', {
         quit: () => ipcRenderer.send(QUIT),
         openHelpSection: () => ipcRenderer.send(OPEN_HELP_SECTION),
         closeHelpSection: () => ipcRenderer.send(CLOSE_HELP_SECTION),
+        version
     },
     Server, openUrl, InternetProtocolUtils, Logger
 })

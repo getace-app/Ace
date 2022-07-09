@@ -181,7 +181,7 @@ html, body {
     position: unset;
 }
 
-.list .selection-icon-container{
+.list .selection-icon-container {
     margin: 0 10px 0 7px;
 }
 
@@ -241,7 +241,7 @@ html, body {
 }
 
 .directory-view.download-folder-sm svg {
-   padding: 2px;
+    padding: 2px;
 }
 
 .file-details.card {

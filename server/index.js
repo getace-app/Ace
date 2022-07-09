@@ -25,7 +25,7 @@ const {getLocalIp, isServerPortAvailable} = require("../utils/InternetProtocolUt
 const {LAST_IP_PORT_KEY} = require("./public/constants");
 const {initAuthManager} = require("./authManager");
 
-const SERVER_INDEX_LOG_TAG = 'Server/main.js'
+const SERVER_INDEX_LOG_TAG = 'Server/app.js'
 
 const ServerImpl = {
 
@@ -167,7 +167,7 @@ exports.ServerStates = ServerStates;
 
     // set the static directories
     app.use(express.static(__dirname + "/public"));
-    app.use(express.static(Config.appDir + "/resources"));
+    app.use(express.static(Config.appDir + "/app"));
     app.use(express.static(Config.appDir + "/styles"));
     Logger.info(SERVER_INDEX_LOG_TAG, "Prepared static files...")
 

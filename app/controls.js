@@ -1,18 +1,18 @@
 const CONTROLS_JS_LOG_TAG = 'controls.js'
 
 const allControlButtons = $('.controls button.btn.dependent')
-const powerButton = $('#power')
 const powerButtonIcon = $('#power img:first-child')
-const qrcodeButton = $('#qrcode')
 const settingsButton = $('#settings')
 const historyButton = $('#history')
+const qrcodeButton = $('#qrcode')
+const powerButton = $('#power')
 
 // info section
 const ipAddressContainer = $('.wifi-info.ip-address')
 const ipAddressLabel = $('p#ip-address')
 
 function startServer(onStarted) {
-    changeWifiTitle("Initializing...")
+    changeWifiTitle("Turning on...")
     Server.startServer({
         onStarted
     })
@@ -59,7 +59,6 @@ function setControlsListeners() {
 
     // open qrcode
     qrcodeButton.on('click', function () {
-        console.log(Server.qrcodeUrl())
         openUrl(Server.qrcodeUrl(), () => {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the qrcode webpage")
         })
@@ -67,7 +66,6 @@ function setControlsListeners() {
 
     // open settings
     settingsButton.on('click', function () {
-        console.log(Server.settingsUrl())
         openUrl(Server.settingsUrl(), () => {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the settings page")
         })
@@ -75,7 +73,6 @@ function setControlsListeners() {
 
     // open history
     historyButton.on('click', function () {
-        console.log(Server.deviceHistoryUrl())
         openUrl(Server.deviceHistoryUrl(), () => {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the history webpage")
         })
@@ -86,8 +83,8 @@ function animateChange_PowerButton(newState = 'on') {
     const currentState = powerButton.attr('data-state')
 
     let newPowerButtonIcon = currentState !== 'on' ?
-        'resources/controls/power_on.svg'
-        : 'resources/controls/power_off.svg';
+        'server/public/res/app/controls/power_on.svg'
+        : 'server/public/res/app/controls/power_off.svg';
 
     powerButton.removeClass(currentState)
     powerButton.addClass(newState)
@@ -117,21 +114,20 @@ $('document').ready(function () {
     // set the control button listeners
     setControlsListeners()
 
-    // check for pending restart request
+    // TODO: check for pending restart request
     // setInterval(() => {
-        // fetch(`${Server.getServerUrl()}/api/PendingRestart`)
-        //     .then(res => res.text())
-        //     .then(res => {
-                // TODO: do pending restart
-                // try {
-                //     if (Boolean(res)) {
-                //         stopServer(() =>
-                //             startServer(server => {
-                //                 ipAddressLabel.html(server.getServerUrl())
-                //             }))
-                //     }
-                // } catch (ignored) {
-                // }
-            // })
+    //     fetch(`${Server.getServerUrl()}/api/PendingRestart`)
+    //         .then(res => res.text())
+    //         .then(res => {
+    //             try {
+    //                 if (Boolean(res)) {
+    //                     stopServer(() =>
+    //                         startServer(server => {
+    //                             ipAddressLabel.html(server.getServerUrl())
+    //                         }))
+    //                 }
+    //             } catch (ignored) {
+    //             }
+    //         })
     // }, 2500)
 })

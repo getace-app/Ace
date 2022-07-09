@@ -1,5 +1,5 @@
-const {app, BrowserWindow} = require("electron");
-const { configureIpcEvents, defWinHeight} = require('./ipcEvents')
+const {app, BrowserWindow, crashReporter} = require("electron");
+const {configureIpcEvents, defWinHeight} = require('./ipcEvents')
 
 const path = require("path");
 const ElectronStore = require("electron-store");
@@ -9,6 +9,11 @@ exports.appName = appName;
 
 const app_dir = __dirname;
 exports.appDir = app_dir;
+
+crashReporter.start({
+    submitURL: 'https://us-central1-ace-func.cloudfunctions.net/crashReport',
+    rateLimit: true
+})
 
 // create window
 function createWindow() {
@@ -26,7 +31,7 @@ function createWindow() {
         maximizable: false,
         webPreferences: {
             nodeIntegration: true,
-            preload: path.join(__dirname, "js/preload.js"),
+            preload: path.join(__dirname, "app/preload.js"),
         }
     });
 

@@ -27,7 +27,7 @@ const showEmptySearchMessage = () => {
     const img = document.createElement('img')
     img.className = 'search-blue-icon'
     img.alt = messageP2.textContent
-    img.src = '/imgs/search-blue-bg.svg'
+    img.src = '/res/search-blue-bg.svg'
 
     toggleMessageContainer(true)
     directoryFilesMessageContainer.appendChild(img)

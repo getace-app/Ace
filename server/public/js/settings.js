@@ -1,10 +1,10 @@
+const showHiddenFilesInput = $('#showHiddenFiles')
 const passcodeContainer = $("#passcodeContainer")
-const maskPasscode = $("#maskPasscode")
 const editPasscodeBtn = $("#editPasscodeBtn")
 const savePasscodeBtn = $("#savePasscodeBtn")
 const passwordHidden = $('.passcode-hidden')
 const passcodeInput = $('#passcodeInput')
-const showHiddenFilesInput = $('#showHiddenFiles')
+const maskPasscode = $("#maskPasscode")
 
 const selectedNetworkAdapter = document.querySelector('#selectedNetworkAdapter span')
 const defaultAccessDirectorySpan = $('#defaultAccessDirectory span')
@@ -28,7 +28,7 @@ function changePasswordVisibility(val) {
     }
 
     maskPasscode.val(val === 'on' ? 'off' : 'on')
-    maskPasscode.find('img').attr('src', val === 'on' ? 'imgs/eye-no.svg' : 'imgs/eye.svg')
+    maskPasscode.find('img').attr('src', val === 'on' ? 'res/eye-no.svg' : 'res/eye.svg')
 }
 
 async function updatePasscode(passcode) {

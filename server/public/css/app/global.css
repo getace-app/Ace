@@ -1,21 +1,21 @@
 @font-face {
     font-family: "Sora-Thin";
-    src: url('../server/public/fonts/Sora-Thin.ttf');
+    src: url('../../fonts/Sora-Thin.ttf');
 }
 
 @font-face {
     font-family: "Sora-ExtraLight";
-    src: url('../server/public/fonts/Sora-ExtraLight.ttf');
+    src: url('../../fonts/Sora-ExtraLight.ttf');
 }
 
 @font-face {
     font-family: "Sora-Light";
-    src: url('../server/public/fonts/Sora-Light.ttf');
+    src: url('../../fonts/Sora-Light.ttf');
 }
 
 @font-face {
     font-family: "Sora";
-    src: url('../server/public/fonts/Sora-Regular.ttf');
+    src: url('../../fonts/Sora-Regular.ttf');
 }
 
 :root {
@@ -53,6 +53,7 @@ body.win-body .frame {
 
 .custom-title-bar {
     display: flex;
+    -webkit-app-region: drag;
 }
 
 .custom-title-bar .title-section {
@@ -66,6 +67,7 @@ body.win-body .frame {
     background: rgba(20, 29, 38, 1);
     z-index: 99999;
     padding-left: 25px;
+    padding-right: 15px;
     display: flex;
 }
 
@@ -81,21 +83,31 @@ body.win-body .frame {
 .custom-title-bar .title-section #howItWorks,
 .custom-title-bar .title-section #howItWorks p,
 .custom-title-bar .title-section #howItWorks img {
-    margin-left: 7px;
     font-size: 12px;
+    -webkit-app-region: no-drag;
+}
+
+.custom-title-bar .title-section #howItWorks img {
+    margin-left: 7px;
 }
 
 #howItWorks img,
 #howItWorksIcon img {
     width: 20px;
-    margin-left: 10px;
+    -webkit-app-region: no-drag;
 }
 
 #howItWorksIcon {
     display: none;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
 }
 
-.custom-title-bar .windows-control-section{
+.custom-title-bar .windows-control-section button {
+    -webkit-app-region: no-drag;
+}
+
+.custom-title-bar .windows-control-section {
     padding: 7px 25px 0 25px;
     justify-content: flex-end;
     display: flex;
@@ -110,7 +122,7 @@ body.win-body .frame {
 }
 
 .nav-icon img {
-    width: 14px;
+    width: 18px;
 }
 
 section#help {
@@ -118,7 +130,7 @@ section#help {
     padding: 10px 25px;
 }
 
-section#help div:first-child{
+section#help div:first-child {
     padding-top: 7px;
     padding-bottom: 7px;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
@@ -150,4 +162,8 @@ section#help div:last-child ol {
 section#help div:last-child ol li {
     margin-bottom: 25px;
     padding-left: 5px;
+}
+
+section#help div:last-child ol li:last-child {
+    margin-bottom: 10px;
 }
