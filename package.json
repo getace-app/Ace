@@ -3,7 +3,11 @@
   "version": "0.0.15",
   "description": "Access your files across multiple devices seamlessly",
   "main": "main.js",
-  "author": "Ace Team",
+  "author": {
+    "name": "Ace Team",
+    "email": "help@getace.app"
+  },
+  "homepage": "https://getace.app",
   "license": "MIT",
   "scripts": {
     "start": "electron . --trace-deprecation",
@@ -12,9 +16,10 @@
   },
   "category": "public.app-category.developer-tools",
   "build": {
+    "productName": "Ace App",
     "mac": {
       "icon": "./build/icon.icns",
-      "type": "development",
+      "type": "distribution",
       "darkModeSupport": true,
       "target": [
         {
@@ -23,7 +28,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "hardenedRuntime": true
     },
     "win": {
       "icon": "./build/icon.ico",
@@ -55,7 +61,6 @@
     "express-basic-auth": "^1.2.1",
     "jquery": "^3.6.0",
     "memory-cache": "^0.2.0",
-    "moment": "^2.29.1",
     "mustache-express": "^1.3.2",
     "wifi-name": "^3.1.1"
   }
