@@ -49,3 +49,19 @@ section {
     border-radius: 12px;
     padding: 10px;
 }
+
+#editPasscodeBtn {
+    border: 1px solid #585858;
+    border-radius: 8px;
+    color: #343434;
+}
+
+#showHiddenFiles {
+    margin-left: -1.5em !important;
+}
+
+small.info {
+    font-size: .8em;
+    color: rgba(52, 52, 52, 0.68);
+    font-family: Sora, serif;
+}

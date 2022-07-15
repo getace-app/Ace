@@ -1,6 +1,6 @@
 {
   "name": "ace",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "description": "Access your files across multiple devices seamlessly",
   "main": "main.js",
   "author": "Ace Team",

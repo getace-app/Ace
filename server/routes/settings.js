@@ -8,8 +8,8 @@ router.post('/Passcode', (req, res) => {
     const passcode = req.body.passcode
     if(passcode !== undefined && passcode.length === 4) {
         if(Storage.savePasscode(passcode)) {
-            res.sendStatus(202)
             Storage.savePendingRestart(true)
+            res.sendStatus(202)
             // TODO: attempt restart app/server here
             return
         }
@@ -54,16 +54,13 @@ router.get('/OtherSettings', cache(), (req, res) => {
 router.post('/OtherSettings', (req, res) => {
     const body = req.body
 
-    if(body.joinByQR)
-        Storage.saveJoinByQRState(body.joinByQR)
-
     if(body.defaultDirectory)
         Storage.saveDefaultDirectory(body.defaultDirectory)
 
-    if(body.showHiddenFiles)
-        Storage.saveShowHiddenFiles(body.showHiddenFiles)
-
+    Storage.saveJoinByQRState(body.joinByQR === true)
+    Storage.saveShowHiddenFiles(body.showHiddenFiles === true)
     Storage.savePendingRestart(true)
+
 
     res.send({
         joinByQR : Storage.getJoinByQRState(),

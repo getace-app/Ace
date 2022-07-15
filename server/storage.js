@@ -28,11 +28,10 @@ class Storage {
     savePasscode(passcode) {
         if (passcode === '0000') {
             storage.delete(`${STORAGE_PREFIX}${PASSCODE_STORAGE_KEY}`)
-            return false
         } else {
             this.saveData(PASSCODE_STORAGE_KEY, btoa(passcode))
-            return true
         }
+        return true
     }
 
     getPasscode() {

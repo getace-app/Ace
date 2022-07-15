@@ -38,6 +38,7 @@
 
 .wifi-info.ip-address {
     font-family: Sora, serif;
+    cursor: pointer;
 }
 
 .wifi-info .info {

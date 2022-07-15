@@ -77,6 +77,12 @@ function setControlsListeners() {
             Logger.info(CONTROLS_JS_LOG_TAG, "Opened the history webpage")
         })
     })
+
+    ipAddressLabel.on('click', function(){
+        openUrl(Server.getServerUrl(), () => {
+            Logger.info(CONTROLS_JS_LOG_TAG, "Opened the files webpage")
+        })
+    })
 }
 
 function animateChange_PowerButton(newState = 'on') {
