@@ -61,6 +61,12 @@ router.get('/ListFiles', cache(), (req, res) => {
             Logger.error(TAG, e)
             success = false
             message = `:ListFiles: failed to list files in path ${decodedPath}`
+
+            const homedir = OsPathUtils.homedir()
+            if(decodedPath !== homedir) {
+                res.status(301)
+                    .redirect(`ListFiles?page=${page}&size=${size}&path=${btoa(homedir)}`)
+            }
         }
     }
 

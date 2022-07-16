@@ -2,6 +2,6 @@
 exports.NODE_ENV = process.env.NODE_ENV
 
 // some configuration
-exports.showDevTools = false//process.env.NODE_ENV !== 'production'
-exports.platform = false//process.platform
-exports.turnOnLogging = false//process.env.NODE_ENV !== 'production'
+exports.platform = process.platform
+exports.showDevTools = process.env.NODE_ENV !== 'production'
+exports.turnOnLogging = process.env.NODE_ENV !== 'production'
