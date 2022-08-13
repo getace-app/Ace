@@ -49,6 +49,8 @@ app.whenReady().then(function () {
         if (BrowserWindow.getAllWindows().length === 0) {
             win = createWindow();
         }
+
+        configureIpcEvents(win)
     });
 
     configureIpcEvents(win)

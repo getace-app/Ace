@@ -20,6 +20,11 @@ const configureIpcEvents = (win) => {
 
     // quit app
     ipcMain.on(QUIT, () => {
+        // remove all current ipcMain listeners
+        for (let event in eventNames) {
+            ipcMain.removeAllListeners(eventNames[event])
+        }
+
         win.close()
     })
 
