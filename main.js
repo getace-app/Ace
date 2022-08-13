@@ -1,5 +1,7 @@
-const {app, BrowserWindow, crashReporter} = require("electron");
+const electron = require("electron");
+const {app, BrowserWindow, crashReporter} = electron;
 const {configureIpcEvents, defWinHeight} = require('./ipcEvents')
+const dialog = electron.dialog;
 
 const path = require("path");
 const ElectronStore = require("electron-store");
@@ -14,6 +16,10 @@ crashReporter.start({
     submitURL: 'https://us-central1-ace-func.cloudfunctions.net/crashReport',
     rateLimit: true
 })
+
+dialog.showErrorBox = function(title, content) {
+    console.error(`${title}\n${content}`);
+};
 
 // create window
 function createWindow() {
