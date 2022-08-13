@@ -1,7 +1,7 @@
 // environment constants
-exports.NODE_ENV=process.env.NODE_ENV
+exports.NODE_ENV = process.env.NODE_ENV
 
 // some configuration
-exports.showDevTools = process.env.NODE_ENV !== 'production'
 exports.platform = process.platform
-exports.turnOnLogging=true
+exports.showDevTools = process.env.NODE_ENV !== 'production'
+exports.turnOnLogging = process.env.NODE_ENV !== 'production'

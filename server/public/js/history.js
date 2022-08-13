@@ -1,5 +1,5 @@
-const historyListContainer = document.getElementById("history-list")
 const emptyHistoryListContainer = document.getElementById("empty-history-list")
+const historyListContainer = document.getElementById("history-list")
 const historyList = document.getElementById("history-list-ul")
 
 const getFilterRange = () => {
@@ -15,9 +15,9 @@ const getFilterRange = () => {
 const getHistoryRecordIcon = (type) => {
     switch (type) {
         case 'download':
-            return 'imgs/download_hist_icon.svg'
+            return 'res/download_hist_icon.svg'
         default:
-            return 'imgs/cloud_connect.svg'
+            return 'res/cloud_connect.svg'
     }
 }
 

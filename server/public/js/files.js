@@ -1,13 +1,19 @@
 // elements
-const directoryPathBreadCrumb = document.getElementById("directory-path-breadcrumb")
-const directoryFilesContainer = document.getElementById("directory-view-files-container")
-const directoryFilesMessageContainer = document.getElementById("message-container")
+const directoryFilesContainers = document.querySelectorAll(".directory-view-files-container")
+const directoryPathBreadCrumb = document.getElementById("directoryPathBreadcrumb")
+const directoryFilesMessageContainer = document.getElementById("messageContainer")
+
 const cdBackNavigation = document.querySelectorAll("a.cd-back")
 const changeDirectoryViewBtn = $(".change-directory-view")
 
-const searchInputField = document.getElementById("search-input")
+const searchPlaceholderIcon = $('#searchPlaceholderIcon')
+const searchInputField = $(".search-input")
+const smSearchClose = $("#smSearchClose")
+const smSearch = $("#smSearch")
+
 const sortInputs = $("input[name=sortMode]")
 const sortInputChecked = $("input[name=sortMode]:checked")
+
 const previewPaneMdThumbnail = document.querySelector("#preview-pane-md #preview-thumbnail")
 const previewPaneMdName = document.querySelector("#preview-pane-md .name")
 const previewPaneMdFileDate = $("#preview-pane-md .file-date")
@@ -15,12 +21,14 @@ const previewPaneMdCreatedOn = document.querySelector("#preview-pane-md span#cre
 const previewPaneMdModifiedOn = document.querySelector("#preview-pane-md span#modified-on")
 const previewPaneMdNoOfItems = document.querySelector("#preview-pane-md .no-of-items")
 const previewPaneMdDownloadButton = $(".btn.downloadSelectedFiles")
+
 const initiateDownloadFormEle = document.querySelector('#initiateDownload')
 
 let APIFilesData = []
 let selectedFiles = {}
 let rootPathEncoded = null
 let sortMode = null
+let directoryFilesContainer = directoryFilesContainers[0]
 
 const FILE_ITEM_PREFIX = 'file-item-'
 
@@ -38,13 +46,14 @@ const RefreshPageUI = (shouldUpdateBreadCrumb = true, shouldUpdatePreviewPane = 
     }
 
     const filesLength = APIFilesData.length
-    directoryFilesMessageContainer.innerHTML = ''
+    toggleMessageContainer()
     directoryFilesContainer.innerHTML = ''
     if (filesLength > 1) {
         const sortedAPIFilesData = sortFilesBy(APIFilesData.slice(1, filesLength), sortMode)
         for (let i = 0; i < sortedAPIFilesData.length; i++) {
             directoryFilesContainer.appendChild(addFileCard(sortedAPIFilesData[i]))
         }
+        $('.directory-view-files').scrollTop(0)
     } else {
         showEmptyFolderMessage()
     }
@@ -78,6 +87,7 @@ const addFileCard = (file) => {
     info.className = 'info'
     if (isDir) {
         info.innerText = `${file?.fileCounts} items`
+        a.addEventListener('click',() => animateFilesContainer('animate__slideInRight'))
     } else {
         a.appendChild(generateFileItemSelectionContainer())
         info.innerText = file?.sizeText
@@ -87,6 +97,7 @@ const addFileCard = (file) => {
     a.appendChild(name)
     a.appendChild(nameInList)
     a.appendChild(info)
+
     div.appendChild(a)
     return div
 }
@@ -95,11 +106,11 @@ const generateFileItemSelectionContainer = () => {
     const selectIconContainer = document.createElement("div")
     selectIconContainer.className = 'selection-icon-container float-end'
     const selectIcon = document.createElement("img")
-    selectIcon.src = '../imgs/select-ellipse.svg'
+    selectIcon.src = '../res/select-ellipse.svg'
     selectIcon.className = 'selection-icon not-checked'
 
     const selectIconSelected = document.createElement("img")
-    selectIconSelected.src = '../imgs/select-ellipse-checked.svg'
+    selectIconSelected.src = '../res/select-ellipse-checked.svg'
     selectIconSelected.className = 'selection-icon checked'
 
     selectIconContainer.appendChild(selectIcon)
@@ -113,6 +124,7 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
         const a = document.createElement("a")
         a.href = `#${encodedPath}`
         a.text = name
+        a.addEventListener('click', () => animateFilesContainer('animate__slideInLeft'))
         span.appendChild(a)
         return span
     }
@@ -149,20 +161,23 @@ const buildDirectoryPathBreadCrumbChild = async (root) => {
             canCDBack = true
             cdBackNavigation.forEach(el => {
                 el.href = `#${encodedPath}`
-                el.style.display = 'block'
+                el.classList.remove('disabled')
+                el.addEventListener('click', () => animateFilesContainer('animate__slideInLeft'))
             })
         }
     }
 
     if (!canCDBack) {
         cdBackNavigation.forEach(el => {
-            el.style.display = 'none'
+            el.href = document.location.href
+            el.classList.add("disabled")
+            $(el).off()
         })
     }
 }
 
 const updatePreviewPane = async (file) => {
-    const fileName = file?.name
+    const fileName = getFileName(file)
     const encodedPath = file?.absolutePath?.encoded
     const truncFileName = truncateFileName(fileName)
     const {filePathDir} = documentLocationHashToFileInfo()
@@ -186,7 +201,7 @@ const updatePreviewPane = async (file) => {
     previewFileThumbnail({name: fileName, ext, encodedPath}).catch()
 
     if (file?.isDir) {
-        searchInputField.setAttribute('placeholder', `Search ${truncFileName}`)
+        searchInputField.attr('placeholder', `Search ${truncFileName}`)
         const fileCounts = file?.fileCounts ? file?.fileCounts : 0
         previewPaneMdNoOfItems.textContent = `${fileCounts} items`
         previewPaneMdDownloadButton.css('display', 'none')
@@ -262,10 +277,17 @@ $('document').ready(function () {
         changeSortMode(option)
     })
 
-    // disable changing directory view
+    // TODO: disable changing directory view
     // select previous directory view
     // const previousDirView = getStorageItem(_VIEW_MODE, "grid")
     // toggleViewTo(previousDirView)
+
+    directoryFilesContainers.forEach(item => {
+        item.addEventListener('animationend', function(){
+            item.classList.remove("animate__slideInLeft", "animate__slideOutLeft",
+                'animate__slideOutRight', 'animate__slideInRight')
+        })
+    })
 })
 
 const navigateToNewPath = (filePath = '') => {
@@ -311,6 +333,22 @@ const APIGetFiles = (path, page, size) => {
     fetch(`${routes.LIST_FILES}?page=${page}&size=${size}&path=${path}`)
         .then(res => res.json())
         .then(res => onSuccess(res))
+}
+
+const animateFilesContainer = (animation) => {
+    if('animate__slideInRight'){
+        directoryFilesContainers[0].classList.remove('active')
+        directoryFilesContainers[0].classList.add("animate__slideOutLeft")
+        directoryFilesContainers[1].classList.add('active', animation)
+        directoryFilesContainer.innerHTML = ''
+        directoryFilesContainer = directoryFilesContainers[1]
+    } else {
+        directoryFilesContainers[1].classList.remove('active')
+        directoryFilesContainers[1].classList.add("animate__slideOutRight")
+        directoryFilesContainers[0].classList.add('active', animation)
+        directoryFilesContainer.innerHTML = ''
+        directoryFilesContainer = directoryFilesContainers[0]
+    }
 }
 
 window.onhashchange = function (e) {

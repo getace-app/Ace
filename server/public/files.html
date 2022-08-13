@@ -5,10 +5,11 @@
     <meta name="description" content="File Explorer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0"/>
     <title>Your Remote Files</title>
-    <link rel="icon" type="image/x-icon" href="imgs/icon-white.svg">
+    <link rel="icon" type="image/x-icon" href="res/icon-white.svg">
     <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/pages/files.css">
+    <link rel="stylesheet" href="css/animate.min.css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="fontawesome/css/all.min.css">
@@ -19,21 +20,21 @@
         <div class="col-12 card border-0 w-100 border-r12 bg-transparent">
             <div class="mt-md-2 ps-0 pe-0 pt-4 pb-3">
                 <a href="/">
-                    <img src="imgs/icon-colored.svg" alt="Ace's Icon" class="app-icon">
+                    <img src="res/icon-colored.svg" alt="Ace's Icon" class="app-icon">
                 </a>
             </div>
         </div>
         <div class="col-12 col-md-8 col-xl-9 d-flex justify-content-center p-2 mt-md-1 pt-md-3 pb-md-3 ps-md-4 pe-md-4 card border-0 border-r12 action-bar">
             <div class="d-flex directory-path-container">
-                <div class="d-flex justify-content-center align-items-center d-md-none">
-                    <a class="cd-back" style="display:none;">
+                <div class="d-flex justify-content-center align-items-center d-md-none in-search-mode">
+                    <a class="cd-back">
                         <i class="fa-solid fa-chevron-left"></i>
                     </a>
                 </div>
-                <div class="directory-path flex-fill d-flex justify-content-start align-items-center"
-                     id="directory-path-breadcrumb">
+                <div class="directory-path flex-fill d-flex justify-content-start align-items-center in-search-mode"
+                     id="directoryPathBreadcrumb">
                 </div>
-                <div class="directory-path view-toggle d-flex">
+                <div class="directory-path view-toggle d-flex in-search-mode">
                     <button class="directory-view ms-md-1 me-md-1 change-directory-view" data-value="grid">
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M10 3.67773H3V10.6777H10V3.67773Z" stroke="currentColor" stroke-width="2"
@@ -62,9 +63,39 @@
                         </svg>
                     </button>
                 </div>
+                <button class="breadcrumb-search ps-3 pe-3 d-sm-block d-md-none in-search-mode" id="smSearch">
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 19.6777C15.4183 19.6777 19 16.096 19 11.6777C19 7.25946 15.4183 3.67773 11 3.67773C6.58172 3.67773 3 7.25946 3 11.6777C3 16.096 6.58172 19.6777 11 19.6777Z"
+                              stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <path d="M21 21.6776L16.65 17.3276" stroke="var(--primary-color)" stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <label class="file-search-field m-0 p-0 in-search-mode-inverse w-100">
+                    <svg class="animate__animated in-search-mode-inverse" width="24" height="25"
+                         viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg" id="searchPlaceholderIcon">
+                        <path d="M11 19.6777C15.4183 19.6777 19 16.096 19 11.6777C19 7.25946 15.4183 3.67773 11 3.67773C6.58172 3.67773 3 7.25946 3 11.6777C3 16.096 6.58172 19.6777 11 19.6777Z"
+                              stroke="#585858" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 21.6776L16.65 17.3276" stroke="#585858" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                    <input placeholder="Search" type="text"
+                           class="animate__animated search-input">
+                    <button class="breadcrumb-search close animate__animated animate__fadeIn" id="smSearchClose">
+                        <svg class="ms-2 me-2" width="24" height="25" viewBox="0 0 24 25" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6.33398L6 18.334" stroke="#023E8A" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                            <path d="M6 6.33398L18 18.334" stroke="#023E8A" stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </label>
             </div>
         </div>
-        <div class="col-12 col-md-4 col-xl-3 m-0 mt-md-1 mt-3 p-0 ps-md-2 ps-lg-4 action-bar">
+        <div class="col-12 col-md-4 col-xl-3 m-0 mt-md-1 mt-3 p-0 ps-md-2 ps-lg-4 action-bar d-none d-md-block">
             <div class="card border-0 border-r12 w-100 mt-md-0">
                 <label class="file-search-field m-0 p-0">
                     <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +104,7 @@
                         <path d="M21 21.6776L16.65 17.3276" stroke="#585858" stroke-width="2" stroke-linecap="round"
                               stroke-linejoin="round"/>
                     </svg>
-                    <input placeholder="Search" type="text" id="search-input">
+                    <input placeholder="Search" type="text" class="search-input">
                 </label>
             </div>
         </div>
@@ -81,7 +112,7 @@
             <div class="d-none d-md-block">
                 <div class="d-flex">
                     <div class="d-flex justify-content-center">
-                        <a class="btn directory-select-items-btn cd-back" style="display:none;">
+                        <a class="btn directory-select-items-btn cd-back">
                             <i class="fa-solid fa-chevron-left"></i>
                         </a>
                     </div>
@@ -120,7 +151,7 @@
                         <button class="btn directory-select-items-btn select-all p-0" style="display: none">
                             Select all
                         </button>
-                        <button class="btn directory-select-items-btn me-2 cancel p-0" style="display: none">
+                        <button class="btn directory-select-items-btn ms-2 cancel p-0" style="display: none">
                             Cancel
                         </button>
                     </div>
@@ -172,20 +203,24 @@
         </div>
         <div class="col-12 col-md-4 col-xl-3"></div>
     </div>
-    <div class="files-container-row p-0 p-lg-0 col-12 row m-0 pb-5 mt-md-3">
+    <div class="files-container-row p-0 p-lg-0 col-12 row m-0 pb-5 mt-md-3 mb-5">
         <div class="col-12 col-md-8 col-xl-9 mb-2 directory-view-files p-0">
-            <div class="directory-files p-3 view grid" id="directory-view-files-container">
+            <div class="directory-files p-3 view grid animate__animated animate__faster directory-view-files-container active">
             </div>
-            <div id="message-container"></div>
+            <div class="directory-files p-3 view grid animate__animated animate__faster directory-view-files-container">
+            </div>
+            <div id="messageContainer"></div>
         </div>
         <div class="col-12 col-md-4 col-xl-3 m-0 p-0 ps-md-2 ps-lg-4 d-none d-md-block">
             <div class="card border-0 border-r12 w-100 file-details p-md-4 p-lg-5" id="preview-pane-md">
                 <h3 class="name" data-bs-toggle="tooltip" data-bs-placement="bottom"></h3>
                 <p class="no-of-items"></p>
                 <div id="preview-thumbnail"></div>
-                <p class="file-date">Created on <span data-bs-toggle="tooltip" data-bs-placement="bottom" id="created-on">-</span></p>
-                <p class="file-date">Modified on <span data-bs-toggle="tooltip" data-bs-placement="bottom" id="modified-on">-</span></p>
-                <div style="margin-top: 100%;"></div>
+                <p class="file-date">Created on <span data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                                      id="created-on">-</span></p>
+                <p class="file-date">Modified on <span data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                                       id="modified-on">-</span></p>
+                <div style="margin-top: 30vh;"></div>
                 <a class="btn downloadSelectedFiles" style="display: none" target="_blank"></a>
             </div>
         </div>

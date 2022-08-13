@@ -8,6 +8,7 @@ router.post('/Passcode', (req, res) => {
     const passcode = req.body.passcode
     if(passcode !== undefined && passcode.length === 4) {
         if(Storage.savePasscode(passcode)) {
+            Storage.savePendingRestart(true)
             res.sendStatus(202)
             // TODO: attempt restart app/server here
             return
@@ -33,6 +34,7 @@ router.post('/DefaultNetworkAdapters', cache(), (req, res) => {
     const allAdapters = Storage.getNetworkAdapters()
     if(allAdapters.includes(adapterName)){
         Storage.saveDefaultNetworkAdapter(adapterName)
+        Storage.savePendingRestart(true)
         res.sendStatus(202)
         // TODO: attempt restart app/server here
         return
@@ -44,22 +46,26 @@ router.post('/DefaultNetworkAdapters', cache(), (req, res) => {
 router.get('/OtherSettings', cache(), (req, res) => {
     res.send({
         joinByQR : Storage.getJoinByQRState(),
-        defaultDirectory: Storage.getDefaultDirectory()
+        defaultDirectory: Storage.getDefaultDirectory(),
+        showHiddenFiles: Storage.getShowHiddenFiles()
     })
 })
 
 router.post('/OtherSettings', (req, res) => {
     const body = req.body
 
-    if(body.joinByQR)
-        Storage.saveJoinByQRState(body.joinByQR)
-
     if(body.defaultDirectory)
         Storage.saveDefaultDirectory(body.defaultDirectory)
 
+    Storage.saveJoinByQRState(body.joinByQR === true)
+    Storage.saveShowHiddenFiles(body.showHiddenFiles === true)
+    Storage.savePendingRestart(true)
+
+
     res.send({
         joinByQR : Storage.getJoinByQRState(),
-        defaultDirectory: Storage.getDefaultDirectory()
+        defaultDirectory: Storage.getDefaultDirectory(),
+        showHiddenFiles: Storage.getShowHiddenFiles()
     })
 })
 

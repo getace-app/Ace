@@ -6,61 +6,88 @@
     <title>Ace</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="styles/global.css">
-    <link rel="stylesheet" href="styles/index.css">
-    <link rel="stylesheet" href="styles/controls.css">
+    <link rel="stylesheet" href="server/public/css/app/global.css">
+    <link rel="stylesheet" href="server/public/css/app/index.css">
+    <link rel="stylesheet" href="server/public/css/app/controls.css">
+    <link rel="stylesheet" href="server/public/css/animate.min.css">
 </head>
 <body class="win-body">
 <div class="frame">
     <nav class="custom-title-bar">
         <div class="title-section">
-            <img src="server/public/imgs/icon-white.svg" class="app-icon" alt="Ace icon" />
+            <div class="app-icon-div">
+                <img src="server/public/res/icon-white.svg" class="app-icon" alt="Ace icon"/>
+            </div>
+            <div id="howItWorks">
+                <p>How it works</p>
+                <img src="server/public/res/app/controls/icons8_help.svg" alt="Help icon"/>
+            </div>
+            <div id="howItWorksIcon">
+                <img src="server/public/res/app/controls/icons8_help.svg" alt="Help icon"/>
+            </div>
         </div>
         <div class="windows-control-section">
             <button class="nav-icon" id="launchDevTools" style="display: none">
-                <img src="resources/tools.svg" alt="Minimize icon"/>
+                <img src="server/public/res/app/tools.svg" alt="Developer Tools"/>
             </button>
             <button class="nav-icon" id="minimize">
-                <img src="resources/minus_off_white.svg" alt="Minimize icon"/>
+                <img src="server/public/res/app/minus_off_white.svg" alt="Minimize icon"/>
             </button>
             <button class="nav-icon" id="close">
-                <img src="resources/close_off_white_24dp.svg" alt="Close icon"/>
+                <img src="server/public/res/app/close_off_white_24dp.svg" alt="Close icon"/>
             </button>
         </div>
     </nav>
     <section class="controls">
         <button class="btn" id="power">
-            <img src="resources/controls/power_off.svg" alt="Power button"/>
+            <img src="server/public/res/app/controls/power_off.svg" alt="Power button"/>
         </button>
         <button class="btn dependent disabled" id="qrcode">
-            <img src="resources/controls/icons8_qr_code%201.svg" alt="QR code button"/>
+            <img src="server/public/res/app/controls/icons8_qr_code.svg" alt="QR code button"/>
         </button>
         <button class="btn dependent disabled" id="settings">
-            <img src="resources/controls/icons8_settings%201.svg" alt="Settings button"/>
+            <img src="server/public/res/app/controls/icons8_settings.svg" alt="Settings button"/>
         </button>
         <button class="btn dependent disabled" id="history">
-            <img src="resources/controls/icons8_time_machine%201.svg" alt="History button"/>
+            <img src="server/public/res/app/controls/icons8_time_machine.svg" alt="History button"/>
         </button>
     </section>
     <section style="display: flex;justify-content: space-between">
         <section class="wifi-info">
             <!--        Hotspot connected name -->
-            <img width="12" src="resources/controls/wifi.svg" alt="WiFi Icon"/>
+            <img width="12" src="server/public/res/app/controls/wifi.svg" alt="WiFi Icon"/>
             <p id="wifi-name" class="info">-</p>
         </section>
         <section class="wifi-info ip-address" style="display: none">
             <!--        IP Address -->
             <p id="ip-address" class="info">-</p>
-            <img id="ip-address-copy" class="btn" width="12" src="resources/controls/copy.svg" alt="WiFi Icon"/>
+            <img id="ip-address-copy" class="btn" width="14" src="server/public/res/app/controls/copy.svg"
+                 alt="WiFi Icon"/>
         </section>
+    </section>
+    <section id="help">
+        <div>
+            <h3>How it works</h3>
+            <img src="server/public/res/app/close_white_24dp.svg" alt="Close Help Section" id="closeHelp"/>
+        </div>
+        <div>
+            <ol>
+                <li>Power on Ace on your host device</li>
+                <li>Making sure you are connected to the same Wi-Fi network as your Host, Enter the generated IP address
+                    into any browser or use the QR code option
+                </li>
+                <li>Start viewing and downloading your files!</li>
+            </ol>
+            <p id="currentVersion"></p>
+        </div>
     </section>
 </div>
 </body>
 <footer>
-    <script src="js/imports.js"></script>
-    <script src="./js/jquery/jquery.js"></script>
-    <script src="js/index.js"></script>
-    <script src="js/controls.js"></script>
+    <script src="app/imports.js"></script>
+    <script src="server/public/js/jquery/jquery.js"></script>
+    <script src="app/index.js"></script>
+    <script src="app/controls.js"></script>
 </footer>
 
 </html>

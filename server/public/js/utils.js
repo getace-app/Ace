@@ -1,6 +1,6 @@
-const HASH_DIR_TAG = '$0'
-const HASH_FILE_TAG = '$1'
 const HASH_NO_RELOAD_TAG = '$9'
+const HASH_FILE_TAG = '$1'
+const HASH_DIR_TAG = '$0'
 
 function toRecordTime(time, format = "DD-MMM-YYYY, h:mm:ssA", defaultValue = '-', useToday = false) {
     if (time) {
@@ -37,6 +37,13 @@ function setStorageItem(key, value){
     localStorage.setItem(key, value)
 }
 
+const getFileName = (file) => {
+    const fileName = file?.name
+    if(fileName && fileName.trim() !== '')
+        return fileName
+    return 'Home'
+}
+
 const truncateFileName = (name, length = 12) => {
     if(!name) return name
 
@@ -62,25 +69,25 @@ const getFileDirectory = (filePath, isFile) => {
 
 const getFileIcon = (file) => {
     if(file?.isDir){
-        return 'imgs/folder-icon.svg'
+        return 'res/folder-icon.svg'
     }
 
     const ext = file?.ext
     if(ext) {
         if ('.pdf'.includes(ext)) {
-            return 'imgs/pdf-icon.svg'
+            return 'res/pdf-icon.svg'
         } else if (isFileAnImage(ext)) {
-            return 'imgs/image-icon.svg'
+            return 'res/image-icon.svg'
         } else if ('.mp4.3pg.mov.webm'.includes(ext)) {
-            return 'imgs/video-icon.svg'
+            return 'res/video-icon.svg'
         } else if ('.zip.gz.tar'.includes(ext)) {
-            return 'imgs/zip-icon.svg'
+            return 'res/zip-icon.svg'
         } else if ('.mp3.aac.wav.adp.au.mid.oga.weba.aiff.wma'.includes(ext)) {
-            return 'imgs/zip-icon.svg'
+            return 'res/zip-icon.svg'
         }
     }
 
-    return 'imgs/file-icon.svg'
+    return 'res/file-icon.svg'
 }
 
 const isFileAnImage = (ext) => {

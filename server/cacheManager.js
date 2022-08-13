@@ -1,9 +1,10 @@
 const mem_cache = require('memory-cache')
 const {CACHE_DURATION} = require("./public/constants");
+const {Storage} = require("./storage");
 
 exports.cache = (duration = CACHE_DURATION) => {
     return (req, res, next) => {
-        let key = '__ace_mem_cache__' + req.originalUrl || req.url
+        const key = `_ace_mem_cache_${req.originalUrl || req.url}_${Storage.getShowHiddenFiles()}`
         let cachedBody = mem_cache.get(key)
         if(cachedBody){
             res.type('json')

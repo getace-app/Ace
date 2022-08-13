@@ -75,7 +75,7 @@ exports.isServerPortAvailable = (port, onLoaded) => {
 
     // let's make an options request here to check if the passed port is available or not
     fetch(`http://localhost:${_port}`, {
-        method: 'OPTIONS'
+        method: 'OPTIONS',
     }).then(ignored => onLoaded(0))
         .catch(ignored => onLoaded(_port))
 }

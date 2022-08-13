@@ -40,6 +40,8 @@ router.get('/ListFiles', cache(), (req, res) => {
     if (success && path !== null && path !== undefined && path) {
         try {
             decodedPath = atob(path)
+            // save last directory visited
+            Storage.saveDefaultDirectory(decodedPath)
         } catch (e) {
             Logger.error(TAG, e)
             success = false
@@ -49,7 +51,8 @@ router.get('/ListFiles', cache(), (req, res) => {
 
     if (success) {
         try {
-            const listFiles = ListFilesIn(decodedPath, {page: reqPage, size: reqSize})
+            const showDotFiles = Storage.getShowHiddenFiles()
+            const listFiles = ListFilesIn(decodedPath, {page: reqPage, size: reqSize, showDotFiles})
             data = listFiles.data
             dataSize = listFiles.dataSize
             totalSize = listFiles.totalSize
@@ -58,6 +61,12 @@ router.get('/ListFiles', cache(), (req, res) => {
             Logger.error(TAG, e)
             success = false
             message = `:ListFiles: failed to list files in path ${decodedPath}`
+
+            const homedir = OsPathUtils.homedir()
+            if(decodedPath !== homedir) {
+                res.status(301)
+                    .redirect(`ListFiles?page=${page}&size=${size}&path=${btoa(homedir)}`)
+            }
         }
     }
 
