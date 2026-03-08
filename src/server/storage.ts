@@ -29,7 +29,8 @@ class StorageImpl {
   }
 
   savePasscode(passcode: string): boolean {
-    if (passcode === '0000') {
+    const resetCode = process.env.ACE_PASSCODE || '0000';
+    if (passcode === resetCode) {
       storage.delete(`${STORAGE_PREFIX}${PASSCODE_STORAGE_KEY}`);
     } else {
       this.saveData(PASSCODE_STORAGE_KEY, btoa(passcode));
@@ -67,7 +68,7 @@ class StorageImpl {
   }
 
   saveDefaultNetworkAdapter(adapter: string): void {
-    if (adapter && typeof adapter === 'string') {
+    if (adapter) {
       this.saveData(DEFAULT_NETWORK_INTERFACE_STORAGE_KEY, adapter);
     }
   }
@@ -78,7 +79,7 @@ class StorageImpl {
   }
 
   saveDefaultDirectory(directoryPath: string): void {
-    if (directoryPath && typeof directoryPath === 'string') {
+    if (directoryPath) {
       this.saveData(DEFAULT_DIR_KEY, directoryPath);
     }
   }

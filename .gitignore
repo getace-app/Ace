@@ -22,6 +22,9 @@ Desktop.ini
 .env
 .env.*
 
+# Lockfiles (yarn only)
+package-lock.json
+
 # Logs
 *.log
 npm-debug.log*

@@ -6,27 +6,27 @@ Thanks for your interest in contributing! Here's how to get started.
 
 1. Fork the repository
 2. Clone your fork locally
-3. Install dependencies: `npm install --legacy-peer-deps`
-4. Create a branch for your work: `git checkout -b my-feature`
+3. Install dependencies: `yarn install`
+4. Create a branch for your work: `git checkout -b feature/ACE-xxx`
 
 ## Development
 
 Build and run the app:
 
 ```bash
-npm start
+yarn start
 ```
 
 Build TypeScript only:
 
 ```bash
-npm run build:ts
+yarn build:ts
 ```
 
 ## Submitting Changes
 
 1. Keep commits focused and descriptive
-2. Make sure the app compiles (`npm run build:ts`) and runs without errors
+2. Make sure the app compiles (`yarn build:ts`) and runs without errors
 3. Open a pull request against the `dev` branch
 4. Describe what your change does and why
 

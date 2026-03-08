@@ -1,0 +1,21 @@
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+protected_branches="^(master|main|dev)$"
+valid_pattern="^.+/ACE-.+"
+
+if [[ "$branch" =~ $protected_branches ]]; then
+  exit 0
+fi
+
+if [[ ! "$branch" =~ $valid_pattern ]]; then
+  echo ""
+  echo "ERROR: Branch name '$branch' does not match the required pattern."
+  echo ""
+  echo "  Expected: <prefix>/ACE-<identifier>"
+  echo "  Examples: feature/ACE-123, fix/ACE-456, chore/ACE-docs"
+  echo ""
+  echo "  Rename your branch:"
+  echo "    git branch -m <prefix>/ACE-<identifier>"
+  echo ""
+  exit 1
+fi
