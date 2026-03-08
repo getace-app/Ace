@@ -89,8 +89,8 @@ function animateChange_PowerButton(newState = 'on') {
     const currentState = powerButton.attr('data-state')
 
     let newPowerButtonIcon = currentState !== 'on' ?
-        'server/public/res/app/controls/power_on.svg'
-        : 'server/public/res/app/controls/power_off.svg';
+        '../public/res/app/controls/power_on.svg'
+        : '../public/res/app/controls/power_off.svg';
 
     powerButton.removeClass(currentState)
     powerButton.addClass(newState)
@@ -120,20 +120,4 @@ $('document').ready(function () {
     // set the control button listeners
     setControlsListeners()
 
-    // TODO: check for pending restart request
-    // setInterval(() => {
-    //     fetch(`${Server.getServerUrl()}/api/PendingRestart`)
-    //         .then(res => res.text())
-    //         .then(res => {
-    //             try {
-    //                 if (Boolean(res)) {
-    //                     stopServer(() =>
-    //                         startServer(server => {
-    //                             ipAddressLabel.html(server.getServerUrl())
-    //                         }))
-    //                 }
-    //             } catch (ignored) {
-    //             }
-    //         })
-    // }, 2500)
 })
