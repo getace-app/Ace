@@ -1,15 +1,10 @@
-import { app, BrowserWindow, crashReporter, dialog } from 'electron';
+import { app, BrowserWindow, dialog } from 'electron';
 import ElectronStore from 'electron-store';
 import path from 'path';
 import { configureIpcEvents, defWinHeight } from './ipc-events';
 import { PROJECT_ROOT } from './config';
 
 const appName = 'Ace';
-
-crashReporter.start({
-  submitURL: 'https://us-central1-ace-func.cloudfunctions.net/crashReport',
-  rateLimit: true,
-});
 
 dialog.showErrorBox = function (title: string, content: string) {
   console.error(`${title}\n${content}`);
