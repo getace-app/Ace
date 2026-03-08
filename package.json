@@ -85,11 +85,11 @@
   },
   "dependencies": {
     "archiver": "^7.0.1",
-    "body-parser": "^1.20.0",
+    "body-parser": "^2.2.2",
     "byte-size": "^7.0.1",
     "downloads-folder": "^3.0.3",
     "electron-store": "^8.0.1",
-    "express": "^4.17.1",
+    "express": "^5.2.1",
     "express-async-handler": "^1.2.0",
     "express-basic-auth": "^1.2.1",
     "jquery": "^4.0.0",
