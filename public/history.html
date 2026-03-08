@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="File Sharing History">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0"/>
+    <title>File Sharing History</title>
+    <link rel="icon" type="image/x-icon" href="res/icon-white.svg">
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/pages/history.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+<div class="container-fluid h-100">
+    <header>
+        <img src="res/icon-colored.svg" alt="Ace's Icon" class="app-icon">
+    </header>
+    <div class="row h-100">
+        <div class="col-12">
+            <div class="d-flex flex-column justify-content-md-center align-items-center h-100 w-100 h600">
+                <div class="custom card border-0 align-self-center mt-md-5 mb-3 pane">
+                    <div class="card-body d-flex flex-column">
+                        <header class="mb-3">
+                            <h3 class="header">History</h3>
+                        </header>
+                        <div id="empty-history-list"
+                             class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-center d-none">
+                            <div style="margin-top: -3rem">
+                                <img src="res/multiple_devices.svg" alt="Empty History" width="101"/>
+                                <h6 class="fw-bold mt-2">No history</h6>
+                                <p class="info w-100 mt-1 small-info">Activities within the last 30 days will appear
+                                    here.</p>
+                            </div>
+                        </div>
+                        <div class="history-list mt-md-2  d-none" id="history-list">
+                            <ul id="history-list-ul"></ul>
+                        </div>
+                    </div>
+                </div>
+<!--                <div class="custom card border-0 ps-0 pe-0 bg-transparent pagination-card">-->
+<!--                    <div class="w-100 d-flex flex-s-column">-->
+<!--                        <div class="me-auto d-none justify-content-start align-items-center mt-3 mt-md-0 d-md-flex">-->
+<!--                                            <span class="text-center text-wrap" style="color: #585858;">-->
+<!--                                                Page 1 of 21-->
+<!--                                            </span>-->
+<!--                        </div>-->
+<!--                        <nav aria-label="Page navigation"-->
+<!--                             class="d-flex justify-content-md-end justify-content-center mt-3 mt-md-0">-->
+<!--                            <ul class="pagination justify-content-md-end justify-content-center mb-0 w-100">-->
+<!--                                <li class="page-item disabled">-->
+<!--                                    <a class="page-link">-->
+<!--                                        <i class="fa-solid fa-chevron-left me-2"></i> Prev-->
+<!--                                    </a>-->
+<!--                                </li>-->
+<!--                                <li class="page-item"><a class="page-link" href="#">1</a></li>-->
+<!--                                <li class="page-item"><a class="page-link" href="#">2</a></li>-->
+<!--                                <li class="page-item"><a class="page-link" href="#">3</a></li>-->
+<!--                                <li class="page-item"><a class="page-link" href="#">...</a></li>-->
+<!--                                <li class="page-item"><a class="page-link" href="#">5</a></li>-->
+<!--                                <li class="page-item">-->
+<!--                                    <a class="page-link" href="#">-->
+<!--                                        Next <i class="fa-solid fa-chevron-right ms-2"></i>-->
+<!--                                    </a>-->
+<!--                                </li>-->
+<!--                            </ul>-->
+<!--                        </nav>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+<footer>
+    <script src="constants.js" rel="script"></script>
+    <script src="js/jquery/jquery.js" rel="script"></script>
+    <script src="js/moment.min.js" rel="script"></script>
+    <script src="js/utils.js" rel="script"></script>
+    <script src="js/index.js" rel="script"></script>
+    <script src="js/history.js" rel="script"></script>
+</footer>
+</html>

@@ -1,0 +1,646 @@
+html, body {
+    overflow: hidden;
+}
+
+.container-fluid {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-bg) rgba(128, 128, 128, 0.12);
+}
+
+*::-webkit-scrollbar {
+    width: 5px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-bg-hover);
+    border-radius: 30px;
+    border: 3px solid var(--scroll-bg-hover);
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-bg);
+    border-radius: 30px;
+    border: 3px solid var(--scroll-bg);
+}
+
+.directory-path span a {
+    text-decoration: none;
+    color: var(--gray-3);
+    font-weight: 500;
+}
+
+.directory-path span.active a, .cd-back {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.cd-back.disabled {
+    color: var(--gray-3);
+    opacity: .5;
+}
+
+.directory-path.view-toggle button {
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.directory-path.view-toggle button svg {
+    width: 20px;
+    height: 20px;
+    color: var(--gray-4);
+}
+
+.directory-path.view-toggle button.active svg {
+    color: var(--primary-color);
+}
+
+/* Disable changing the directory view for current version */
+.view-toggle {
+    display: none !important;
+}
+
+.directory-path .separator {
+    font-size: .6em;
+    color: var(--gray-3);
+}
+
+.file-search-field {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.file-search-field svg {
+    width: 27px;
+    height: 27px;
+}
+
+.file-search-field input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 0 15px;
+    outline: none;
+}
+
+.directory-view-files {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    height: 75vh;
+    padding-left: 10px;
+}
+
+.directory-view-files-container {
+    display: none !important;
+}
+
+.directory-view-files-container.active {
+    display: grid !important;
+}
+
+.directory-view-files .directory-files {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    row-gap: 1.2em;
+    column-gap: .5em;
+    justify-content: unset;
+    padding-top: 0;
+    margin: 0;
+    padding-bottom: 10%;
+    place-items: center;
+}
+
+.file-item-div {
+    justify-content: center;
+    position: relative;
+    display: flex;
+    width: 200px;
+    height: 200px;
+}
+
+/* List styling*/
+.directory-files.view.list .file-item-div {
+    width: 99%;
+    margin: 0 0 20px;
+    padding: 0 4px 10px 4px;
+}
+
+.directory-files.view.list {
+    display: block;
+}
+
+.directory-files.view.list .file-item {
+    width: 100%;
+    max-width: unset;
+    display: flex;
+    flex-direction: row;
+    padding: 12px 5%;
+    height: max-content;
+    max-height: 70px;
+    border-radius: 14px;
+}
+
+.directory-files.view.list .file-item p {
+    margin-top: 0;
+}
+
+.directory-files.view.list .file-item .name {
+    text-align: start;
+    padding: 0 10px;
+    width: 100%;
+}
+
+.directory-files.view.list .file-item .name.grid-view {
+    display: none;
+}
+
+.directory-files.view.list .file-item .info {
+    width: max-content;
+    flex-shrink: 0;
+}
+
+.directory-files.view.list .file-item .file-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.list .selection-icon-container, .list .selection-icon-container img {
+    position: unset;
+}
+
+.list .selection-icon-container {
+    margin: 0 10px 0 7px;
+}
+
+/* Grid styling*/
+.directory-files .file-item {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--gray-3);
+    white-space: nowrap;
+}
+
+.directory-files.view.grid .file-item .name.list-view {
+    display: none;
+}
+
+.directory-files .card .file-icon {
+    width: 55%;
+    height: 55%;
+    padding: 5px;
+}
+
+.directory-files .card p {
+    width: 100%;
+    text-align: center;
+    font-size: .9em;
+    color: var(--gray-3);
+    margin: 0;
+}
+
+.directory-files .card p.name {
+    font-size: .9rem;
+    font-family: Sora, serif;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
+}
+
+.directory-files .card p.info {
+    font-size: .6rem;
+    color: var(--gray-4);
+    font-family: Sora-ExtraLight, serif;
+}
+
+.directory-view.download-folder-sm-separator {
+    width: 1px;
+    height: 40%;
+    background: var(--gray-3);
+    margin-left: 8px;
+    margin-right: 8px;
+    display: flex;
+    align-self: center;
+}
+
+.directory-view.download-folder-sm svg {
+    padding: 2px;
+}
+
+.file-details.card {
+    height: max-content;
+    white-space: nowrap;
+}
+
+.file-details .name {
+    font-family: Sora-SemiBold, serif;
+    font-weight: bolder;
+    color: var(--gray-2);
+    word-break: break-all;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-details .no-of-items {
+    color: var(--gray-3);
+    margin-top: 10px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.file-details .file-date {
+    color: var(--gray-3);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn.downloadSelectedFiles {
+    background: var(--primary-color);
+    color: white;
+    font-size: .9em;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    align-self: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.sort-by {
+    color: var(--gray-3);
+}
+
+.sort-by-list-item li label {
+    padding: 5px 20px;
+    cursor: pointer;
+}
+
+.directory-select-items-btn {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.btn.directory-select-items-btn, .btn.directory-select-items-btn:focus {
+    color: var(--primary-color);
+    outline: none;
+    box-shadow: none;
+}
+
+.directory-select-items-btn.cancel {
+    display: none;
+}
+
+.directory-select-items-btn.selection-mode {
+    display: block !important;
+}
+
+.directory-select-items-btn.selection-mode.select {
+    display: none !important;
+}
+
+.select-mode .selected, .in-preview {
+    border: 2px solid rgba(2, 62, 138, 0.27) !important;
+}
+
+.action-bar {
+    max-height: 70px;
+}
+
+input[name=sortMode] {
+    visibility: hidden;
+}
+
+.selection-icon-container, .selection-icon-container img {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 20px;
+    height: 20px;
+    float: right;
+    z-index: 999;
+    display: none;
+}
+
+.select-mode .selection-icon-container {
+    display: block;
+}
+
+.file-item .selection-icon {
+    display: none;
+}
+
+.select-mode .file-item .selection-icon.not-checked {
+    display: block;
+}
+
+.select-mode .file-item.selected .selection-icon {
+    display: none;
+}
+
+.select-mode .file-item.selected .selection-icon.checked {
+    display: block;
+}
+
+.btn.sm.downloadSelectedFiles {
+    display: none;
+}
+
+.directory-view-files #messageContainer {
+    display: flex;
+    flex-direction: column;
+    height: 50%;
+    justify-content: center;
+    align-items: center;
+    margin-left: -50px;
+}
+
+#messageContainer p.nothing-here {
+    font-size: .9rem;
+    margin: 0;
+    text-align: center;
+    color: var(--gray-3);
+    width: 70%;
+}
+
+#messageContainer img.search-blue-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+}
+
+#preview-thumbnail {
+    display: flex;
+    justify-content: center;
+}
+
+#preview-thumbnail img.preview-thumbnail {
+    height: 120px;
+    margin: 10px 0;
+}
+
+.breadcrumb-search {
+    border: none;
+    border-left: solid 1px var(--gray-5);
+    background: none;
+}
+
+.breadcrumb-search.close {
+    border: none;
+}
+
+.in-search-mode.active, .in-search-mode-inverse {
+    display: none !important;
+}
+
+.in-search-mode-inverse.active {
+    display: flex !important;
+}
+
+.in-search-mode-inverse svg {
+    width: 27px !important;
+    height: 27px !important;
+    margin-left: 10px;
+    z-index: 9999;
+}
+
+@media (max-width: 645px) {
+    .grid.directory-files {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        row-gap: 1em;
+    }
+
+    .grid.directory-files .file-item-div {
+        width: 120px;
+        height: 120px;
+    }
+
+    .directory-view-files #messageContainer {
+        margin-left: 0;
+    }
+
+    #messageContainer img.search-blue-icon {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 576px) {
+    .action-bar .card, .action-bar.card {
+        height: 50px;
+    }
+
+    .cd-back {
+        font-size: 1em;
+        padding: 0 20px 0 10px;
+    }
+
+    .files-container-row {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    /* directory path styling */
+    .directory-path, .file-search-field input {
+        font-size: .9em;
+        font-weight: 500;
+    }
+
+    .file-search-field svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .directory-path span {
+        display: none;
+    }
+
+    .directory-path span.active {
+        display: block;
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 70%;
+    }
+
+    .directory-path span.active a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 70%;
+        display: block;
+    }
+
+    .directory-view-files .directory-files .card p.name {
+        font-size: 11px;
+    }
+
+    /* List styling*/
+    .list.directory-files .file-item-div {
+        margin: 0 0 10px;
+    }
+
+    .list .file-item .file-icon {
+        width: 24px !important;
+        height: 24px !important;
+        margin: 0;
+    }
+
+    .list.directory-files .card p.name {
+        width: 100%;
+    }
+
+
+    .list.directory-files.view .file-item {
+        border-radius: 12px !important;
+        width: 100%;
+    }
+
+    /* Grid styling */
+    .grid.directory-files {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        row-gap: 1em;
+        column-gap: .5em;
+    }
+
+    .grid.directory-files .file-item-div {
+        width: 110px;
+        height: 110px;
+    }
+
+    .grid.directory-files .file-item {
+        border-radius: 15px;
+    }
+
+    .directory-files .card p.info {
+        font-family: Sora, serif;
+    }
+
+    .directory-select-items-btn {
+        font-size: .9em;
+        font-weight: 400;
+        padding: 0;
+    }
+
+    .sort-by {
+        padding-top: 2px;
+        font-weight: 500;
+        font-size: .9em;
+    }
+
+    .sort-by-list-item li label {
+        padding: 5px;
+    }
+
+    .select-mode .selected .file-icon, .in-preview .file-icon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .selection-icon-container, .selection-icon-container img {
+        width: 15px;
+        height: 15px;
+        top: 3px;
+        right: 3px;
+    }
+
+    .btn.sm.downloadSelectedFiles {
+        display: block;
+        position: fixed;
+        bottom: 3vh;
+        z-index: 99999;
+        width: 90%;
+        margin: 0 5%;
+        padding: 12px;
+        border-radius: 7px;
+    }
+}
+
+@media (max-width: 380px) {
+    .grid.directory-files {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        row-gap: 1em;
+    }
+
+    .grid.directory-files .file-item-div {
+        width: 100px;
+        height: 100px;
+    }
+
+    .directory-files .card p.name {
+        font-size: .6rem;
+        margin-bottom: 5px;
+    }
+
+    .directory-files .card p.info {
+        font-size: .5rem;
+    }
+}
+
+.slide-in {
+    animation: slide-in 0.2s forwards;
+    -webkit-animation: slide-in 0.2s forwards;
+}
+
+.slide-out {
+    animation: slide-out 0.2s forwards;
+    -webkit-animation: slide-out 0.2s forwards;
+}
+
+@keyframes slide-in {
+    0% {
+        -webkit-transform: translateX(100%);
+    }
+    100% {
+        -webkit-transform: translateX(0%);
+    }
+}
+
+@-webkit-keyframes slide-in {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes slide-out {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@-webkit-keyframes slide-out {
+    0% {
+        -webkit-transform: translateX(0%);
+    }
+    100% {
+        -webkit-transform: translateX(100%);
+    }
+}

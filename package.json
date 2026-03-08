@@ -1,22 +1,58 @@
 {
   "name": "ace",
-  "version": "1.0.0",
-  "description": "An hybrid app to share files locally between device connected to the same WiFi",
-  "main": "index.js",
-  "author": "Uche Emmanuel",
+  "version": "0.0.15",
+  "description": "Access your files across multiple devices seamlessly",
+  "main": "dist/main/index.js",
+  "author": {
+    "name": "Ace Team",
+    "email": "help@getace.app"
+  },
+  "homepage": "https://getace.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getace-app/Ace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getace-app/Ace/issues"
+  },
+  "keywords": [
+    "file-sharing",
+    "electron",
+    "local-network",
+    "cross-device"
+  ],
   "license": "MIT",
   "scripts": {
-    "start": "electron .",
+    "build:ts": "tsc",
+    "start": "tsc && electron . --trace-deprecation",
+    "dev": "tsc && NODE_ENV=development electron . --trace-deprecation",
     "postinstall": "install-app-deps",
-    "build": "electron-builder"
+    "build": "tsc && electron-builder"
   },
   "category": "public.app-category.developer-tools",
   "build": {
+    "productName": "Ace App",
+    "files": [
+      "dist/**/*",
+      "app/**/*",
+      "public/**/*",
+      "views/**/*",
+      "build/**/*",
+      "package.json"
+    ],
     "mac": {
       "icon": "./build/icon.icns",
-      "target": "dmg",
-      "type": "development",
-      "darkModeSupport": true
+      "type": "distribution",
+      "darkModeSupport": true,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true
     },
     "win": {
       "icon": "./build/icon.ico",
@@ -34,15 +70,25 @@
     }
   },
   "devDependencies": {
-    "electron": "^8.2.5",
-    "electron-builder": "^22.10.5"
+    "@types/archiver": "^7.0.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.5",
+    "electron": "^28.0.0",
+    "electron-builder": "^26.8.1",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "custom-electron-titlebar": "^3.2.2-hotfix62",
-    "electron-reload": "^1.5.0",
+    "archiver": "^7.0.1",
+    "body-parser": "^1.20.0",
+    "byte-size": "^7.0.1",
+    "downloads-folder": "^3.0.3",
+    "electron-store": "^8.0.1",
     "express": "^4.17.1",
-    "jquery": "^3.6.0",
-    "menubar": "^9.0.3",
-    "opn": "^6.0.0"
+    "express-async-handler": "^1.2.0",
+    "express-basic-auth": "^1.2.1",
+    "jquery": "^4.0.0",
+    "memory-cache": "^0.2.0",
+    "mustache-express": "^1.3.2",
+    "wifi-name": "^3.1.1"
   }
 }
