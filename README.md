@@ -2,6 +2,12 @@
 
 Access your files across multiple devices seamlessly. Ace is an Electron desktop application that runs a local HTTP server, letting you browse, search, and download files from any device on the same Wi-Fi network.
 
+![Ace — access your files across devices](docs/header-showcase.png)
+
+## Demo
+
+[Watch the demo video](docs/demo.mp4)
+
 ## Features
 
 - **Local file sharing** — browse your filesystem from any browser on the network
@@ -15,32 +21,32 @@ Access your files across multiple devices seamlessly. Ace is an Electron desktop
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v16+)
-- npm
+- [Yarn](https://classic.yarnpkg.com/) (v1)
 
 ### Installation
 
 ```bash
 git clone https://github.com/getace-app/Ace.git
 cd Ace
-npm install --legacy-peer-deps
+yarn install
 ```
 
 ### Running
 
 ```bash
-npm start
+yarn start
 ```
 
 For development with logging enabled:
 
 ```bash
-npm run dev
+yarn dev
 ```
 
 ### Building
 
 ```bash
-npm run build
+yarn build
 ```
 
 ## Project Structure
@@ -65,6 +71,9 @@ Ace/
 │   │   └── os-path.ts    # File system utilities
 │   ├── preload.ts        # Preload script (contextBridge)
 │   └── types.d.ts        # Type declarations for untyped deps
+├── tests/                # Jest test suites
+│   ├── shared/           # Tests for shared utilities
+│   └── server/           # Tests for server modules
 ├── app/                  # Electron renderer scripts (browser JS)
 │   ├── imports.js        # Bridge to contextBridge API
 │   ├── index.js          # Main window UI logic
@@ -89,10 +98,24 @@ By default, Ace runs **without authentication** — anyone on the same network c
 - **No passcode on fresh install.** The server is open to all devices on the network.
 - **Setting a passcode** enables Basic Auth with two built-in accounts: `admin` and `device`, both using the passcode you set.
 - **Entering `0000`** as the passcode removes it and disables authentication.
+- **Custom reset code:** Set `ACE_PASSCODE` to change the reset code from `0000` to a value of your choice. Entering this value in the passcode field will clear the passcode.
+
+  ```bash
+  ACE_PASSCODE=9876 yarn start
+  ```
+
 - The passcode is stored locally in an `electron-store` JSON file (`~/.config/ace/ace-store.json` on macOS). It is base64-encoded, **not encrypted** — treat it as plaintext.
 - Changing the passcode or network adapter requires an app restart to take effect.
 
 > **Note:** Ace is designed for trusted local networks. Do not expose it to the public internet.
+
+## Testing
+
+```bash
+yarn test
+```
+
+Tests cover shared utilities (random digits, logger, file system operations) and server modules (storage, authentication, caching). Tests use Jest with ts-jest and mock Electron dependencies so they run without the Electron runtime.
 
 ## Contributing
 
