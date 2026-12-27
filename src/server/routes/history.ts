@@ -14,8 +14,10 @@ router.get('/History', cache(), (req, res) => {
     meta: { ...req.headers },
   }).catch();
 
-  let historyList = Storage.getAccessHistory();
-  const historyArray = Object.values(historyList).reverse().slice(0, 20);
+  const historyArray = Object.values(Storage.getAccessHistory())
+    .filter(record => record.type !== Constants.HIST_TAGS.ACCESSED_HISTORY_PAGE)
+    .slice(-20)
+    .reverse();
   res.send({
     success: true,
     data: historyArray,

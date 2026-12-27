@@ -75,12 +75,8 @@ const APIGetAccessHistory = () => {
     historyList.innerHTML = ''
 
     const populateList = (res) => {
-        const data = res.data.filter(record => {
-            const type = record.type ?? ''
-            return type !== 'accessed_history_page'
-        }) ?? []
-        console.log(data)
-        if(data && data.length > 0){
+        const data = res.data ?? []
+        if(data.length > 0){
             for(let i = 0; i < data.length; i++){
                 createHistoryRecord(data[i])
             }
